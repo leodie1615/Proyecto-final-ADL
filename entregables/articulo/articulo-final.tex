@@ -131,18 +131,24 @@ En resumen, la evidencia indica que una LSTM regional con atributos estáticos e
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.09\columnwidth} >{\raggedright\arraybackslash}p{0.18\columnwidth} c >{\raggedright\arraybackslash}p{0.2\columnwidth} >{\raggedright\arraybackslash}p{0.27\columnwidth}}
-\toprule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.11\columnwidth}|>{\raggedright\arraybackslash}p{0.16\columnwidth}|c|>{\raggedright\arraybackslash}p{0.2\columnwidth}|>{\raggedright\arraybackslash}p{0.25\columnwidth}|}
+\hline
 Trabajo & Región & Cuencas & Validación & Resultado en no vistas \\
-\midrule
+\hline
 \cite{kratzert2019pub} & EE.~UU. & 531 & Validación cruzada & NSE 0,69 \\
+\hline
 \cite{arsenault2023} & NE de Norte\-américa & 148 & Una cuenca fuera & Supera a la regionalización en 93--97~\% \\
+\hline
 \cite{he2024} & EE.~UU. & 513 & 18 cuencas, una por región & Modelos por grupo superan al regional en la mayoría \\
+\hline
 \cite{barbhuiya2025} & India & 144 & Un grupo retenido & NSE 0,69 \\
+\hline
 \cite{wi2025} & Grandes Lagos & $>$200 & Un grupo retenido & NSE 0,75 solo con clima; 0,79 con donantes \\
+\hline
 \cite{chao2026} & Sierra Nevada (EE.~UU.) & 14 & 3 cuencas, una a una & NSE de la LSTM 0,09--0,81 \\
+\hline
 \textbf{Este trabajo} & Colombia & 248 & 5 particiones por sistema de ríos & NSE 0,30 \\
-\bottomrule
+\hline
 \end{tabular}
 \end{table}
 
@@ -187,18 +193,22 @@ Se descartaron las 98 cuencas con al menos una bandera grave, porque en ellas la
 \label{tab:cuencas}
 \centering
 \footnotesize
-\begin{tabular}{lrrr}
-\toprule
+\begin{tabular}{|l|r|r|r|}
+\hline
 Región & Total & Conservadas & Descartadas \\
-\midrule
+\hline
 Magdalena-Cauca & 182 & 136 & 46 \\
+\hline
 Orinoco & 57 & 37 & 20 \\
+\hline
 Caribe & 53 & 44 & 9 \\
+\hline
 Pacífico & 32 & 20 & 12 \\
+\hline
 Amazonas & 22 & 11 & 11 \\
-\midrule
+\hline
 Total & 346 & 248 & 98 \\
-\bottomrule
+\hline
 \end{tabular}
 \end{table}
 
@@ -222,20 +232,28 @@ donde $B$ es el número de muestras del lote, $\hat{q}_b$ y $q_b$ son el caudal 
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\columnwidth} >{\raggedright\arraybackslash}p{0.25\columnwidth} >{\raggedright\arraybackslash}p{0.46\columnwidth}}
-\toprule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.2\columnwidth}|>{\raggedright\arraybackslash}p{0.25\columnwidth}|>{\raggedright\arraybackslash}p{0.46\columnwidth}|}
+\hline
 Hiperparámetro & Valor final & Qué se probó (NSE mediano de validación) \\
-\midrule
+\hline
 Capa LSTM & 1 capa, 256 unidades & No se ajustó, por costo de cómputo \\
+\hline
 Dropout & 0,4 & Fijo, de~\cite{wi2025} \\
+\hline
 Optimizador & Adam, $5\times10^{-4}$ & Tasa constante \\
+\hline
 Lote & 256 & 64: mismo NSE de prueba (0,394), 1,5 veces más lento \\
+\hline
 Épocas & 3 fijas & Parada temprana: la mejor época fue siempre la 3 \\
+\hline
 Ventana & 365 días & Fija, de~\cite{chao2026} \\
+\hline
 Forzantes & 4 de CAMELS-COL + 15 de ERA5-Land & Solo CAMELS-COL: 0,452; con ERA5-Land: 0,491 \\
+\hline
 Atributos & 47 & 48: quitar el de suelos erosionados no cambió el NSE \\
+\hline
 Semillas & 3, en ensamble & 1 semilla: $-0{,}008$ por cuenca en la prueba \\
-\bottomrule
+\hline
 \end{tabular}
 \end{table}
 
@@ -282,17 +300,23 @@ En la prueba 2016--2022, la LSTM con ERA5-Land en ensamble de tres semillas alca
 \label{tab:etapa1}
 \centering
 \footnotesize
-\begin{tabular}{lccc}
-\toprule
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
 Modelo & NSE & KGE & Cuencas con NSE $<0$ \\
-\midrule
+\hline
 Climatología de la cuenca & 0,180 & 0,210 & --- \\
+\hline
 LightGBM con ERA5-Land & 0,417 & 0,529 & 18 \\
+\hline
 LSTM sin ERA5-Land & 0,389 & 0,511 & 20 \\
+\hline
 \textbf{LSTM con ERA5-Land} & \textbf{0,432} & \textbf{0,539} & \textbf{14} \\
+\hline
 LSTM + LightGBM & 0,437 & 0,536 & 17 \\
+\hline
 Meta & 0,70 & 0,70 & --- \\
-\bottomrule
+\hline
 \end{tabular}
 \end{table}
 
@@ -305,19 +329,26 @@ En las 95 cuencas no vistas, la LSTM con ERA5-Land obtuvo un NSE mediano de 0,30
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccc}
-\toprule
+\begin{tabular}{|l|c|c|c|c|}
+\hline
 Modelo & NSE & KGE & NSE $<0$ & NSE $\geq 0{,}5$ \\
-\midrule
+\hline
 Vecino más cercano$^{\dagger}$ & $-0{,}426$ & 0,231 & 65 & 14 \\
+\hline
 IDW de 5 estaciones$^{\dagger}$ & $-0{,}114$ & 0,288 & 54 & 14 \\
+\hline
 Climatología de donantes & $-0{,}081$ & $-0{,}058$ & 56 & 11 \\
+\hline
 LightGBM regional & 0,257 & 0,445 & 25 & 24 \\
+\hline
 LSTM sin ERA5-Land & 0,276 & 0,438 & 22 & 24 \\
+\hline
 Transformer (1 semilla) & 0,203 & 0,351 & 30 & 19 \\
+\hline
 \textbf{LSTM con ERA5-Land} & \textbf{0,300} & \textbf{0,453} & \textbf{21} & \textbf{26} \\
+\hline
 Meta & 0,50 & --- & --- & --- \\
-\bottomrule
+\hline
 \multicolumn{5}{l}{\scriptsize $^{\dagger}$Usan el caudal observado de estaciones vecinas.}
 \end{tabular}
 \end{table}
@@ -342,17 +373,21 @@ Retirar la estación tiene un costo medible. En 62 cuencas que tienen caudal en 
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lccccc}
-\toprule
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
 Región & Cuencas & LSTM & LSTM sin & Light- & IDW$^{\dagger}$ \\
  & & ERA5-L. & ERA5-L. & GBM & \\
-\midrule
+\hline
 Orinoco & 14 & 0,72 & 0,64 & 0,68 & 0,57 \\
+\hline
 Caribe & 44 & 0,29 & 0,26 & 0,18 & $-0{,}60$ \\
+\hline
 Amazonas & 11 & 0,29 & 0,23 & 0,26 & $-0{,}01$ \\
+\hline
 Pacífico & 20 & 0,16 & 0,15 & 0,36 & 0,18 \\
+\hline
 Magdalena-Cauca & 6 & $-0{,}51$ & $-0{,}03$ & $-0{,}08$ & 0,05 \\
-\bottomrule
+\hline
 \end{tabular}
 \end{table}
 
@@ -441,20 +476,28 @@ Se usó Claude Code (Anthropic), un asistente de programación basado en un mode
 \label{tab:marco}
 \centering
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\columnwidth} >{\raggedright\arraybackslash}p{0.60\columnwidth}}
-\toprule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.30\columnwidth}|>{\raggedright\arraybackslash}p{0.60\columnwidth}|}
+\hline
 \textbf{Término} & \textbf{Definición} \\
-\midrule
+\hline
 Caudal medio diario & Promedio diario del volumen de agua que atraviesa una sección del río por unidad de tiempo. \\
+\hline
 Cuenca hidrográfica & Territorio cuyas aguas drenan hacia un mismo punto de salida. \\
+\hline
 Cuenca no aforada & Cuenca sin estación que mida su caudal. \\
+\hline
 Cuencas anidadas & Cuencas en las que una está dentro de otra, aguas arriba. \\
+\hline
 Forzantes & Variables meteorológicas diarias de entrada: lluvia, temperatura, evapotranspiración. \\
+\hline
 Firmas hidrológicas & Índices calculados con el caudal observado, como el caudal medio. \\
+\hline
 Regiones hidrológicas & Las cinco áreas hidrográficas del país: Caribe, Magdalena-Cauca, Orinoco, Amazonas y Pacífico. \\
+\hline
 Modelo regional & Único modelo entrenado con los datos de varias cuencas a la vez. \\
+\hline
 NSE y KGE & Métricas de ajuste entre caudal simulado y observado (ecuaciones~\eqref{eq:nse} y~\eqref{eq:kge}). \\
-\bottomrule
+\hline
 \end{tabular}
 \end{table}
 
