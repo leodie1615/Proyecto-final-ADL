@@ -29,35 +29,35 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Buenas tardes. Somos Santiago, Diego, Andrés y Sebastián. Nuestra pregunta es: **¿cuánta agua lleva un río que nadie mide?**
 
 ### 2. El problema (1:45)
-> Colombia depende del agua y sufre sus dos extremos. Cerca del **70 %** de la electricidad viene de centrales hidráulicas. La Niña de 2010–2011 afectó a **5,2 millones** de personas y costó cerca del 2 % del PIB. Hoy el IDEAM da un **75 %** de probabilidad de que el El Niño que viene sea el más fuerte registrado.
+> Colombia depende del agua y sufre sus dos extremos. Cerca del **70 %** de la electricidad viene de centrales hidráulicas. La Niña de 2010–2011 afectó a **5,2 millones** de personas y costó cerca del 2 % del PIB. Hoy el IDEAM da un **75 %** de probabilidad de que el El Niño que viene sea el más fuerte observado.
 >
-> Para operar un embalse, entregar una concesión de agua o planear un acueducto hace falta saber cuánta agua lleva el río, día a día. Pero el caudal solo se conoce donde hay una estación de aforo, y la mayoría de los ríos del país no la tiene.
+> Para operar un embalse, entregar una concesión de agua o planear un acueducto hace falta saber cuánta agua lleva el río, día a día. Pero el caudal solo se conoce donde hay una estación de aforo, y la mayoría de las cuencas del país no la tiene.
 >
-> Hay modelos de aprendizaje profundo que estiman el caudal en cuencas sin estación, pero se han probado en climas templados, con cientos de cuencas. En el trópico, con pocas cuencas y lluvia estimada por satélite, no sabemos cuánto rinden. Ese es nuestro problema: **estimar el caudal diario de un río colombiano sin estación, solo con su clima y las características de su cuenca.**
+> Hay modelos de aprendizaje profundo que predicen el caudal en cuencas sin estación, pero se han evaluado en climas templados, con cientos de cuencas. En el trópico, con pocas cuencas y precipitación satelital, no sabemos qué desempeño tienen. Ese es nuestro problema: **predecir el caudal diario de una cuenca colombiana sin estación, solo con forzantes meteorológicos y atributos de la cuenca.**
 
 ---
 
 ## Solución (Santi y Diego, 4:00)
 
 ### 3. Propuesta (Santi, 1:00)
-> Proponemos un solo modelo regional, una red LSTM, entrenada con las cuencas aforadas de todo el país. Recibe el clima diario y los atributos de la cuenca, nunca el caudal observado, y se aplica a cuencas que no vio.
+> Proponemos un solo modelo regional, una red LSTM, entrenada con las cuencas con estación de todo el país. Recibe forzantes meteorológicos diarios, como la precipitación y la temperatura, y atributos estáticos de la cuenca, nunca el caudal observado, y se aplica a cuencas que no vio.
 >
-> Medimos con el **NSE**: 1 es perfecto, y 0 equivale a predecir siempre el promedio, que en un río sin estación tampoco se conoce. Las metas salen de Kratzert 2019, que logró 0,74 con estación y 0,69 sin ella en Estados Unidos. Como tenemos menos de la mitad de cuencas y lluvia satelital, pusimos **0,70 con estación y 0,50 sin estación**.
+> Medimos con el **NSE**: 1 es perfecto, y 0 equivale a predecir siempre el caudal medio, que en una cuenca sin estación tampoco se conoce. Las metas salen de Kratzert 2019, que logró 0,74 con estación y 0,69 sin ella en Estados Unidos. Como tenemos menos de la mitad de cuencas y precipitación satelital, pusimos **0,70 con estación y 0,50 sin estación**.
 
 ### 4. Estado del arte (Santi, 0:45)
-> La LSTM regional es la referencia: en Estados Unidos, India y los Grandes Lagos llega a un NSE de 0,69 a 0,75 sin estación, y en caudal diario les gana a los Transformers. Lo que falta es evidencia en el trópico y una validación que no haga trampa. Diego les cuenta cómo lo hicimos.
+> La LSTM regional es el estándar: en Estados Unidos, India y los Grandes Lagos llega a un NSE de 0,69 a 0,75 sin estación, y en caudal diario les gana a los Transformers. Lo que falta es evidencia en el trópico y una validación que no haga trampa. Diego les cuenta cómo lo hicimos.
 
 ### 5. Datos y modelo (Diego, 1:15)
-> Partimos de CAMELS-COL: **346 cuencas** del IDEAM entre 1981 y 2022. Un control de calidad descartó 98: cuencas que sacaban más agua de la que les llovía, series planas o con un régimen que no correspondía a su lluvia. Quedaron **248**.
+> Partimos de CAMELS-COL: **346 cuencas** del IDEAM entre 1981 y 2022. Un control de calidad descartó 98: cuencas cuyo caudal superaba su precipitación, series planas o con un ciclo anual que no correspondía a su precipitación. Quedaron **248**.
 >
 > Agregamos 15 variables diarias de ERA5-Land, como la humedad del suelo. Las elegimos con LightGBM, que es rápido, y las confirmamos con la LSTM: mejoró 145 de 195 cuencas.
 >
-> Y quitamos las 11 firmas hidrológicas, porque se calculan con el caudal y en un río sin estación no existen. **El modelo nunca ve caudal observado.**
+> Y quitamos las 11 firmas hidrológicas, porque se calculan con el caudal y en una cuenca sin estación no existen. **El modelo nunca ve caudal observado.**
 
 ### 6. Validación (Diego, 1:00)
 > Evaluamos en dos etapas. Primero, en las mismas cuencas pero en años que no vio, 2016 a 2022.
 >
-> Después, la difícil: la cuenca sin estación. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**, una dentro de otra. Si retenemos una cuenca y entrenamos con la de aguas abajo, el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: **95 cuencas** que el modelo nunca vio. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés, los resultados.
+> Después, la difícil: la cuenca sin estación. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**, una dentro de otra. Si retenemos una cuenca y entrenamos con la de aguas abajo, hay fuga: el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: **95 cuencas** que el modelo nunca vio. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés, los resultados.
 
 ---
 
@@ -72,7 +72,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Empata con LightGBM, como predice la literatura cuando hay pocas cuencas, y le gana al Transformer, que quedó en 0,20.
 
 ### 9. Dónde falla (0:30)
-> Depende de la región: **0,72** en la Orinoquia, 0,16 en el Pacífico. Falla en montaña y en cuencas pequeñas, donde la lluvia satelital tiene más error. Acierta el volumen, pero solo detecta el 15 % de las crecientes: **sirve para conocer el régimen del río, no para alertas.** Sebastián se los muestra.
+> Depende de la región: **0,72** en el Orinoco, 0,16 en el Pacífico. Falla en montaña y en cuencas pequeñas, donde la precipitación satelital tiene más error. Acierta el volumen, pero solo detecta el 15 % de las crecientes: **sirve para conocer el régimen hidrológico de la cuenca, no para alertas.** Sebastián se los muestra.
 
 ---
 
@@ -81,18 +81,18 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ### 10. Demo del visor (3:20)
 **Antes de empezar:** el visor abierto en la pestaña del mapa y el video de respaldo listo por si falla la red.
 
-> Este es Caudal-COL, el visor. Imaginen que son un funcionario de una corporación autónoma y les piden una concesión en un río sin estación.
+> Este es Caudal-COL, el visor. Imaginen que son un funcionario de una corporación autónoma y les piden una concesión en una cuenca sin estación.
 
 **Caso 1: Orinoco, Guaviare (32107010), ~60 s**
-> Escojo la cuenca en el mapa. El visor la estima con el modelo que **nunca la vio**, que es exactamente la situación de un río sin estación. Aquí está la serie del modelo y la medida: sigue las temporadas de lluvia y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
+> Escojo la cuenca en el mapa. El visor la predice con el modelo que **nunca la vio**, que es exactamente la situación de una cuenca sin estación. Aquí está la serie predicha y la observada: sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
 
 **Caso 2: Caribe, Norte de Santander (16027100), ~60 s**
-> Este es el caso típico, con NSE de 0,30. El modelo acierta cuándo llueve y cuándo se seca el río, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve; para una alerta, no.
+> Este es el caso típico, con NSE de 0,30. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve; para una alerta, no.
 
 **Caso 3: Pacífico, Cauca (52027010), ~60 s**
-> Y aquí el modelo falla: el NSE es negativo. El visor lo advierte con la confianza baja de la región y el aviso de uso. Un usuario no especialista sabe así cuándo no confiar en la estimación.
+> Y aquí el modelo falla: el NSE es negativo. El visor lo advierte con la confianza baja de la región y el aviso de uso. Un usuario no especialista sabe así cuándo no confiar en la predicción.
 
-[Si el visor tiene el escenario de lluvia: mostrar un año tipo El Niño en el caso 1.]
+[Si el visor tiene el escenario de precipitación: mostrar un año tipo El Niño en el caso 1.]
 
 **Cómo funciona por dentro, ~20 s**
 > Por dentro son **15 modelos** exportados a ONNX, uno por partición y semilla, verificados contra PyTorch. No necesita la librería de entrenamiento: corre en cualquier servidor.
@@ -100,7 +100,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ### 11. Conclusiones (0:40)
 > En resumen: los datos quedaron listos y sin fuga. Con estación, 0,43 frente a 0,70: no se cumplió. Sin estación, 0,30 frente a 0,50, pero mejor que lo que se hace hoy. Y el visor funciona, con su confianza.
 >
-> El mensaje: **en Colombia, para un río sin estación, una LSTM regional estima el caudal mejor que copiar el de la estación vecina.** Sirve para el régimen, no para alertas. Muchas gracias.
+> El mensaje: **en Colombia, para una cuenca sin estación, una LSTM regional predice el caudal mejor que copiar el de la estación vecina.** Sirve para el régimen, no para alertas. Muchas gracias.
 
 ---
 
@@ -109,13 +109,13 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 Las responde quien presentó el tema. Las respuestas deben durar 30 segundos o menos.
 
 **1. ¿Por qué no llegaron a 0,50 sin estación?** (Andrés)
-> Hay tres razones. Primera, hay pocas cuencas: 229 de entrenamiento frente a 531 en Estados Unidos. Segunda, la lluvia satelital falla en montaña y en cuencas pequeñas: el NSE va de 0,06 en las de menos de 300 km² a 0,50 en las de más de 3000. Tercera, la calidad del caudal: 98 cuencas no pasaron el control.
+> Hay tres razones. Primera, hay pocas cuencas: 229 de entrenamiento frente a 531 en Estados Unidos. Segunda, la precipitación satelital falla en montaña y en cuencas pequeñas: el NSE va de 0,06 en las de menos de 300 km² a 0,50 en las de más de 3000. Tercera, la calidad del caudal: 98 cuencas no pasaron el control.
 
 **2. Si LightGBM empata, ¿para qué la LSTM?** (Andrés)
-> Con pocas cuencas empatan, como predice Gauch 2021. La LSTM tiene memoria propia; a LightGBM hay que darle a mano los promedios de la lluvia anterior. Con más cuencas la literatura muestra que la LSTM se distancia.
+> Con pocas cuencas empatan, como predice Gauch 2021. La LSTM tiene memoria propia; a LightGBM hay que darle a mano los promedios de la precipitación anterior. Con más cuencas la literatura muestra que la LSTM se distancia.
 
 **3. ¿Por qué el Transformer salió peor?** (Andrés; diapositiva 13 de respaldo)
-> Para el caudal diario basta resumir la lluvia reciente y la humedad acumulada, que la LSTM hace por construcción. Su atención lo confirma: mira sobre todo los últimos 2 a 5 días. Es una sola semilla, pero perdió en 68 de 95 cuencas.
+> Para el caudal diario basta resumir la precipitación reciente y la humedad acumulada, que la LSTM hace por construcción. Su atención lo confirma: mira sobre todo los últimos 2 a 5 días. Es una sola semilla, pero perdió en 68 de 95 cuencas.
 
 **4. ¿Cómo saben que no hubo fuga de información?** (Diego)
 > Hay tres controles: no hay caudal ni firmas hidrológicas en la entrada; se retienen sistemas de ríos completos; y la normalización se calculó solo con las cuencas y años de entrenamiento.
@@ -127,7 +127,7 @@ Las responde quien presentó el tema. Las respuestas deben durar 30 segundos o m
 > Es la limitación principal: su sistema principal siempre queda en el entrenamiento, así que solo se evaluaron 6 cuencas pequeñas de esa región sin estación.
 
 **7. ¿Cómo usaron la IA generativa?** (cualquiera)
-> Para la documentación, el preprocesamiento y el modelado. Todo resultado se validó al final contra los archivos que genera el código, y cada cita contra el artículo original.
+> Para la documentación, el preprocesamiento y el modelado. Todo resultado se verificó al final contra los archivos que genera el código, y cada cita contra el artículo original.
 
 **8. ¿Qué harían con más tiempo?** (Sebas)
-> Preentrenar con miles de cuencas de Caravan, probar otra lluvia como MSWEP, usar el caudal de una donante muy parecida y representar los embalses.
+> Preentrenar con miles de cuencas de Caravan, usar otra fuente de precipitación, como MSWEP, usar el caudal de una donante muy parecida y representar los embalses.
