@@ -21,10 +21,13 @@
 
 | Diapositivas | Quién | Tiempo |
 |---|---|---|
-| 1–4: título, problema, propuesta y estado del arte | Santi | 3:25 |
-| 5–6: datos, modelo y validación | Diego | 2:30 |
-| 7–10: resultados y errores | Andrés | 3:55 |
-| 11–12: despliegue y conclusiones | Sebas | 2:15 |
+| 1–2: problema | Santi | 2:00 |
+| 3–4: propuesta y estado del arte (solución) | Santi | 1:45 |
+| 5–6: datos, modelo y validación (solución) | Diego | 2:15 |
+| 7–9: resultados y análisis | Andrés | 2:00 |
+| 10–11: demo del visor y conclusiones | Sebas | 4:00 |
+
+**Acordado en la reunión del 29/11:** tiempos según la rúbrica (problema 2, solución 4, resultados 2, demo 4). Las diapositivas 12 y 13 son de respaldo para preguntas. Guion en `presentacion/pitch.md`.
 
 2. **Visor (Sebas):**
    - qué datos lee;
