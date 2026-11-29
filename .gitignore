@@ -27,3 +27,11 @@ venv/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# LaTeX: archivos auxiliares de la compilación
+entregables/articulo/*.aux
+entregables/articulo/*.bbl
+entregables/articulo/*.blg
+entregables/articulo/*.fdb_latexmk
+entregables/articulo/*.fls
+entregables/articulo/*.log
