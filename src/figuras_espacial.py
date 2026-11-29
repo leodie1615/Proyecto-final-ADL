@@ -22,6 +22,8 @@ NOMBRES = {"sim_lstm": "LSTM regional", "lgbm": "LightGBM regional", "vecino": "
            "clim_donantes": "Climatología de donantes"}
 COLOR_BASE = "#a35bd6"   # LSTM base, solo en las figuras de otra variante
 ETIQUETAS = {"era5l": "ERA5-Land", "transformer": "Transformer"}
+REGIONES = {"Amazon": "Amazonas", "Caribbean": "Caribe", "Orinoco": "Orinoco", "Pacific": "Pacífico",
+            "Magdalena-Cauca": "Magdalena-Cauca"}
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": TEXTO2, "axes.labelcolor": TEXTO, "xtick.color": TEXTO2,
                      "ytick.color": TEXTO2, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": REJILLA, "grid.linewidth": 0.6, "savefig.dpi": 300})
@@ -76,7 +78,7 @@ def mapa(cuencas: pd.DataFrame, sufijo: str = "", variante: str = "base") -> Non
     ax.set_title(f"NSE del LSTM por cuenca no vista{titulo(variante)}", fontsize=9, loc="left")
     ax.legend(frameon=False, fontsize=7, loc="lower left")
     fig.tight_layout()
-    fig.savefig(FIG / f"espacial{sufijo}-mapa-nse.png")
+    fig.savefig(FIG / f"espacial{sufijo}-mapa-nse.png", bbox_inches="tight")
 
 
 def hidrogramas(series: pd.DataFrame, cuencas: pd.DataFrame, sufijo: str = "", variante: str = "base") -> None:
@@ -92,8 +94,8 @@ def hidrogramas(series: pd.DataFrame, cuencas: pd.DataFrame, sufijo: str = "", v
         ax.plot(d.index, d["sim_lstm"], color=COLORES["sim_lstm"], lw=1.5, label=nombre("sim_lstm", variante))
         ax.plot(d.index, d["vecino"], color=COLORES["vecino"], lw=1, alpha=0.9, label=NOMBRES["vecino"])
         c = cuencas.loc[g]
-        ax.set_title(f"{g} ({c['region']}, {c['area_km2']:,.0f} km²), {anio}: NSE LSTM {c['NSE_sim_lstm']:.2f}, "
-                     f"vecino {c['NSE_vecino']:.2f}", fontsize=8, loc="left", color=TEXTO)
+        ax.set_title(f"{g} ({REGIONES.get(c['region'], c['region'])}, {c['area_km2']:.0f} km²), {anio}: NSE LSTM {c['NSE_sim_lstm']:.2f}, "
+                     f"vecino {c['NSE_vecino']:.2f}".replace(".", ","), fontsize=8, loc="left", color=TEXTO)
         ax.set_ylabel("Caudal (mm/día)")
     axes[0].legend(frameon=False, fontsize=7, ncol=3, loc="upper right")
     fig.tight_layout()
