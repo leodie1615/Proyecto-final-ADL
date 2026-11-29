@@ -43,6 +43,7 @@ REFERENCIAS = {"era5l": {"LSTM regional base (forzantes CAMELS-COL)": ("base", "
                "transformer": {"LSTM ERA5-Land, semilla 42": ("era5l", "sim_lstm_s42"),
                                "LSTM ERA5-Land (ensamble)": ("era5l", "sim_lstm")},
                "estacional": {"LSTM ERA5-Land, semilla 42": ("era5l", "sim_lstm_s42"),
+                              "LSTM ERA5-Land, semilla 43": ("era5l", "sim_lstm_s43"),
                               "LSTM ERA5-Land (ensamble)": ("era5l", "sim_lstm")}}
 
 

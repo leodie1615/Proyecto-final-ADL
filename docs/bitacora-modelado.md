@@ -947,7 +947,7 @@ Diferencias por cuenca (A − B):
   - semillas 42, 43 y 44 en ensamble;
   - la referencia de cuenca vista es la corrida C1 (o C2) de cada semilla, en las mismas 62 cuencas y días de 2016–2022.
 - **Código nuevo en `src/`:**
-  - `flujo_espacial.py`: entrena y evalúa. Variantes `base`, `era5l` y `transformer`; salta las corridas ya evaluadas.
+  - `flujo_espacial.py`: entrena y evalúa. Variantes `base`, `era5l`, `transformer` y `estacional`; salta las corridas ya evaluadas.
   - `baselines_espacial.py`: tres referencias por partición.
   - `resultados_espacial.py`: métricas en los mismos días, Wilcoxon, por región y por partición.
   - `figuras_espacial.py`: CDF, mapa e hidrogramas.
@@ -957,7 +957,7 @@ Diferencias por cuenca (A − B):
   - LightGBM regional con las 83 variables de la sección 8.3.
 - **Error corregido:** `gauge_lat` y `gauge_lon` están en metros de World Mercator (EPSG:3395), no en grados. Se convierten con `mercator_a_grados`. El vecino queda a 44 km en mediana; leídas como grados, saldría a 653 km.
 - **Datos:** la base de ERA5-Land (`data/processed_era5land`) la pasó Diego el 27/11 y se validó: 248 cuencas, 1981–2022.
-- **Tiempo de entrenamiento** (RTX 3050): 33 min por corrida en la variante base y 42 min en la de ERA5-Land. El Transformer va a unos 85 min por corrida.
+- **Tiempo de entrenamiento** (RTX 3050): 33 min por corrida en la variante base y 42 min en la de ERA5-Land. El Transformer, unos 95 min por corrida.
 - **Incidente:** el 27/11 a las 20:05, el temporizador `apagado-nocturno` apagó el equipo a mitad de una corrida de ERA5-Land. Se reanudó a las 22:38 y el script saltó las corridas ya hechas.
 
 **Resultados en las 95 cuencas no vistas, 1981–2022** (medianas; NSE = R² por cuenca):
@@ -998,8 +998,19 @@ Diferencias por cuenca (A − B):
 - **El modelo final sigue siendo el LSTM con ERA5-Land.** Se eligió en la etapa 1 (sección 22) y la etapa 2 no lo contradice.
 - El promedio con LightGBM no se elige: su ventaja (59 de 95 cuencas, p = 0,003) se observó mirando las cuencas retenidas, y la mediana casi no cambia.
 
-**En curso (28/11):**
-- el Transformer de NeuralHydrology con las entradas de ERA5-Land, semilla 42, 5 particiones (mejora B3 del plan);
+**Área de la cuenca** (28/11, LSTM con ERA5-Land): el NSE mediano sube con el área: 0,06 con menos de 300 km² (16 cuencas), 0,24 entre 300 y 1000, 0,39 entre 1000 y 3000, y 0,50 con más de 3000 (31). Spearman 0,54; sin la Orinoquia, 0,38, y positiva dentro de cada región. Es el patrón de Jimenez Osorio et al. (2026) con datos mensuales: en una cuenca de pocas celdas, el error de la lluvia satelital no se compensa.
+
+**Transformer** (mejora B3, 28/11; `python src/flujo_espacial.py entrenar --variante transformer --semillas 42 --sin-temporal`):
+- **Configuración, fijada antes de ver resultados:** las mismas entradas, particiones, pérdida, lote y épocas que el LSTM con ERA5-Land; 2 capas de codificador, 4 cabezas, embedding de 64 + 64, tasa de aprendizaje 1e-4. Unos 95 min por partición.
+- **Incidente:** el apagado de las 19:43 cortó la partición 4 en la época 2; se relanzó a las 20:09 y la carpeta cortada quedó como `..._incompleta`.
+- **Resultado:** NSE mediano 0,203 y KGE 0,351 (30 cuencas con NSE < 0, 19 con NSE ≥ 0,5). Frente al LSTM con ERA5-Land de la misma semilla (0,288), mejora solo en 27 de 95 cuencas (p < 10⁻⁴); frente al ensamble, en 20. Sí supera a las referencias que no son modelos de aprendizaje automático: a la climatología de donantes en 74 cuencas, al vecino en 72 y a IDW en 61. Contra LightGBM pierde (29 de 95, p = 0,002).
+- **Errores:** suaviza más las crecientes que el LSTM (FHV −38 %, α = 0,62; volumen bien, β = 0,98). Por región: Orinoco 0,62, Amazonía 0,22, Caribe 0,18, Pacífico 0,12, Magdalena-Cauca −0,16.
+- **Atención** (`src/atencion_transformer.py`; laboratorio 7): en tres cuencas retenidas (Amazonas, Caribe y Orinoco), la última capa pone entre el 10 y el 14 % de la atención en los últimos 7 días (uniforme: 1,9 %), entre el 27 y el 38 % en los últimos 30 y entre el 48 y el 63 % en los últimos 90. El máximo está a 2–5 días del día predicho y después de unos 100 días el peso queda por debajo del uniforme (`docs/figuras/espacial-transformer-atencion.png`).
+- **Lectura:** coincide con Liu et al. (2025). Para el caudal diario basta un estado que resuma la lluvia reciente y la humedad acumulada, que el LSTM tiene por construcción; el Transformer debe aprenderlo con 229 cuencas por partición. Con una sola semilla la diferencia de mediana (0,085) es del orden de la dispersión entre semillas del LSTM (0,08), pero pierde en 68 de 95 cuencas.
+- **Nota:** en la tabla de comparaciones de `resultados_espacial.py --variante transformer`, las filas que dicen "LSTM − …" son del Transformer, que es el modelo principal de esa variante.
+
+**En curso (28/11, noche):**
+- la variante `estacional` (mejora B4, exploratoria): 9 atributos de estacionalidad de la lluvia (`src/atributos_estacionales.py`), semillas 42 y 43;
 - el despliegue en el visor Caudal-COL de Sebastián (plan, fase C).
 
 ---
@@ -1021,7 +1032,8 @@ Diferencias por cuenca (A − B):
 | (sin carpeta: script aparte) | Piloto de ERA5 con LightGBM, 30 cuencas, 2001–2010 | 500 árboles por bloque | 0,490 / 0,493 / 0,378 |
 | `espacial_p{1..5}_s{42,43,44}_*` | Etapa 2, variante base, 15 corridas (sección 24) | 3 fijas | 0,276 en ensamble (95 cuencas no vistas, 1981–2022) |
 | `espacial_era5l_p{1..5}_s{42,43,44}_*` | Etapa 2 con ERA5-Land, 15 corridas (sección 24) | 3 fijas | 0,300 en ensamble |
-| `espacial_transformer_p{1..5}_s42_*` | Etapa 2, Transformer con las entradas de ERA5-Land (sección 24) | 3 fijas | en curso |
+| `espacial_transformer_p{1..5}_s42_*` | Etapa 2, Transformer con las entradas de ERA5-Land (sección 24) | 3 fijas | 0,203 (1 semilla) |
+| `espacial_estacional_p{1..5}_s{42,43}_*` | Etapa 2, LSTM con ERA5-Land + 9 atributos de estacionalidad (B4, exploratoria; sección 24) | 3 fijas | en curso |
 | `runs/flujo_espacial/baselines.parquet` | Referencias de la etapa 2: donantes, vecino y LightGBM (sección 24) | — | −0,081 / −0,426 / 0,257 |
 
 ---

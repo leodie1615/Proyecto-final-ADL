@@ -1,0 +1,31 @@
+umbral,T (años),modelo,eventos observados,eventos del modelo,aciertos,coinciden,recall,precisión,F1,cuencas
+umbral observado,2,Transformer,2045,753,71,71,0.035,0.094,0.051,78
+umbral propio,2,Transformer,2045,2513,331,331,0.162,0.132,0.145,78
+umbral observado,5,Transformer,623,328,16,16,0.026,0.049,0.034,78
+umbral propio,5,Transformer,623,721,57,57,0.091,0.079,0.085,78
+umbral observado,10,Transformer,273,149,7,7,0.026,0.047,0.033,78
+umbral propio,10,Transformer,273,240,16,16,0.059,0.067,0.062,78
+umbral observado,2,"LSTM ERA5-Land, semilla 42",2045,504,86,86,0.042,0.171,0.067,78
+umbral propio,2,"LSTM ERA5-Land, semilla 42",2045,1839,292,292,0.143,0.159,0.15,78
+umbral observado,5,"LSTM ERA5-Land, semilla 42",623,151,15,15,0.024,0.099,0.039,78
+umbral propio,5,"LSTM ERA5-Land, semilla 42",623,598,57,57,0.091,0.095,0.093,78
+umbral observado,10,"LSTM ERA5-Land, semilla 42",273,63,4,4,0.015,0.063,0.024,78
+umbral propio,10,"LSTM ERA5-Land, semilla 42",273,248,18,18,0.066,0.073,0.069,78
+umbral observado,2,LightGBM regional,2045,557,70,70,0.034,0.126,0.054,78
+umbral propio,2,LightGBM regional,2045,1980,302,302,0.148,0.153,0.15,78
+umbral observado,5,LightGBM regional,623,198,10,10,0.016,0.051,0.024,78
+umbral propio,5,LightGBM regional,623,608,53,53,0.085,0.087,0.086,78
+umbral observado,10,LightGBM regional,273,109,3,3,0.011,0.028,0.016,78
+umbral propio,10,LightGBM regional,273,240,15,15,0.055,0.062,0.058,78
+umbral observado,2,Vecino más cercano,2045,2789,242,242,0.118,0.087,0.1,78
+umbral propio,2,Vecino más cercano,2045,2093,264,264,0.129,0.126,0.128,78
+umbral observado,5,Vecino más cercano,623,1656,57,57,0.091,0.034,0.05,78
+umbral propio,5,Vecino más cercano,623,558,37,37,0.059,0.066,0.063,78
+umbral observado,10,Vecino más cercano,273,1276,24,24,0.088,0.019,0.031,78
+umbral propio,10,Vecino más cercano,273,258,11,11,0.04,0.043,0.041,78
+umbral observado,2,Climatología de donantes,2045,62,0,0,0.0,0.0,,78
+umbral propio,2,Climatología de donantes,2045,1426,39,39,0.019,0.027,0.022,78
+umbral observado,5,Climatología de donantes,623,22,0,0,0.0,0.0,,78
+umbral propio,5,Climatología de donantes,623,996,7,7,0.011,0.007,0.009,78
+umbral observado,10,Climatología de donantes,273,22,0,0,0.0,0.0,,78
+umbral propio,10,Climatología de donantes,273,619,0,0,0.0,0.0,,78

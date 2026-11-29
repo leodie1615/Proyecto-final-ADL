@@ -1,0 +1,21 @@
+modelo,mismo sistema,distancia,pares,r_mediana,fraccion_r_mayor_0_3
+LightGBM regional,False,< 50 km,66,0.176,0.167
+LightGBM regional,False,50–100 km,201,0.114,0.065
+LightGBM regional,False,100–200 km,276,0.042,0.036
+LightGBM regional,False,200–400 km,546,0.027,0.022
+LightGBM regional,False,≥ 400 km,3081,0.004,0.006
+LightGBM regional,True,< 50 km,112,0.389,0.679
+LightGBM regional,True,50–100 km,77,0.18,0.286
+LightGBM regional,True,100–200 km,39,0.175,0.333
+LightGBM regional,True,200–400 km,6,0.49,0.833
+LightGBM regional,True,≥ 400 km,17,0.114,0.059
+Transformer,False,< 50 km,66,0.138,0.167
+Transformer,False,50–100 km,198,0.094,0.116
+Transformer,False,100–200 km,272,0.015,0.062
+Transformer,False,200–400 km,533,0.005,0.026
+Transformer,False,≥ 400 km,3031,0.008,0.01
+Transformer,True,< 50 km,107,0.445,0.794
+Transformer,True,50–100 km,77,0.221,0.416
+Transformer,True,100–200 km,39,0.298,0.487
+Transformer,True,200–400 km,6,0.532,0.833
+Transformer,True,≥ 400 km,17,0.169,0.118
