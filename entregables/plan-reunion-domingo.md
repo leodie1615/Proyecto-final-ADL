@@ -31,7 +31,7 @@
    - si los 15 modelos ONNX (20 MB) van al repositorio;
    - dónde se publica;
    - una captura para la diapositiva 11 y para la Fig. 4 del artículo.
-3. **Nombre exacto de la maestría**, para la nota de autores.
+3. ~~Nombre exacto de la maestría~~: Maestría en Ingeniería de la Información (MINE), ya está en la nota de autores.
 4. **Revisión del artículo**, cada uno su parte:
 
 | Sección | Revisa | Qué mirar |
