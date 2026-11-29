@@ -40,7 +40,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ## Solución (Santi y Diego, 4:00)
 
 ### 3. Propuesta (Santi, 1:00)
-> Proponemos un solo modelo regional, una red LSTM, entrenada con las cuencas con estación de todo el país. Recibe forzantes meteorológicos diarios, como la precipitación y la temperatura, y atributos estáticos de la cuenca, nunca el caudal observado, y se aplica a cuencas que no vio.
+> Proponemos un solo modelo regional, una red LSTM, entrenada con las cuencas con estación de todo el país. Recibe forzantes meteorológicos diarios, como la precipitación y la temperatura, y atributos estáticos de la cuenca, nunca el caudal observado. Lo evaluamos en cuencas con estación no vistas: cuencas medidas que sacamos del entrenamiento para simular que no tienen estación.
 >
 > Medimos con el **NSE**: 1 es perfecto, y 0 equivale a predecir siempre el caudal medio, que en una cuenca sin estación tampoco se conoce. Las metas salen de Kratzert 2019, que logró 0,74 con estación y 0,69 sin ella en Estados Unidos. Como tenemos menos de la mitad de cuencas y precipitación satelital, pusimos **0,70 con estación y 0,50 sin estación**.
 
@@ -57,7 +57,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ### 6. Validación (Diego, 1:00)
 > Evaluamos en dos etapas. Primero, en las mismas cuencas pero en años que no vio, 2016 a 2022.
 >
-> Después, la difícil: la cuenca sin estación. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**, una dentro de otra. Si retenemos una cuenca y entrenamos con la de aguas abajo, hay fuga: el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: **95 cuencas** que el modelo nunca vio. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés, los resultados.
+> Después, la difícil: la cuenca sin estación. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**, una dentro de otra. Si retenemos una cuenca y entrenamos con la de aguas abajo, hay fuga: el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: **95 cuencas con estación no vistas**. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés, los resultados.
 
 ---
 
@@ -67,7 +67,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Con estación, la LSTM llegó a **0,43**, lejos de 0,70. El Orinoco y el Amazonas sí alcanzan la meta; Magdalena-Cauca se queda en 0,38, probablemente por embalses y cambios en el uso del suelo que el modelo no conoce.
 
 ### 8. Sin estación, el resultado central (1:00)
-> En las 95 cuencas que nunca vio, el NSE fue **0,30**: no llega a la meta de 0,50. Pero lo que se hace hoy, copiar o interpolar el caudal de la estación vecina, da valores negativos. La LSTM le gana al vecino en **82 de 95 cuencas**, aunque el vecino usa caudal medido.
+> En las 95 cuencas con estación no vistas, el NSE fue **0,30**: no llega a la meta de 0,50. Pero lo que se hace hoy, copiar o interpolar el caudal de la estación vecina, da valores negativos. La LSTM le gana al vecino en **82 de 95 cuencas**, aunque el vecino usa caudal medido.
 >
 > Empata con LightGBM, como predice la literatura cuando hay pocas cuencas, y le gana al Transformer, que quedó en 0,20.
 
@@ -84,7 +84,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Este es Caudal-COL, el visor. Imaginen que son un funcionario de una corporación autónoma y les piden una concesión en una cuenca sin estación.
 
 **Caso 1: Orinoco, Guaviare (32107010), ~60 s**
-> Escojo la cuenca en el mapa. El visor la predice con el modelo que **nunca la vio**, que es exactamente la situación de una cuenca sin estación. Aquí está la serie predicha y la observada: sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
+> Escojo la cuenca en el mapa. El visor la predice con el modelo que **no la vio**: es una cuenca con estación no vista, la misma situación de una cuenca sin estación. Aquí está la serie predicha y la observada: sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
 
 **Caso 2: Caribe, Norte de Santander (16027100), ~60 s**
 > Este es el caso típico, con NSE de 0,30. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve; para una alerta, no.

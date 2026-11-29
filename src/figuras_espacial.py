@@ -42,7 +42,7 @@ def cdf(cuencas: pd.DataFrame, sufijo: str = "", variante: str = "base") -> None
     ax.axvline(0.5, color=TEXTO2, lw=0.8, ls="--")
     ax.text(0.52, 0.04, "meta 0,50", color=TEXTO2, fontsize=7)
     ax.set(xlim=(-1, 1), ylim=(0, 1), xlabel="NSE por cuenca (valores < −1 en −1)", ylabel="Fracción de cuencas")
-    ax.set_title(f"NSE en las {len(cuencas)} cuencas no vistas (1981–2022){titulo(variante)}", fontsize=9, loc="left")
+    ax.set_title(f"NSE en las {len(cuencas)} cuencas con estación no vistas (1981–2022){titulo(variante)}", fontsize=9, loc="left")
     # leyenda debajo del eje para no tapar las curvas
     ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=2,
               title="Mediana entre paréntesis", title_fontsize=7)
@@ -74,9 +74,9 @@ def mapa(cuencas: pd.DataFrame, sufijo: str = "", variante: str = "base") -> Non
                label="NSE < 0", zorder=3)
     sc = ax.scatter(cuencas.loc[~neg, "lon"], cuencas.loc[~neg, "lat"], c=v[~neg], cmap="Blues", vmin=-0.2, vmax=1,
                     s=26, edgecolor="white", linewidth=0.8, zorder=4)
-    fig.colorbar(sc, ax=ax, shrink=0.7, label="NSE del LSTM (cuenca no vista)")
+    fig.colorbar(sc, ax=ax, shrink=0.7, label="NSE de la LSTM")
     ax.set(xlabel="Longitud (°)", ylabel="Latitud (°)", aspect="equal")
-    ax.set_title(f"NSE del LSTM por cuenca no vista{titulo(variante)}", fontsize=9, loc="left")
+    ax.set_title(f"NSE de la LSTM por cuenca con estación no vista{titulo(variante)}", fontsize=9, loc="left")
     ax.legend(frameon=False, fontsize=7, loc="lower left")
     fig.tight_layout()
     fig.savefig(FIG / f"espacial{sufijo}-mapa-nse.png", bbox_inches="tight")

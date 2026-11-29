@@ -97,19 +97,19 @@ def main() -> None:
         ax = fig.add_subplot(2, 3, 4 + j)
         a = pesos.loc[pico].to_numpy()[::-1][:90]
         lluvia = pr.loc[:pico].iloc[::-1].iloc[:90].to_numpy()
-        ax.bar(np.arange(90), lluvia, color="#c9c9c9", width=1.0, label="Lluvia")
+        ax.bar(np.arange(90), lluvia, color="#c9c9c9", width=1.0, label="Precipitación")
         ax2 = ax.twinx()
         ax2.plot(np.arange(90), a, color=COLORES[j], lw=1.4, label="Atención")
         ax.set(xlabel="Días antes del pico", title=f"{region}, pico del {pico:%d/%m/%Y}")
         ax.title.set_fontsize(8)
         ax.invert_xaxis()
         if j == 0:
-            ax.set_ylabel("Lluvia (mm/día)")
+            ax.set_ylabel("Precipitación (mm/día)")
         if j == 2:
             ax2.set_ylabel("Atención")
     perfil_ax.axhline(1 / 365, color="#666666", ls="--", lw=0.8, label="Uniforme (1/365)")
     perfil_ax.set(xscale="log", xlabel="Días antes del día predicho (escala logarítmica)", ylabel="Atención media",
-                  title="Atención del Transformer sobre la ventana de 365 días, cuencas no vistas")
+                  title="Atención del Transformer sobre la ventana de 365 días, cuencas con estación no vistas")
     perfil_ax.title.set_fontsize(9)
     perfil_ax.legend(frameon=False, fontsize=7)
     fig.tight_layout()
