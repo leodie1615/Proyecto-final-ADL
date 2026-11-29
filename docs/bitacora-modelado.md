@@ -1009,8 +1009,14 @@ Diferencias por cuenca (A − B):
 - **Lectura:** coincide con Liu et al. (2025). Para el caudal diario basta un estado que resuma la lluvia reciente y la humedad acumulada, que el LSTM tiene por construcción; el Transformer debe aprenderlo con 229 cuencas por partición. Con una sola semilla la diferencia de mediana (0,085) es del orden de la dispersión entre semillas del LSTM (0,08), pero pierde en 68 de 95 cuencas.
 - **Nota:** en la tabla de comparaciones de `resultados_espacial.py --variante transformer`, las filas que dicen "LSTM − …" son del Transformer, que es el modelo principal de esa variante.
 
-**En curso (28/11, noche):**
-- la variante `estacional` (mejora B4, exploratoria): 9 atributos de estacionalidad de la lluvia (`src/atributos_estacionales.py`), semillas 42 y 43;
+**Atributos de estacionalidad de la lluvia** (mejora B4, exploratoria; 28 y 29/11; `python src/atributos_estacionales.py` y `python src/flujo_espacial.py entrenar --variante estacional --semillas 42 43 --sin-temporal`):
+- **Qué se agregó:** 9 atributos calculados con la lluvia de 1981–2010 (nunca con el caudal): índice de estacionalidad, concentración y momento medio del año (Markham), prominencia del segundo pico (bimodalidad: Magdalena-Cauca 0,60, Orinoco 0,08) y fracción de la lluvia en cada trimestre. Son 56 atributos en lugar de 47.
+- **Resultado, ensamble de 2 semillas:** NSE mediano 0,299 y KGE 0,478, frente a 0,300 y 0,453 del LSTM con ERA5-Land (3 semillas). Mejora en 54 de 95 cuencas, p = 0,07. Por semilla se mueve en los dos sentidos: 0,265 frente a 0,288 con la 42 y 0,315 frente a 0,207 con la 43.
+- **Por región:** Orinoco 0,75 (0,72), Amazonía 0,29 (0,29), Caribe 0,28 (0,29), Pacífico 0,18 (0,16), Magdalena-Cauca 0,22 (−0,51, 6 cuencas).
+- **Conclusión:** no mejora de forma clara. Como se juzgó con las mismas 95 cuencas retenidas, tampoco se podría adoptar sin sesgar la prueba. El modelo final no cambia.
+- **Incidentes:** la partición 3 de la semilla 43 murió con SIGSEGV a las 04:54 (se repitió; la carpeta cortada quedó como `..._incompleta`). Desde las 05:40 la GPU quedó trabada en el estado P5, con la memoria a 810 MHz de 7001 y 35 W: la partición 4 tardó 106 min en lugar de 41. Cambiar el perfil de energía no la soltó; `sudo systemctl restart nvidia-powerd` sí (P0, 7001 MHz, 66 W). La partición 5 se reinició y tomó 42 min.
+
+**En curso (29/11):**
 - el despliegue en el visor Caudal-COL de Sebastián (plan, fase C).
 
 ---
@@ -1033,7 +1039,7 @@ Diferencias por cuenca (A − B):
 | `espacial_p{1..5}_s{42,43,44}_*` | Etapa 2, variante base, 15 corridas (sección 24) | 3 fijas | 0,276 en ensamble (95 cuencas no vistas, 1981–2022) |
 | `espacial_era5l_p{1..5}_s{42,43,44}_*` | Etapa 2 con ERA5-Land, 15 corridas (sección 24) | 3 fijas | 0,300 en ensamble |
 | `espacial_transformer_p{1..5}_s42_*` | Etapa 2, Transformer con las entradas de ERA5-Land (sección 24) | 3 fijas | 0,203 (1 semilla) |
-| `espacial_estacional_p{1..5}_s{42,43}_*` | Etapa 2, LSTM con ERA5-Land + 9 atributos de estacionalidad (B4, exploratoria; sección 24) | 3 fijas | en curso |
+| `espacial_estacional_p{1..5}_s{42,43}_*` | Etapa 2, LSTM con ERA5-Land + 9 atributos de estacionalidad (B4, exploratoria; sección 24) | 3 fijas | 0,299 en ensamble de 2 semillas |
 | `runs/flujo_espacial/baselines.parquet` | Referencias de la etapa 2: donantes, vecino y LightGBM (sección 24) | — | −0,081 / −0,426 / 0,257 |
 
 ---
