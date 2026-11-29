@@ -36,6 +36,8 @@ Detalle en la bitácora (sección 24), en el notebook de modelado (secciones 7, 
 |---|---|
 | `proyecto-final-preprocesamiento.ipynb` | **Parte 1.** Sección 1: CAMELS-COL limpio en `data/processed/`. Sección 2: 15 forzantes de ERA5-Land y una segunda base en `data/processed_era5land/` |
 | `proyecto-final-modelado.ipynb` | **Parte 2.** Configuración, estrategia, particiones espaciales, etapa 1 (flujo temporal: LSTM, LightGBM, ERA5-Land, selección de variables y modelo final), etapa 2 (flujo espacial), baselines y resultados de cada etapa |
+| `entregables/` | **Entrega final.** `articulo/`: artículo en LaTeX (IEEEtran), PDF, referencias y figuras; se sube a Overleaf. `presentacion/`: `presentacion-final.pptx` y `pitch.md` (guion por diapositiva y preguntas probables). `plan-reunion-domingo.md`: reparto y calendario |
+| `despliegue/modelos/` | Los 15 LSTM de la etapa 2 (5 particiones × 3 semillas) en ONNX, con la normalización incluida, y un `.json` por modelo con sus entradas. Los genera `src/exportar_modelo.py`; los usa el visor Caudal-COL |
 | `docs/bitacora-modelado.md` | **Registro de cada paso, decisión y resultado.** Conviene empezar por el resumen del inicio |
 | `docs/registro-variables.csv` | Variables usadas en cada iteración, con su fuente, su cálculo y su efecto medido |
 | `docs/variables-candidatas.csv`, `docs/alternativas-mejora.csv` | Catálogos de variables y de alternativas para mejorar el modelo |
