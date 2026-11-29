@@ -5,6 +5,7 @@ Uso, desde la raíz del repositorio:
     python src/flujo_espacial.py estado
     python src/flujo_espacial.py entrenar --variante era5l --semillas 42 43 44   # mejora B1 del plan
     python src/flujo_espacial.py entrenar --variante transformer --semillas 42 --sin-temporal   # B3
+    python src/flujo_espacial.py entrenar --variante estacional --semillas 42 --sin-temporal    # B4
 
 Variantes (`--variante`):
 - `base`: forzantes de CAMELS-COL (`configs/base.yml`, `data/processed`). Corridas `espacial_p{k}_s{semilla}`.
@@ -12,6 +13,9 @@ Variantes (`--variante`):
   más 15 de ERA5-Land y 47 atributos, `data/processed_era5land`). Corridas `espacial_era5l_p{k}_s{semilla}`.
 - `transformer`: las mismas entradas, datos, particiones, épocas, pérdida y lote que `era5l`; solo cambia la
   arquitectura (`TRANSFORMER`). Es la comparación B3 del plan, en igualdad de condiciones con el LSTM.
+- `estacional`: `era5l` más los 9 atributos de estacionalidad de la lluvia de `src/atributos_estacionales.py`
+  (`data/processed_era5land_estacional`). Es la mejora B4: análisis exploratorio, porque se juzga con las mismas 95
+  cuencas retenidas; no cambia el modelo final.
 
 Diseño (fijado antes de ver resultados; notebook de modelado, secciones 3, 4 y 7):
 - Partición k: entrena con las cuencas fuera de la partición (1981–2010) y simula las retenidas en todo su
@@ -41,7 +45,9 @@ DIR_REGISTRO = DIR_CORRIDAS / "flujo_espacial"
 N_PARTICIONES = 5
 EPOCAS = 3
 REGISTRO_COMPLETO = ("01/01/1981", "31/12/2022")
-VARIANTES = ("base", "era5l", "transformer")
+VARIANTES = ("base", "era5l", "transformer", "estacional")
+ATRIBUTOS_ESTACIONALES = ["pr_estacionalidad", "pr_concentracion", "pr_momento_cos", "pr_momento_sin", "pr_bimodalidad",
+                          "pr_frac_dic_feb", "pr_frac_mar_may", "pr_frac_jun_ago", "pr_frac_sep_nov"]
 # Transformer de NeuralHydrology, fijado antes de ver resultados. Las entradas pasan por una capa de embedding
 # (64 dinámicas + 64 estáticas = 128, divisible por 4 cabezas); 2 capas de codificador, como en los ejemplos de
 # NeuralHydrology y Liu et al. (2025). Tasa de aprendizaje 1e-4: sin calentamiento, 5e-4 suele desestabilizar
@@ -64,6 +70,9 @@ def config_base(variante: str = "base", semilla: int = 42) -> dict:
         for k in ("hidden_size", "initial_forget_bias"):
             c.pop(k, None)
         c.update(TRANSFORMER)
+    if variante == "estacional":
+        c.update(data_dir="data/processed_era5land_estacional",
+                 static_attributes=list(c["static_attributes"]) + ATRIBUTOS_ESTACIONALES)
     return c
 
 

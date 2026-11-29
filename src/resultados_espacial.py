@@ -41,7 +41,9 @@ PRINCIPAL = "LSTM regional (ensamble)"   # nombre del modelo de la variante en l
 # Modelos de otras variantes que se agregan como referencia: nombre → (variante, columna de su series_espacial)
 REFERENCIAS = {"era5l": {"LSTM regional base (forzantes CAMELS-COL)": ("base", "sim_lstm")},
                "transformer": {"LSTM ERA5-Land, semilla 42": ("era5l", "sim_lstm_s42"),
-                               "LSTM ERA5-Land (ensamble)": ("era5l", "sim_lstm")}}
+                               "LSTM ERA5-Land (ensamble)": ("era5l", "sim_lstm")},
+               "estacional": {"LSTM ERA5-Land, semilla 42": ("era5l", "sim_lstm_s42"),
+                              "LSTM ERA5-Land (ensamble)": ("era5l", "sim_lstm")}}
 
 
 def leer_test(run_dir: Path) -> dict[str, pd.DataFrame]:
@@ -107,7 +109,8 @@ def comparar(nombre: str, a: pd.DataFrame, b: pd.DataFrame, metrica: str = "NSE"
 def main(variante: str = "base") -> None:
     """Calcula y guarda las tablas de la variante e imprime el resumen."""
     global PRINCIPAL
-    PRINCIPAL = "Transformer regional" if variante == "transformer" else "LSTM regional (ensamble)"
+    PRINCIPAL = {"transformer": "Transformer regional", "estacional": "LSTM con estacionalidad"}.get(
+        variante, "LSTM regional (ensamble)")
     pref = prefijo(variante)
     salida = DIR if variante == "base" else DIR / variante
     docs = "flujo-espacial" if variante == "base" else f"flujo-espacial-{variante}"

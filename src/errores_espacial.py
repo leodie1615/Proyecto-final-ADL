@@ -133,9 +133,10 @@ def main(variante: str = "era5l") -> None:
     series["gauge_id"] = series["gauge_id"].astype(str)
     modelos = {c: n for c, n in MODELOS.items() if c in series}
     if "sim_ref0" in modelos:
-        modelos["sim_ref0"] = {"era5l": "LSTM base (ensamble)", "transformer": "LSTM ERA5-Land, semilla 42"}[variante]
-    if variante == "transformer":
-        modelos["sim_lstm"] = "Transformer"
+        modelos["sim_ref0"] = {"era5l": "LSTM base (ensamble)", "transformer": "LSTM ERA5-Land, semilla 42",
+                               "estacional": "LSTM ERA5-Land, semilla 42"}[variante]
+    if variante in ("transformer", "estacional"):
+        modelos["sim_lstm"] = {"transformer": "Transformer", "estacional": "LSTM con estacionalidad"}[variante]
 
     tabla = crecientes(series, modelos)
     tabla.to_csv(ROOT / "docs" / f"flujo-espacial{sufijo}-crecientes.csv")
@@ -154,5 +155,5 @@ def main(variante: str = "era5l") -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--variante", choices=("base", "era5l", "transformer"), default="era5l")
+    ap.add_argument("--variante", choices=("base", "era5l", "transformer", "estacional"), default="era5l")
     main(ap.parse_args().variante)

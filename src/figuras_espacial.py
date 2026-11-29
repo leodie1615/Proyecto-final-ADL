@@ -21,7 +21,7 @@ COLORES = {"sim_lstm": "#257de0", "lgbm": "#f47230", "vecino": "#00b894", "clim_
 NOMBRES = {"sim_lstm": "LSTM regional", "lgbm": "LightGBM regional", "vecino": "Vecino más cercano",
            "clim_donantes": "Climatología de donantes"}
 COLOR_BASE = "#a35bd6"   # LSTM base, solo en las figuras de otra variante
-ETIQUETAS = {"era5l": "ERA5-Land", "transformer": "Transformer"}
+ETIQUETAS = {"era5l": "ERA5-Land", "transformer": "Transformer", "estacional": "con estacionalidad"}
 REGIONES = {"Amazon": "Amazonas", "Caribbean": "Caribe", "Orinoco": "Orinoco", "Pacific": "Pacífico",
             "Magdalena-Cauca": "Magdalena-Cauca"}
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": TEXTO2, "axes.labelcolor": TEXTO, "xtick.color": TEXTO2,
@@ -53,7 +53,8 @@ def cdf(cuencas: pd.DataFrame, sufijo: str = "", variante: str = "base") -> None
 def nombre(c: str, variante: str) -> str:
     """Nombre del modelo de la columna `c` para la leyenda."""
     if c == "sim_ref0":
-        return {"era5l": "LSTM base", "transformer": "LSTM ERA5-Land, s42"}.get(variante, "Referencia")
+        return {"era5l": "LSTM base", "transformer": "LSTM ERA5-Land, s42",
+                "estacional": "LSTM ERA5-Land, s42"}.get(variante, "Referencia")
     if c == "sim_lstm" and variante == "transformer":
         return "Transformer"
     return f"LSTM {ETIQUETAS.get(variante, variante)}" if c == "sim_lstm" and variante != "base" else NOMBRES[c]
@@ -119,5 +120,5 @@ def main(variante: str = "base") -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--variante", choices=("base", "era5l", "transformer"), default="base")
+    ap.add_argument("--variante", choices=("base", "era5l", "transformer", "estacional"), default="base")
     main(ap.parse_args().variante)
