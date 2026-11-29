@@ -31,7 +31,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ### 2. El problema (1:45)
 > Colombia depende del agua y sufre sus dos extremos. Cerca del **70 %** de la electricidad viene de centrales hidráulicas. La Niña de 2010–2011 afectó a **3,2 millones** de personas y causó daños por 11,2 billones de pesos. Hoy el IDEAM da un **75 %** de probabilidad de que el El Niño que viene sea el más intenso desde 1950.
 >
-> Para operar un embalse, entregar una concesión de agua o planear un acueducto hace falta saber cuánta agua lleva el río, día a día. Pero el caudal solo se conoce donde hay una estación de aforo, y la mayoría de las cuencas del país no la tiene.
+> Para operar un embalse, entregar una concesión de agua o planear un acueducto hace falta saber cuánta agua lleva el río, día a día. Pero el caudal solo se conoce donde hay una estación, y la mayoría de las cuencas del país no la tiene.
 >
 > Hay modelos de aprendizaje profundo que predicen el caudal en cuencas sin estación, pero se han evaluado en climas templados, con cientos de cuencas. En el trópico, con pocas cuencas y precipitación satelital, no sabemos qué desempeño tienen. Ese es nuestro problema: **predecir el caudal diario de una cuenca colombiana sin estación, solo con forzantes meteorológicos y atributos de la cuenca.**
 
@@ -40,7 +40,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ## Solución (Santi y Diego, 4:00)
 
 ### 3. Propuesta (Santi, 1:00)
-> Proponemos un solo modelo regional, una red LSTM, entrenada con las cuencas con estación de todo el país. Recibe forzantes meteorológicos diarios, como la precipitación y la temperatura, y atributos estáticos de la cuenca, nunca el caudal observado. Lo evaluamos en cuencas con estación no vistas: cuencas medidas que sacamos del entrenamiento para simular que no tienen estación.
+> Proponemos un solo modelo regional, una LSTM, entrenada con las cuencas con estación de todo el país. Recibe forzantes meteorológicos diarios, como la precipitación y la temperatura, y atributos estáticos de la cuenca, nunca el caudal observado. Lo evaluamos en cuencas con estación no vistas: cuencas medidas que sacamos del entrenamiento para simular que no tienen estación.
 >
 > Medimos con el **NSE**: 1 es perfecto, y 0 equivale a predecir siempre el caudal medio, que en una cuenca sin estación tampoco se conoce. Las metas salen de Kratzert 2019, que logró 0,74 con estación y 0,69 sin ella en Estados Unidos. Como tenemos menos de la mitad de cuencas y precipitación satelital, pusimos **0,70 con estación y 0,50 sin estación**.
 
@@ -50,7 +50,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ### 5. Datos y modelo (Diego, 1:15)
 > Partimos de CAMELS-COL: **346 cuencas** del IDEAM entre 1981 y 2022. Un control de calidad descartó 98: cuencas cuyo caudal superaba su precipitación, series planas o con un ciclo anual que no correspondía a su precipitación. Quedaron **248**.
 >
-> Agregamos 15 variables diarias de ERA5-Land, como la humedad del suelo. Las elegimos con LightGBM, que es rápido, y las confirmamos con la LSTM: mejoró 145 de 195 cuencas.
+> Agregamos 15 forzantes diarios de ERA5-Land, como la humedad del suelo. Las elegimos con LightGBM, que es rápido, y las confirmamos con la LSTM: mejoró 145 de 195 cuencas.
 >
 > Y quitamos las 11 firmas hidrológicas, porque se calculan con el caudal y en una cuenca sin estación no existen. **El modelo nunca ve caudal observado.**
 
@@ -72,7 +72,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Empata con LightGBM, como predice la literatura cuando hay pocas cuencas, y le gana al Transformer, que quedó en 0,20.
 
 ### 9. Dónde falla (0:30)
-> Depende de la región: **0,72** en el Orinoco, 0,16 en el Pacífico. Falla en montaña y en cuencas pequeñas, donde la precipitación satelital tiene más error. Acierta el volumen, pero solo detecta el 15 % de las crecientes: **sirve para conocer el régimen hidrológico de la cuenca, no para alertas.** Sebastián se los muestra.
+> Depende de la región: **0,72** en el Orinoco, 0,16 en el Pacífico. Falla en montaña y en cuencas pequeñas, donde la precipitación satelital tiene más error. Acierta el volumen, pero solo detecta el 15 % de las crecientes: **sirve para conocer el régimen hidrológico de la cuenca, no para alertas tempranas.** Sebastián se los muestra.
 
 ---
 
@@ -87,7 +87,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Escojo la cuenca en el mapa. El visor la predice con el modelo que **no la vio**: es una cuenca con estación no vista, la misma situación de una cuenca sin estación. Aquí está la serie predicha y la observada: sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
 
 **Caso 2: Caribe, Norte de Santander (16027100), ~60 s**
-> Este es el caso típico, con NSE de 0,30. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve; para una alerta, no.
+> Este es el caso típico, con NSE de 0,30. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve; para una alerta temprana, no.
 
 **Caso 3: Pacífico, Cauca (52027010), ~60 s**
 > Y aquí el modelo falla: el NSE es negativo. El visor lo advierte con la confianza baja de la región y el aviso de uso. Un usuario no especialista sabe así cuándo no confiar en la predicción.
@@ -100,7 +100,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 ### 11. Conclusiones (0:40)
 > En resumen: los datos quedaron listos y sin fuga. Con estación, 0,43 frente a 0,70: no se cumplió. Sin estación, 0,30 frente a 0,50, pero mejor que lo que se hace hoy. Y el visor funciona, con su confianza.
 >
-> El mensaje: **en Colombia, para una cuenca sin estación, una LSTM regional predice el caudal mejor que copiar el de la estación vecina.** Sirve para el régimen, no para alertas. Muchas gracias.
+> El mensaje: **en Colombia, para una cuenca sin estación, una LSTM regional predice el caudal mejor que copiar el de la estación vecina.** Sirve para el régimen, no para alertas tempranas. Muchas gracias.
 
 ---
 
@@ -118,9 +118,9 @@ Las responde quien presentó el tema. Las respuestas deben durar 30 segundos o m
 > Para el caudal diario basta resumir la precipitación reciente y la humedad acumulada, que la LSTM hace por construcción. Su atención lo confirma: mira sobre todo los últimos 2 a 5 días. Es una sola semilla, pero perdió en 68 de 95 cuencas.
 
 **4. ¿Cómo saben que no hubo fuga de información?** (Diego)
-> Hay tres controles: no hay caudal ni firmas hidrológicas en la entrada; se retienen sistemas de ríos completos; y la normalización se calculó solo con las cuencas y años de entrenamiento.
+> Hay tres controles: no hay caudal ni firmas hidrológicas en la entrada; se retienen sistemas de ríos completos; y la estandarización se calculó solo con las cuencas y años de entrenamiento.
 
-**5. ¿Sirve para alertas de inundación?** (Sebas; diapositiva 12 de respaldo)
+**5. ¿Sirve para alertas tempranas?** (Sebas; diapositiva 12 de respaldo)
 > No. Detecta el 15 % de las crecientes en el día correcto; acierta la temporada, no el día. Sirve para planear: concesiones, prefactibilidad, meses secos. Por eso el visor tiene un aviso de uso.
 
 **6. ¿Y Magdalena-Cauca?** (Diego)
