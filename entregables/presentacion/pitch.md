@@ -29,7 +29,7 @@ Las diapositivas 12 y 13 son **de respaldo**, para las preguntas: crecientes y a
 > Buenas tardes. Somos Santiago, Diego, Andrés y Sebastián. Nuestra pregunta es: **¿cuánta agua lleva un río que nadie mide?**
 
 ### 2. El problema (1:45)
-> Colombia depende del agua y sufre sus dos extremos. Cerca del **70 %** de la electricidad viene de centrales hidráulicas. La Niña de 2010–2011 afectó a **5,2 millones** de personas y costó cerca del 2 % del PIB. Hoy el IDEAM da un **75 %** de probabilidad de que el El Niño que viene sea el más fuerte observado.
+> Colombia depende del agua y sufre sus dos extremos. Cerca del **70 %** de la electricidad viene de centrales hidráulicas. La Niña de 2010–2011 afectó a **3,2 millones** de personas y causó daños por 11,2 billones de pesos. Hoy el IDEAM da un **75 %** de probabilidad de que el El Niño que viene sea el más intenso desde 1950.
 >
 > Para operar un embalse, entregar una concesión de agua o planear un acueducto hace falta saber cuánta agua lleva el río, día a día. Pero el caudal solo se conoce donde hay una estación de aforo, y la mayoría de las cuencas del país no la tiene.
 >
