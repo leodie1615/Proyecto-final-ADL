@@ -1,6 +1,6 @@
 # Guion de la presentación final: miércoles 2/12, 5:30 pm
 
-**Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9, 10, 13, 15 y 17 están ocultas**: no salen en la presentación, y su contenido clave se dice sobre otra diapositiva. Sirven de respaldo si preguntan. La 21 y la 22 son de respaldo.
+**Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9, 10, 12, 13, 15 y 17 están ocultas**: no salen en la presentación, y su contenido clave se dice sobre otra diapositiva. Sirven de respaldo si preguntan. La 21 y la 22 son de respaldo.
 
 **Cómo usar este guion:**
 - Está escrito para decirse en voz alta, a unas 140 palabras por minuto. No hay que leerlo palabra por palabra: la rúbrica penaliza leer las diapositivas.
@@ -12,19 +12,18 @@
 |---|---|---|---|---|
 | Problema (20 %) | 1–2 | Santi | 1:45 | 1:45 |
 | Solución (25 %) | 3 (4 oculta) | Santi | 1:00 | 2:45 |
-| | 5–8 y 11 (9 y 10 ocultas) | Diego | 3:05 | 5:50 |
-| | 12 (entrenamiento) | Andrés | 0:10 | 6:00 |
+| | 5–8 y 11 (9 y 10 ocultas) | Diego | 3:15 | 6:00 |
 | Resultados y análisis (25 %) | 14, 16 y 18 (13, 15 y 17 ocultas) | Andrés | 2:00 | 8:00 |
 | Demostración (20 %) | 19 | Sebas | 3:20 | 11:20 |
 | | 20 (conclusiones) | Sebas | 0:40 | 12:00 |
 | Presentación y tiempo (10 %) | todas | todos | 12:00 | |
 
-Diego tiene 3:05, más de lo que piden sus diapositivas, porque suele extenderse. **De la 13 a la 18 el máximo es 2:00.**
+Diego tiene 3:15, más de lo que piden sus diapositivas, porque suele extenderse. **De la 13 a la 18 el máximo es 2:00.**
 
 Las diapositivas 21 (crecientes) y 22 (atención del Transformer) son **de respaldo**, para las preguntas. No se presentan: Sebas termina en la 20 y no avanza.
 
 **Si se va el tiempo, en este orden:**
-1. La 3 (estado del arte) se dice en una frase; la 6, 7 y 12 se pasan sin parar.
+1. La 3 (estado del arte) se dice en una frase; la 6 y la 7 se pasan sin parar.
 2. Andrés dice la 14 en una frase: "Con estación, 0,43 frente a 0,70; solo el Orinoco y el Amazonas llegan."
 3. Sebas hace la demo con dos casos: Orinoco (funciona) y Pacífico (falla y el visor lo advierte).
 4. Las conclusiones (20) se dicen solo con la frase final.
@@ -45,7 +44,7 @@ Las diapositivas 21 (crecientes) y 22 (atención del Transformer) son **de respa
 
 ---
 
-## Solución (Santi, Diego y Andrés, 4:15)
+## Solución (Santi y Diego, 4:15)
 
 ### 3. Estado del arte y propuesta (Santi, 1:00)
 La diapositiva 4 (propuesta) está oculta: la propuesta y las metas se dicen aquí.
@@ -70,10 +69,7 @@ Las diapositivas 9 (resumen del flujo) y 10 (particiones) están ocultas: las pa
 >
 > En la etapa 2 escondemos cuencas. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**. Si retenemos una cuenca y entrenamos con la de aguas abajo, el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: 5 particiones de 19, **95 cuencas con estación no vistas**. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés les cuenta los resultados.
 
-### 12. Entrenamiento (Andrés, 0:10, pasar rápido)
-> Entrenamos con Adam, una pérdida que impide que los ríos grandes dominen, tres épocas fijas y tres semillas promediadas.
-
-Ojo: la diapositiva dice "hasta 14 épocas", "early stopping" y "lote 64 o 256". Los modelos finales usan 3 épocas fijas, sin parada temprana y lote de 256. Corregir la diapositiva u ocultarla.
+La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan por el entrenamiento, ver la pregunta 4. Ojo si se vuelve a mostrar: dice "hasta 14 épocas", "early stopping" y "lote 64 o 256", y los modelos finales usan 3 épocas fijas, sin parada temprana y lote de 256.
 
 ---
 
