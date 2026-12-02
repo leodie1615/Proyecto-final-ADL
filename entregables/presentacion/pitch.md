@@ -1,6 +1,6 @@
 # Guion de la presentación final: miércoles 2/12, 5:30 pm
 
-**Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9 y 10 están ocultas**: no salen en la presentación, y su contenido clave se dice sobre la diapositiva anterior. La 21 y la 22 son de respaldo.
+**Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9, 10, 13, 15 y 17 están ocultas**: no salen en la presentación, y su contenido clave se dice sobre otra diapositiva. Sirven de respaldo si preguntan. La 21 y la 22 son de respaldo.
 
 **Cómo usar este guion:**
 - Está escrito para decirse en voz alta, a unas 140 palabras por minuto. No hay que leerlo palabra por palabra: la rúbrica penaliza leer las diapositivas.
@@ -12,16 +12,24 @@
 |---|---|---|---|---|
 | Problema (20 %) | 1–2 | Santi | 1:45 | 1:45 |
 | Solución (25 %) | 3 (4 oculta) | Santi | 1:00 | 2:45 |
-| | 5–8 y 11 (9 y 10 ocultas) | Diego | 2:15 | 5:00 |
-| | 12–13 (modelos) | Andrés | 0:45 | 5:45 |
-| Resultados y análisis (25 %) | 14–18 | Andrés | 2:15 | 8:00 |
+| | 5–8 y 11 (9 y 10 ocultas) | Diego | 3:05 | 5:50 |
+| | 12 (entrenamiento) | Andrés | 0:10 | 6:00 |
+| Resultados y análisis (25 %) | 14, 16 y 18 (13, 15 y 17 ocultas) | Andrés | 2:00 | 8:00 |
 | Demostración (20 %) | 19 | Sebas | 3:20 | 11:20 |
 | | 20 (conclusiones) | Sebas | 0:40 | 12:00 |
 | Presentación y tiempo (10 %) | todas | todos | 12:00 | |
 
+Diego tiene 3:05, más de lo que piden sus diapositivas, porque suele extenderse. **De la 13 a la 18 el máximo es 2:00.**
+
 Las diapositivas 21 (crecientes) y 22 (atención del Transformer) son **de respaldo**, para las preguntas. No se presentan: Sebas termina en la 20 y no avanza.
 
-**Si se va el tiempo:** la 3 (estado del arte) se dice en una frase; la 6, 7 y 12 se pasan sin parar; la 17 (tabla) se salta. La demo no se recorta: vale el 20 %.
+**Si se va el tiempo, en este orden:**
+1. La 3 (estado del arte) se dice en una frase; la 6, 7 y 12 se pasan sin parar.
+2. Andrés dice la 14 en una frase: "Con estación, 0,43 frente a 0,70; solo el Orinoco y el Amazonas llegan."
+3. Sebas hace la demo con dos casos: Orinoco (funciona) y Pacífico (falla y el visor lo advierte).
+4. Las conclusiones (20) se dicen solo con la frase final.
+
+**Para que Diego no se pase:** su frase de cierre es "…95 cuencas con estación no vistas. Andrés les cuenta los resultados." Santi le marca el tiempo con una seña a los 2:30 y otra a los 3:00 de su parte.
 
 ---
 
@@ -37,7 +45,7 @@ Las diapositivas 21 (crecientes) y 22 (atención del Transformer) son **de respa
 
 ---
 
-## Solución (Santi, Diego y Andrés, 4:00)
+## Solución (Santi, Diego y Andrés, 4:15)
 
 ### 3. Estado del arte y propuesta (Santi, 1:00)
 La diapositiva 4 (propuesta) está oculta: la propuesta y las metas se dicen aquí.
@@ -60,31 +68,27 @@ Las diapositivas 9 (resumen del flujo) y 10 (particiones) están ocultas: las pa
 
 > Evaluamos en dos etapas. En la etapa 1 escondemos años: el modelo entrena con 1981–2010 y se prueba en **2016–2022**.
 >
-> En la etapa 2 escondemos cuencas. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**. Si retenemos una cuenca y entrenamos con la de aguas abajo, el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: 5 particiones de 19, **95 cuencas con estación no vistas**. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés les cuenta los modelos.
+> En la etapa 2 escondemos cuencas. Aquí hay una trampa: **229 de las 248 cuencas están anidadas**. Si retenemos una cuenca y entrenamos con la de aguas abajo, el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: 5 particiones de 19, **95 cuencas con estación no vistas**. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés les cuenta los resultados.
 
 ### 12. Entrenamiento (Andrés, 0:10, pasar rápido)
-> Entrenamos con Adam, una pérdida que impide que los ríos grandes dominen, y tres semillas promediadas.
+> Entrenamos con Adam, una pérdida que impide que los ríos grandes dominen, tres épocas fijas y tres semillas promediadas.
 
-### 13. Etapa 1: qué modelo se elige (Andrés, 0:35)
-> Comparamos tres modelos en validación, 2011 a 2015, sin mirar la prueba. Agregar ERA5-Land sube la LSTM de **0,452 a 0,491** y mejora 145 de 195 cuencas. LightGBM queda en 0,483: es prácticamente un empate, pero elegimos la LSTM porque tiene la mediana más alta y no necesita variables hechas a mano.
+Ojo: la diapositiva dice "hasta 14 épocas", "early stopping" y "lote 64 o 256". Los modelos finales usan 3 épocas fijas, sin parada temprana y lote de 256. Corregir la diapositiva u ocultarla.
 
 ---
 
-## Resultados y análisis (Andrés, 2:15)
+## Resultados y análisis (Andrés, 2:00)
+
+La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla de métricas) están ocultas: su conclusión se dice sobre la 14 y la 16.
 
 ### 14. Con estación (0:30)
-> En la prueba, con estación, la LSTM llegó a **0,43**, lejos de 0,70. El Orinoco y el Amazonas sí alcanzan la meta, con 0,71 y 0,70. El techo está en Magdalena-Cauca, que es más de la mitad de las cuencas y se queda en 0,38, probablemente por embalses y cambios en el uso del suelo que el modelo no conoce.
+> Elegimos el modelo en validación, 2011 a 2015: la LSTM con ERA5-Land fue la mejor. En la prueba, 2016 a 2022, mirada una sola vez, llegó a un NSE de **0,43**, lejos de la meta de 0,70. El Orinoco y el Amazonas sí la alcanzan; el techo está en Magdalena-Cauca, con 0,38, probablemente por los embalses.
 
-### 15–16. Sin estación, el resultado central (0:50)
-> Ahora la pregunta del proyecto. En las 95 cuencas con estación no vistas, el NSE fue **0,30**: no llega a la meta de 0,50. Pero lo que se hace hoy, copiar o interpolar el caudal de la estación vecina, da valores negativos. La LSTM le gana al vecino en **82 de 95 cuencas**, aunque el vecino usa caudal medido.
->
-> Empata con LightGBM, como predice la literatura cuando hay pocas cuencas, y le gana al Transformer, que quedó en 0,20. Quitar la estación cuesta **0,14** de NSE.
-
-### 17. Resumen en métricas (0:15)
-> Esta tabla resume las dos etapas. El volumen sale bien en las dos, con un sesgo de menos del 10 %; lo que falla son los picos, subestimados en cerca de un 27 %.
+### 16. Sin estación, el resultado central (0:50)
+> Ahora la pregunta del proyecto. En las 95 cuencas con estación no vistas, el NSE fue **0,30**: no llega a la meta de 0,50. Pero lo que se hace hoy, copiar o interpolar el caudal de la estación vecina, da valores negativos. La LSTM le gana al vecino en **82 de 95 cuencas**, aunque el vecino usa caudal medido. Empata con LightGBM, como predice la literatura con pocas cuencas, y le gana al Transformer.
 
 ### 18. Dónde falla (0:40)
-> Depende de la región: **0,72** en el Orinoco, 0,16 en el Pacífico. Falla en montaña y en cuencas pequeñas, donde la precipitación satelital tiene más error: 0,06 en las de menos de 300 km² y 0,50 en las de más de 3000. Y solo detecta el 15 % de las crecientes en el día: **sirve para conocer el régimen hidrológico de la cuenca, no para alertas tempranas.** Sebastián se los muestra.
+> Depende de la región: **0,72** en el Orinoco y 0,16 en el Pacífico. Falla en montaña y en cuencas pequeñas, donde la precipitación satelital tiene más error. Acierta el volumen, pero solo detecta el 15 % de las crecientes: **sirve para conocer el régimen de la cuenca, no para alertas tempranas.** Sebastián se los muestra.
 
 ---
 
