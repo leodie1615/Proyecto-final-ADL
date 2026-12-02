@@ -83,7 +83,7 @@ La 12 (técnicas de entrenamiento) se oculta. Nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, años no vistos, meta de 0,70) y 0,30 (sin estación, simulada con cuencas no vistas, meta de 0,50).
 
-**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:07. Sin los porqués, dura unos 1:51. El reparto te da 1:30.
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:30. Sin los porqués, dura unos 1:40. El reparto te da 1:30.
 
 ---
 
@@ -112,16 +112,24 @@ La LSTM con ERA5-Land llega a un NSE mediano de **0,30**, pero no alcanza la met
 ↳ Hay tres explicaciones posibles. Primera, solo hay 229 cuencas para entrenar. Segunda, la precipitación satelital tiene error. Tercera, el caudal observado tiene problemas de calidad. 98 cuencas no pasaron el control de calidad.
 
 La LSTM sin ERA5-Land llega a 0,28.
-↳ Porque ERA5-Land aporta 15 forzantes más, como la humedad del suelo, y con ellos el NSE sube 0,02.
+↳ Porque solo recibe los 4 forzantes de CAMELS-COL y los 47 atributos. Le falta información como la humedad del suelo, que indica cuánta precipitación se puede volver caudal.
 
-LightGBM, un modelo de árboles de decisión sin memoria, llega a 0,26. Se entrenó solo con los datos de CAMELS-COL. Empata con la LSTM con ERA5-Land, que le gana en 51 de 95 cuencas, una diferencia no significativa.
-↳ Porque con pocas cuencas para entrenar, la LSTM pierde su ventaja sobre los árboles de decisión.
+LightGBM, un modelo de árboles de decisión sin memoria, llega a 0,26.
+↳ Porque no recuerda los días anteriores. Le damos a mano promedios de la precipitación de 7 a 365 días, y con ellos sigue la temporada. Además, solo recibe los 4 forzantes de CAMELS-COL.
 
-El Transformer llega a 0,20. Con la misma semilla, la LSTM con ERA5-Land le gana en 68 de 95 cuencas.
-↳ Porque el Transformer debe aprender a resumir los días anteriores. La LSTM lo hace por construcción, con su memoria.
+El Transformer llega a 0,20.
+↳ Probablemente porque debe aprender de los datos cuánto pesa cada día anterior, y 229 cuencas son pocas para aprenderlo. Además, se entrenó con una sola semilla.
 
-El vecino más cercano copia el caudal de la estación más cercana. IDW promedia el caudal de las 5 estaciones más cercanas, con más peso a las más cercanas. La climatología de donantes repite el caudal promedio de cada día del año de 5 cuencas parecidas. Los tres dan un NSE negativo. Un NSE negativo es peor que predecir siempre el caudal promedio.
+Un NSE negativo es peor que predecir siempre el caudal promedio. Los tres métodos que se usan hoy dan un NSE negativo.
+
+El vecino más cercano copia el caudal de la estación más cercana, y llega a −0,43.
 ↳ Porque el caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta.
+
+IDW promedia el caudal de las 5 estaciones más cercanas, con más peso a las más cercanas, y llega a −0,11.
+↳ Porque también usa el caudal de otras cuencas. Al promediar 5, los errores de cada una se compensan en parte.
+
+La climatología de donantes repite el caudal promedio de cada día del año de 5 cuencas parecidas, y llega a −0,08.
+↳ Porque repite el mismo año todos los años. No sigue la precipitación de cada día, y las 5 donantes tienen su propio régimen.
 
 *[clic →]*
 
@@ -144,7 +152,7 @@ El Pacífico llega a 0,16.
 ---
 
 ### Si vas tarde
-- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:51.
+- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:40.
 - **Al llegar a la 18 ya pasó 1:10:** di solo la frase del Orinoco. "El Orinoco llega a 0,72 y supera la meta de 0,50."
 - **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
