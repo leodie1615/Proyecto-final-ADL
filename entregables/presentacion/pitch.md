@@ -79,80 +79,73 @@ Ojo: la diapositiva dice "hasta 14 épocas", "early stopping" y "lote 64 o 256".
 
 ## Resultados y análisis (Andrés, 2:00)
 
-La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla de métricas) están ocultas: su conclusión se dice sobre la 14 y la 16. Cada oración tiene 20 palabras o menos. Son unas 290 palabras: a un ritmo un poco más rápido que el normal (unas 150 por minuto) caben en 2:00. Debajo de cada diapositiva hay una tabla con cada número que aparece en ella, qué significa y por qué; sirve para ensayar y para las preguntas.
+La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla de métricas) están ocultas. Se dice solo lo que está en las diapositivas 14, 16 y 18, con oraciones de 20 palabras o menos. Debajo de cada una, "Si preguntan por qué" tiene la explicación de cada cifra: no se dice en la presentación.
 
 ### 14. Con estación (0:35)
-> Con estación, en 2016 a 2022, la LSTM llega a **0,43**, lejos de la meta de 0,70.
+> Con estación, en la prueba 2016 a 2022, la LSTM llega a **0,43**, lejos de la meta de 0,70.
 >
-> La climatología, que repite el año típico, ya da 0,18: el ciclo anual explica algo.
+> La climatología da 0,18; LightGBM, 0,42, y la LSTM sin ERA5-Land, 0,39.
 >
-> ERA5-Land, probablemente por la humedad del suelo, sube la LSTM de 0,39 a 0,43, y no por azar.
+> ERA5-Land suma 0,024 por cuenca, con un valor p de 10 a la menos 7, igual que en validación.
 >
-> El Orinoco y el Amazonas llegan a la meta: ciclo anual marcado y poca intervención humana.
+> El Orinoco y el Amazonas sí alcanzan la meta, con 0,71 y 0,70.
 >
-> Magdalena-Cauca, 108 de las 183 cuencas, y el Caribe se quedan en 0,38.
->
-> Ahí hay embalses y captaciones que el modelo no conoce.
+> Magdalena-Cauca, 108 de las 183 cuencas, y el Caribe se quedan en 0,38: ahí está el techo.
 
-| En la diapositiva | Qué significa y por qué |
+**Si preguntan por qué:**
+| En la diapositiva | Por qué |
 |---|---|
-| Barras: climatología 0,18 | Repetir el año típico ya supera al caudal medio: el ciclo anual explica parte del caudal |
-| Barras: LSTM sin ERA5-Land 0,389 y con ERA5-Land 0,432 | La mejor de las cuatro; ERA5-Land aporta humedad del suelo y otros forzantes |
-| Barras: LightGBM 0,417 | No se dice en voz alta. Si preguntan: queda cerca de la LSTM, pero sin memoria propia; necesita promedios de precipitación calculados a mano |
-| Meta 0,70 | Ningún modelo llega: el techo está en Magdalena-Cauca |
-| 0,71 y 0,70 (Orinoco y Amazonas) | Llegan a la meta: ciclo anual marcado y poca intervención humana |
-| 0,38 (Magdalena-Cauca, 108 de 183, y Caribe) | Embalses y captaciones que el modelo no conoce; como es más de la mitad de las cuencas, baja la mediana |
-| +0,024 por cuenca, p = 10⁻⁷ | La mejora de ERA5-Land no es azar, y es la misma que en validación: no se sobreajustó |
+| Climatología 0,18 | Repetir el año típico de cada cuenca ya supera al caudal medio |
+| ERA5-Land +0,024, p = 10⁻⁷ | Aporta forzantes como la humedad del suelo; la mejora es la misma que en validación, así que no se sobreajustó |
+| Orinoco 0,71 y Amazonas 0,70 | Ciclo anual marcado y poca intervención humana |
+| Magdalena-Cauca y Caribe 0,38 | Embalses y captaciones que el modelo no conoce; Magdalena-Cauca es más de la mitad de las cuencas |
 
 ### 16. Sin estación, el resultado central (0:50)
-> En la pregunta central, 95 cuencas con estación no vistas, la LSTM llega a **0,30**, bajo la meta de 0,50.
+> En las 95 cuencas con estación no vistas, la LSTM llega a **0,30**, bajo la meta de 0,50.
 >
-> Las alternativas de hoy, en gris, dan negativo: otra cuenca tiene otra precipitación y otro ritmo.
+> Copiar el vecino más cercano da −0,43; IDW, −0,11, y la climatología de donantes, −0,08.
 >
-> La LSTM le gana al vecino y a la climatología en **82 de 95 cuencas**, y a IDW en 76.
+> Un NSE negativo es peor que predecir siempre el caudal medio.
 >
-> Y eso que el vecino e IDW usan caudal medido.
+> La LSTM supera al vecino y a la climatología en **82 de 95 cuencas**, y a IDW en 76.
 >
-> Con LightGBM empata: con pocas cuencas, la memoria no da ventaja.
+> Y el vecino e IDW usan el caudal observado de estaciones vecinas.
 >
-> El Transformer, en 0,20, debe aprender a resumir el pasado; la LSTM ya lo hace.
+> Con LightGBM, 0,26, es un empate: con 248 cuencas, la memoria no da ventaja.
 >
-> Quitar la estación cuesta 0,14: es lo que vale conocer el caudal propio.
+> El Transformer queda en 0,20, y la LSTM sin ERA5-Land, en 0,28.
+>
+> Quitar la estación cuesta 0,14 de NSE.
 
-| En la diapositiva | Qué significa y por qué |
+**Si preguntan por qué:**
+| En la diapositiva | Por qué |
 |---|---|
-| LSTM con ERA5-Land 0,30; meta 0,50 | No se cumple: pocas cuencas para entrenar, precipitación satelital y calidad del caudal |
-| Vecino −0,43, IDW −0,11, climatología de donantes −0,08 (barras grises, con *) | Peores que el caudal medio: el caudal de otra cuenca no sigue la precipitación ni el ritmo de esta |
-| 82 de 95; 76 frente a IDW | La LSTM gana en casi todas, aunque el vecino e IDW usan caudal observado (el * de la diapositiva) |
-| LightGBM 0,26; empate 51 de 95, p = 0,65 | Con 229 cuencas de entrenamiento, los árboles igualan a la LSTM (Gauch 2021) |
-| Transformer 0,20 | Debe aprender a resumir los días anteriores; la LSTM lo hace por construcción, y faltan datos para aprenderlo |
-| LSTM sin ERA5-Land 0,28 | No se dice en voz alta. Si preguntan: ERA5-Land sube solo 0,02 y no es significativo (p = 0,08); describe el clima, no cómo responde una cuenca nueva |
-| −0,14 (62 cuencas, 2016–2022) | Mismas cuencas y años: el modelo que las vio da 0,48 y el que no, 0,24. El 0,14 es la mediana de la pérdida de cada cuenca (no 0,48 − 0,24); solo 13 de 62 mejoran. Es el costo de no conocer la cuenca |
+| 0,30 frente a 0,50 | Pocas cuencas para entrenar, precipitación satelital y calidad del caudal |
+| Vecino, IDW y climatología negativos | El caudal de otra cuenca no sigue la precipitación ni el ritmo de esta |
+| Empate con LightGBM (51 de 95, p = 0,65) | Con pocas cuencas, los árboles igualan a la LSTM |
+| Transformer 0,20 | Debe aprender a resumir los días anteriores, que la LSTM hace por construcción |
+| −0,14 | En las mismas 62 cuencas, el modelo que las vio da 0,48 y el que no, 0,24; es la mediana de lo que pierde cada cuenca |
 
 ### 18. Dónde falla (0:35)
-> Depende de la región: el Orinoco llega a **0,72**, llanuras con un ciclo anual marcado.
+> Depende de la región: el Orinoco llega a **0,72**; el Caribe y el Amazonas, 0,29, y el Pacífico, 0,16.
 >
-> El Caribe y el Amazonas, 0,29; el Pacífico, 0,16: montaña muy lluviosa, donde el satélite probablemente falla.
+> En el mapa, las cruces son las cuencas con NSE negativo.
 >
-> Las cruces del mapa, con NSE negativo, están en montaña y en cuencas pequeñas.
+> Falla en montaña: el Sinú, el suroccidente andino y la Sierra Nevada de Santa Marta.
 >
-> Con menos de 300 km² da 0,06; con más de 3000, 0,50.
+> Y en cuencas pequeñas: 0,06 en las de menos de 300 km², y 0,50 en las de más de 3000.
 >
-> En una cuenca pequeña, el error del satélite no se compensa al promediar.
+> Acierta el volumen, con beta de 1,02, pero solo detecta el 15 % de las crecientes en el día.
 >
-> El volumen sale bien, con beta de 1,02, pero solo detecta el 15 % de las crecientes.
->
-> **Sirve para conocer el régimen de la cuenca, no para alertas tempranas.** Sebastián se los muestra.
+> Por eso **sirve para el régimen, no para alertas tempranas.** Sebastián se los muestra.
 
-| En la diapositiva | Qué significa y por qué |
+**Si preguntan por qué:**
+| En la diapositiva | Por qué |
 |---|---|
-| Orinoco 0,72 (14 cuencas) | Llanuras con un ciclo anual de precipitación marcado: el patrón más fácil de aprender |
-| Caribe 0,29 (44) y Amazonas 0,29 (11) | Intermedios; en el Caribe pesan las fallas del Sinú y la Sierra Nevada |
-| Pacífico 0,16 (20) | Montaña muy lluviosa, con pocas estaciones pluviométricas que corrijan al satélite |
-| Mapa: cruces = NSE negativo | Se agrupan en el Sinú, el suroccidente andino y la Sierra Nevada: zonas de montaña |
-| 0,06 con < 300 km²; 0,50 con > 3000 km² | En una cuenca pequeña el error de la precipitación satelital no se compensa al promediar |
-| β = 1,02 | El volumen total predicho es casi igual al observado |
-| 15 % de las crecientes en el día | El modelo suaviza los picos (FHV −27 %): acierta la temporada, no el día |
+| Orinoco 0,72 | Llanuras con un ciclo anual de precipitación marcado |
+| Pacífico 0,16 | Montaña muy lluviosa, donde la precipitación satelital tiene más error |
+| Montaña y cuencas pequeñas | En una cuenca pequeña caen pocas celdas del satélite, y su error no se compensa al promediar |
+| β = 1,02 y 15 % de las crecientes | El volumen total sale bien, pero el modelo suaviza los picos: acierta la temporada, no el día |
 
 ---
 
