@@ -26,6 +26,7 @@
 \renewcommand{\abstractname}{Resumen}
 \renewcommand{\figurename}{Figura}
 \renewcommand{\tablename}{Tabla}
+\renewcommand{\appendixname}{Apéndice}
 \hyphenation{Mag-da-le-na Ori-no-co cuen-cas Light-GBM}
 
 \begin{document}
@@ -447,6 +448,11 @@ En conclusión, en Colombia una LSTM regional es hoy una mejor forma de predecir
 Se usó Claude Code (Anthropic), un asistente de programación basado en un modelo de lenguaje, en tres frentes: la documentación del proyecto (bitácora, cuadernos y redacción de este artículo), el código de preprocesamiento de los datos y el código de modelado, evaluación y despliegue; también para buscar y resumir literatura. Los autores definieron el problema, las preguntas y el diseño experimental, y revisaron el código. Cada resultado se verificó al final: los números del artículo se verificaron contra los archivos generados por el código, y cada afirmación tomada de la literatura, contra el artículo original. Todos los resultados se pueden reproducir con el código del repositorio.
 
 % =====================================================================================
+% =====================================================================================
+\bibliographystyle{IEEEtran-es}
+\bibliography{referencias}
+
+\clearpage
 \appendices
 \section{Definición de términos}
 \label{app:terminos}
@@ -488,11 +494,26 @@ NSE y KGE & Métricas de desempeño que comparan el caudal predicho con el obser
 \end{tabular}
 \end{table}
 
+\section{Capturas del visor}
+\label{app:visor}
+Las Figs.~\ref{fig:visor-mapa3d} y~\ref{fig:visor-comparar} complementan la Fig.~\ref{fig:visor}. El visor llama \emph{aforada} a la cuenca con estación (etapa 1) y \emph{no aforada} a la cuenca con estación no vista (etapa 2).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{visor-mapa-3d.jpg}
+\caption{Vista en relieve de la región Magdalena-Cauca con la cuenca 26177030 (La Virginia) seleccionada y el caudal observado y predicho de un día, con su percentil.}
+\label{fig:visor-mapa3d}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{visor-comparar.jpg}
+\caption{Pestaña Comparar modelos, en cuencas con estación (prueba 2016--2022, 183 cuencas): NSE, KGE, RMSE, MAE, $r$, $\beta$ y FHV de la LSTM con ERA5-Land y del promedio de la LSTM y LightGBM (Tabla~\ref{tab:etapa1}), frente a la climatología de cada cuenca.}
+\label{fig:visor-comparar}
+\end{figure*}
+
 \section{Código y datos}
 El código, las configuraciones y las tablas de resultados están en \url{https://github.com/leodie1615/Proyecto-final-ADL}. CAMELS-COL está en Zenodo (doi: 10.5281/zenodo.18794895). El visor está publicado en \url{https://caudal-col.vercel.app/}.
 
-% =====================================================================================
-\bibliographystyle{IEEEtran-es}
-\bibliography{referencias}
 
 \end{document}
