@@ -83,7 +83,7 @@ La 12 (técnicas de entrenamiento) se oculta. Nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, años no vistos, meta de 0,70) y 0,30 (sin estación, simulada con cuencas no vistas, meta de 0,50).
 
-**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:45. Sin los porqués, dura unos 2:00. El reparto te da 1:30.
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:33. Sin los porqués, dura unos 1:59. El reparto te da 1:30.
 
 ---
 
@@ -116,15 +116,6 @@ La LSTM llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
 El vecino más cercano copia el caudal de la estación más cercana. IDW promedia el caudal de las 5 estaciones más cercanas, con más peso a las más cercanas. La climatología de donantes repite el caudal promedio de cada día del año de 5 cuencas parecidas. Los tres dan un NSE negativo. Eso es peor que predecir siempre el caudal promedio.
 ↳ Porque el caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta.
 
-La LSTM le gana al vecino en 82 de 95 cuencas, aunque el vecino usa caudal observado.
-↳ Porque la LSTM usa los forzantes y los atributos de la propia cuenca, no el caudal de otra.
-
-LightGBM, un modelo de árboles de decisión sin memoria, empata con la LSTM.
-↳ Porque con pocas cuencas, la LSTM pierde su ventaja sobre los árboles, como encontraron Gauch y colegas en 2021.
-
-No ver la cuenca le cuesta a la LSTM 0,14 de NSE. Es la comparación de las mismas 62 cuencas en las dos etapas.
-↳ Porque sin caudal observado de esa cuenca, el modelo no aprende cómo responde esa cuenca a la precipitación.
-
 *[clic →]*
 
 ---
@@ -150,7 +141,7 @@ Por eso **no sirve para alertas tempranas.**
 ---
 
 ### Si vas tarde
-- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 2:00.
+- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:59.
 - **Al llegar a la 18 ya pasó 1:10:** di solo la primera y la última frase de la 18.
 - **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
@@ -159,7 +150,7 @@ Por eso **no sirve para alertas tempranas.**
 ### NO SE LEE · Respaldo para preguntas (Andrés)
 
 **Diapositiva 14**
-| En la diapositiva | Por qué |
+| Dato | Por qué |
 |---|---|
 | Climatología 0,18 | Repetir el caudal promedio de cada día del año ya supera a predecir siempre el caudal promedio |
 | ERA5-Land +0,024, p = 10⁻⁷ | p es la probabilidad de ver una mejora así si ERA5-Land no ayudara. Aporta forzantes como la humedad del suelo. La mejora en la prueba es la misma que en validación (2011–2015, los años usados para elegir el modelo), así que no fue sobreajuste, es decir, aprender detalles del entrenamiento que no se repiten |
@@ -167,16 +158,16 @@ Por eso **no sirve para alertas tempranas.**
 | Magdalena-Cauca y Caribe 0,38 | Posiblemente embalses, captaciones y cambios en el uso del suelo, que no están en las entradas. Magdalena-Cauca tiene 108 de las 183 cuencas |
 
 **Diapositiva 16**
-| En la diapositiva | Por qué |
+| Dato | Por qué |
 |---|---|
 | 0,30 frente a 0,50 | Hay tres explicaciones posibles, que no se pueden separar. Son las 229 cuencas de entrenamiento, el error de la precipitación satelital y la calidad del caudal observado |
 | Vecino, IDW y climatología negativos | El caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta |
-| Empate con LightGBM (51 de 95, p = 0,65) | La LSTM gana en 51 de 95 cuencas, Es una diferencia no significativa. Con pocas cuencas, la LSTM pierde su ventaja (Gauch et al., 2021) |
+| Si preguntan: empate con LightGBM (51 de 95, p = 0,65) | La LSTM gana en 51 de 95 cuencas. Es una diferencia no significativa. Con pocas cuencas, la LSTM pierde su ventaja (Gauch et al., 2021) |
 | Transformer 0,20 | Debe aprender a resumir los días anteriores. La LSTM lo hace por construcción, con su memoria |
-| −0,14 | Es una diferencia de NSE. En las mismas 62 cuencas, el modelo que las vio da 0,48 y el que no, 0,24. El −0,14 es la mediana de lo que pierde cada cuenca |
+| Si preguntan: −0,14 por no ver la cuenca | Es una diferencia de NSE. En las mismas 62 cuencas, el modelo que las vio da 0,48 y el que no, 0,24. El −0,14 es la mediana de lo que pierde cada cuenca |
 
 **Diapositiva 18**
-| En la diapositiva | Por qué |
+| Dato | Por qué |
 |---|---|
 | Orinoco 0,72 | Llanuras con un ciclo anual de precipitación marcado |
 | Pacífico 0,16 | Montaña muy lluviosa, donde la precipitación satelital probablemente tiene más error |
