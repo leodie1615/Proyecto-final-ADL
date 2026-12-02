@@ -12,8 +12,10 @@ Es HTML, JavaScript y datos en archivos `.js`; no necesita compilar nada.
 
 ## Estado
 
-- Los 4 modelos del selector muestran **métricas medianas del equipo** (README y bitácora del repositorio). Todavía no hay serie diaria por cuenca con esos modelos: el hidrograma usa la línea base o un modelo provisional de prueba.
-- El panel de escenarios necesita la base con ERA5-Land (`data/processed_era5land`) y los modelos finales de las cuencas aforadas; mientras tanto usa un modelo de prueba.
+- **Aforadas:** el hidrograma y las tarjetas usan el modelo final (LSTM + LightGBM con ERA5-Land), serie de `runs/prueba_final_1911/series_final.parquet` (prueba 2016–2022, días con caudal medido). `exportar_final.py` la regenera.
+- **No aforadas:** serie de los 15 ONNX espaciales (3 semillas de la partición que no vio la cuenca). `exportar_no_vistas.py` la regenera con `data/processed_era5land`.
+- **Tabla de comparación:** métricas medianas del equipo; MAE, r y β calculadas con `exportar_final.py` y `calcular_metricas_lstm.py`.
+- **Panel de escenarios:** necesita `servidor_escenarios.py` (modelos reales con ERA5-Land). En Vercel aparece apagado.
 
 ## Datos y atribución
 

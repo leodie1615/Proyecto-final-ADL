@@ -28,7 +28,7 @@ from neuralhydrology.evaluation import get_tester
 from neuralhydrology.utils.config import Config
 
 AQUI = Path(__file__).parent
-REPO = AQUI.parent if (AQUI.parent / "despliegue").exists() else AQUI.parent / "Proyecto-final-ADL"   # dentro del repo o al lado de él
+REPO = AQUI.parent / "Proyecto-final-ADL"
 SALIDA = AQUI / "data" / "lstm"
 CALENDARIO = ("1981-01-01", "2022-12-31")
 

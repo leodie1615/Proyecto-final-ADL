@@ -29,7 +29,7 @@ import xarray as xr
 from exportar_predicciones import CALENDARIO, PERIODOS, metricas
 
 AQUI = Path(__file__).parent
-REPO = AQUI.parent if (AQUI.parent / "despliegue").exists() else AQUI.parent / "Proyecto-final-ADL"   # dentro del repo o al lado de él
+REPO = AQUI.parent / "Proyecto-final-ADL"
 SALIDA = AQUI / "data" / "lstm_nv"
 SEMILLAS = (42, 43, 44)
 

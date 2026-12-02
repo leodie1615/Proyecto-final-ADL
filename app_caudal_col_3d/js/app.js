@@ -36,9 +36,11 @@ const estado = { region: "todas", cuenca: null, modelo: SIM ? "lstm" : "base", p
                  fondo: "satelite", tresD: true, exag: 1.8, descartadas: false, modeloTop: null, tipo: "todas" };
 const series = {};
 const esperando = {};
-const sims = {}, esperandoSim = {};
+const sims = {}, esperandoSim = {}, simsNV = {}, esperandoNV = {};   // NV = modelos de cuenca no vista (ONNX)
 let diaMarcado = null;        // día elegido en el calendario (ms UTC), o null
-const campoModelo = () => estado.modelo === "lstm" && SIM && (!series[estado.cuenca] || series[estado.cuenca].sim) ? "sim" : "base";   // sin serie del modelo en esta cuenca → línea base
+const simVale = id => (NO_AFORADAS.has(id) ? !!window.CAUDAL_NV_META : !!SIM);   // aforadas: modelo final · no aforadas: ONNX de cuenca no vista
+const nombreSimDe = id => NO_AFORADAS.has(id) ? "LSTM con ERA5-Land · cuenca no vista" : SIM.nombre;
+const campoModelo = () => estado.modelo === "lstm" && simVale(estado.cuenca) && (!series[estado.cuenca] || series[estado.cuenca].sim) ? "sim" : "base";   // sin serie del modelo en esta cuenca → línea base
 const nombreModelo = () => campoModelo() === "sim" ? "LSTM" : "línea base";
 
 // ---------------------------------------------------------------- utilidades
@@ -74,6 +76,7 @@ window.CaudalCOL = {
     serie(s) { series[s.id] = prepararSerie(s); esperando[s.id]?.forEach(r => r(series[s.id])); delete esperando[s.id]; },
     rios(r) { rios[r.id] = prepararRios(r); esperandoRios[r.id]?.forEach(f => f(rios[r.id])); delete esperandoRios[r.id]; },
     sim(r) { sims[r.id] = r; esperandoSim[r.id]?.forEach(f => f(r)); delete esperandoSim[r.id]; },
+    simNV(r) { simsNV[r.id] = r; esperandoNV[r.id]?.forEach(f => f(r)); delete esperandoNV[r.id]; },
 };
 const rios = {}, esperandoRios = {};
 
@@ -134,7 +137,19 @@ function alinearSim(r, s) {
     const t0 = Date.parse(r.inicio + "T00:00:00Z");
     return s.fechas.map(t => { const k = Math.round((t - t0) / DIA); const v = k >= 0 && k < r.q.length ? r.q[k] : null; return v == null ? null : v / 1000; });
 }
+function cargarSimNV(id, s) {
+    if (simsNV[id]) return Promise.resolve(alinearSim(simsNV[id], s));
+    return new Promise(res => {
+        (esperandoNV[id] ??= []).push(r => res(alinearSim(r, s)));
+        if (esperandoNV[id].length > 1) return;
+        const sc = document.createElement("script");
+        sc.src = `data/lstm_nv/${id}.js`;
+        sc.onerror = () => { esperandoNV[id]?.forEach(f => f(null)); delete esperandoNV[id]; };
+        document.head.appendChild(sc);
+    });
+}
 function cargarSim(id, s) {
+    if (NO_AFORADAS.has(id)) return cargarSimNV(id, s);
     if (sims[id]) return Promise.resolve(alinearSim(sims[id], s));
     return new Promise(res => {
         (esperandoSim[id] ??= []).push(r => res(alinearSim(r, s)));
@@ -147,7 +162,7 @@ function cargarSim(id, s) {
 }
 async function cargarSerie(id) {
     const s = await cargarSerieBase(id);
-    if (SIM && s.sim === undefined) s.sim = await cargarSim(id, s);
+    if (simVale(id) && s.sim === undefined) s.sim = await cargarSim(id, s);
     return s;
 }
 
@@ -270,12 +285,12 @@ function pintarModeloInfo() {
             <p>Es el único modelo que está entre los 2 mejores en ambos tipos de cuenca. Si eliges aforada o no aforada, el selector cambia al mejor de ese tipo.</p>`;
         return;
     }
-    const g = v[4] === "a" ? T.aforadas : T.noaforadas, m = g.modelos[parseInt(v.slice(5), 10)];
+    const g = v[4] === "a" ? T.aforadas : T.noaforadas, m = g.modelos[parseInt(v.slice(5), 10)], final = SIM && !/humo/.test(SIM.corrida);
     const n = x => x == null ? "—" : fmt(x, x < 10 && x === m.rmse ? 2 : 3);
     el.hidden = false;
     el.innerHTML = `<b>${m.nombre}</b><small>${m.nota} · ${g.titulo.toLowerCase()} · ${g.protocolo}</small>
         <div class="mi-cifras"><span>NSE <b>${fmt(m.nse, 3)}</b></span><span>KGE <b>${m.kge == null ? "—" : fmt(m.kge, 3)}</b></span><span>RMSE <b>${m.rmse == null ? "—" : fmt(m.rmse, 2) + " mm/día"}</b></span></div>
-        <p>Medianas entre cuencas, copiadas del repositorio del equipo. La serie diaria de este modelo aún no está en la app: el hidrograma de abajo muestra ${SIM ? "el LSTM provisional (prueba de humo)" : "la línea base"}, no este modelo.</p>`;
+        <p>Medianas entre cuencas, del repositorio del equipo. ${final && v === "top:a0" ? "En el hidrograma de una cuenca aforada se dibuja la estimación diaria de este modelo (2016–2022, días con caudal medido)." : final && v === "top:a1" ? "Este modelo no tiene serie diaria en la app: el hidrograma muestra el modelo final (LSTM + LightGBM)." : "La serie diaria de este modelo aún no está en la app: el hidrograma de una cuenca no aforada muestra la línea base."}</p>`;
 }
 function geoDescartadas() {   // las cuencas que el control de calidad descartó (no tienen modelo ni serie)
     return { type: "FeatureCollection", features: D.geo.features.filter(f => !FICHAS[f.properties.id].kept)
@@ -502,6 +517,7 @@ function pintarDia(t) {
 const iso = t => new Date(t).toISOString().slice(0, 10);
 function visibilidad(id, t) {
     if (!SIM) return null;
+    if (NO_AFORADAS.has(id)) return { tipo: "neutro", texto: "El modelo nunca vio esta cuenca en ningún año: es una estimación de cuenca no aforada, una prueba honesta en cualquier día." };
     const [a, b] = SIM.entrenamiento.map(d => Date.parse(d + "T00:00:00Z"));
     const vista = SIM.cuencas_entrenadas.includes(id), enTrain = t >= a && t <= b;
     if (vista && enTrain) return { tipo: "alerta", texto: "El modelo se entrenó con esta cuenca y con este día: la estimación no es una prueba honesta, solo muestra qué tanto ajustó." };
@@ -518,7 +534,7 @@ function pintarCalendario(i) {
     const o = s.q[i], b = s.base[i], l = s.sim?.[i] ?? null;
     let html = `<div class="cal-dato"><small>Observado</small>${v(o)}</div>`;
     if (SIM) {
-        html += `<div class="cal-dato lstm"><small>${SIM.nombre.split(" · ")[0]}</small>${l == null ? `<b class="sin">sin estimación</b>` : v(l)}</div>`;
+        html += `<div class="cal-dato lstm"><small>${nombreSimDe(estado.cuenca).split(" · ")[0]}</small>${l == null ? `<b class="sin">sin estimación</b>` : v(l)}</div>`;
     }
     html += `<div class="cal-dato"><small>Línea base</small>${v(b)}</div>`;
     const est = SIM ? l : b;
@@ -692,7 +708,7 @@ async function actualizarSerie(animar = true) {
     if (estado.cuenca !== f.id) return;
     serieActual = s; ultimoDia = null;
     const campo = campoModelo();
-    $("#nombreEst").textContent = campo === "sim" ? `Estimado · ${SIM.nombre}` : (SIM && estado.modelo === "lstm" ? "Estimado · línea base (el modelo aún no tiene serie diaria para esta cuenca)" : "Estimado · línea base");
+    $("#nombreEst").textContent = campo === "sim" ? `Estimado · ${nombreSimDe(estado.cuenca)}` : (SIM && estado.modelo === "lstm" ? "Estimado · línea base (el modelo no tiene estimación diaria para esta cuenca)" : "Estimado · línea base");
     $("#legLB").hidden = campo !== "sim";
     pintarKPI(metricas(s, estado.periodo, f.umbral_mm, campo), campo === "sim" ? metricas(s, estado.periodo, f.umbral_mm, "base") : null);
     pintarSerie(s, f, animar);
@@ -957,7 +973,7 @@ function vistaComparar() {
     const conBase = conservadas.filter(f => f.base && enTipo(f));
     const nse = conBase.map(f => f.base.nse), kge = conBase.map(f => f.base.kge);
     // métricas del modelo exportado (prueba 2016–2022), por cuenca, calculadas por exportar_predicciones.py
-    const msim = SIM ? Object.entries(SIM.metricas).filter(([id, m]) => enTipo({ id }) && m.test && m.test.nse != null).map(([id, m]) => ({ id, ...m.test })) : [];
+    const msim = SIM ? Object.entries(SIM.metricas).filter(([id, m]) => enTipo({ id }) && !NO_AFORADAS.has(id) && m.test && m.test.nse != null).map(([id, m]) => ({ id, ...m.test })) : [];
     const mNSE = mediana(nse), mKGE = mediana(kge);
     $("#cifrasComparar").innerHTML = [
         ["Cuencas evaluadas en prueba", fmtEntero(conBase.length), `de ${enTip.length} ${NOMBRE_TIPO[estado.tipo]}; ${enTip.length - conBase.length} sin datos suficientes en 2016–2022`],
@@ -977,9 +993,7 @@ function vistaComparar() {
         <tr><td>Línea base<small>climatología diaria · prueba 2016–2022 · ${baseComun.length} cuencas${msim.length ? " (las mismas del modelo)" : ""}</small></td>
             <td>${fmt(mediana(baseComun.map(f => f.base.nse)))}</td><td>${fmt(mediana(baseComun.map(f => f.base.kge)))}</td>
             <td>${fmt(mediana(baseComun.map(f => f.base.rmse)))}<small>mm/día</small></td></tr>
-        ${msim.length ? fila(SIM.nombre, `prueba 2016–2022 · ${msim.length} cuencas`, msim) : `
-        <tr><td>LSTM · prueba de humo<small>validación 2011–2015 · 20 cuencas · 2 épocas</small></td>
-            <td>${fmt(HUMO.nse)}</td><td>${fmt(HUMO.kge)}</td><td>${fmt(HUMO.rmse)}<small>mm/día</small></td></tr>`}
+        ${msim.length ? fila(SIM.nombre, `prueba 2016–2022 · ${msim.length} cuencas aforadas`, msim) : ""}
         ${entr.length ? fila("Solo cuencas de entrenamiento", `prueba temporal · ${entr.length} cuencas que el modelo sí vio`, entr) : ""}
         ${nuevas.length ? fila("Solo cuencas no vistas", `${nuevas.length} cuencas que el modelo nunca vio (como no aforadas)`, nuevas) : ""}
         ${(!SIM || /humo/.test(SIM.corrida)) && tg ? (m => `<tr><td>${m.nombre}<small>mejor modelo del equipo · ${tg.n} ${NOMBRE_TIPO[tipoComp()]} · ya entrenado; aún sin serie diaria en la app</small></td>

@@ -1,0 +1,4 @@
+fuentes/
+__pycache__/
+*.py
+*.bat

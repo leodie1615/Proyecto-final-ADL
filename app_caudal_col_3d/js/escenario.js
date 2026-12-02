@@ -29,14 +29,14 @@
         const sirve = api.cuencas.includes(id);
         btn.disabled = !sirve;
         $e("#escAviso").hidden = sirve;
-        $e("#escAviso").textContent = sirve ? "" : "El escenario todavía no está disponible para esta cuenca: depende del modelo final del equipo, que aún no está conectado. Mientras tanto puedes explorar sus caudales, métricas y calendario.";
+        $e("#escAviso").textContent = sirve ? "" : "El escenario no está disponible para esta cuenca: el servidor no tiene su clima (ERA5-Land) cargado.";
     }
 
     async function conectar() {
         try {
             const r = await fetch(URL_API + "/estado"); api = await r.json();
             armarFormulario(api.variables);
-            estadoTxt("Servidor conectado · modelo en preparación", true);
+            estadoTxt("Servidor conectado · modelos del equipo con ERA5-Land", true);
             $e("#escCuerpo").hidden = false; $e("#escAyuda").hidden = true;
         } catch (e) {
             api = null; estadoTxt("Servidor apagado", false);
@@ -93,9 +93,16 @@
         }, true);
         grafE.resize();
         const cambiadas = Object.keys(d.forzantes_base).filter(k => d.forzantes_base[k].some((v, i) => v !== d.forzantes_escenario[k][i]));
-        $e("#escNota").textContent = `Se cambió ${cambiadas.map(k => api.variables[k].split(" (")[0].toLowerCase()).join(", ")} en los últimos ${d.fechas.length} día(s) hasta el ${d.fechas.at(-1)}; los 365 días anteriores siguen siendo los observados. El modelo es provisional (prueba de humo): sirve para ver la dirección y la sensibilidad, no como pronóstico.`;
+        $e("#escNota").textContent = `Se cambió ${cambiadas.map(k => api.variables[k].split(" (")[0].toLowerCase()).join(", ")} en los últimos ${d.fechas.length} día(s) hasta el ${d.fechas.at(-1)}; los 365 días anteriores siguen siendo los observados. Modelo usado: ${d.modelo}. Sirve para ver la dirección y la sensibilidad del caudal ante el cambio; no es un pronóstico.`;
     }
 
+    function limpiar() {       // deja el panel como al abrir: sin cambios, 7 días, sin resultado
+        panel.querySelectorAll("select[data-v]").forEach(sel => { sel.value = ""; });
+        panel.querySelectorAll("input[id^=esc_n_]").forEach(n => { n.value = ""; n.disabled = true; n.placeholder = ""; });
+        $e("#escDias").value = "7";
+        $e("#escMsg").textContent = ""; $e("#escRes").hidden = true;
+    }
+    $e("#escLimpiar").addEventListener("click", limpiar);
     $e("#escEstimar").addEventListener("click", estimar);
     $e("#escReintentar").addEventListener("click", conectar);
     window.addEventListener("resize", () => grafE && grafE.resize());

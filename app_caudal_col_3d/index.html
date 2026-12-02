@@ -194,16 +194,17 @@
                         <span class="esc-estado off" id="escEstado">Buscando el servidor…</span>
                     </div>
                     <p class="esc-ayuda" id="escAyuda" hidden>Para usar esta parte enciende el servidor local y pulsa «Reintentar»:
-                        <code>python servidor_escenarios.py --run ../Proyecto-final-ADL/runs/camels_col_humo_1711_162854 --epoca 2</code>
+                        <code>python servidor_escenarios.py --abrir</code>
                         <button type="button" class="boton" id="escReintentar">Reintentar</button></p>
                     <div id="escCuerpo" hidden>
-                        <p class="esc-ayuda">Elige un día en el calendario. En cada variable que quieras cambiar, elige «Escribir un valor» y escribe el número (por ejemplo, temperatura máxima 30 °C); el resto déjalo en «No cambiar». Ese valor se usa en los últimos días hasta el día elegido, y la app compara el caudal que estima el LSTM con y sin tu cambio. «Subir o bajar» suma o resta a lo que había; «Multiplicar» lo escala (1,5 = 50 % más).</p>
+                        <p class="esc-ayuda">Elige un día en el calendario. En cada variable que quieras cambiar, elige «Escribir un valor» y escribe el número (por ejemplo, temperatura máxima 30 °C); el resto déjalo en «No cambiar». Ese valor se usa en los últimos días hasta el día elegido, y la app compara el caudal que estima el LSTM del equipo con y sin tu cambio. En cuencas aforadas usa el LSTM con ERA5-Land; en no aforadas, el modelo que nunca vio esa cuenca. «Subir o bajar» suma o resta a lo que había; «Multiplicar» lo escala (1,5 = 50 % más).</p>
                         <div class="esc-vars" id="escVars"></div>
                         <div class="esc-acciones">
                             <label>Aplicar a los últimos
                                 <select id="escDias"><option value="1">1 día</option><option value="3">3 días</option><option value="7" selected>7 días</option><option value="14">14 días</option><option value="30">30 días</option></select>
                             </label>
                             <button type="button" class="boton" id="escEstimar">Estimar escenario</button>
+                            <button type="button" class="boton" id="escLimpiar" title="Borra los valores escritos y el resultado">Limpiar</button>
                             <span class="esc-msg" id="escMsg" role="status"></span>
                         </div>
                         <p class="cal-aviso neutro" id="escAviso" hidden></p>
@@ -269,8 +270,7 @@
             <h3>Resumen por modelo</h3>
             <p class="sub" id="subResumen">Medianas entre cuencas. Las metas son las comprometidas en la propuesta.</p>
             <table class="datos" id="tablaModelos"></table>
-            <p class="nota">La prueba de humo usó 20 cuencas (4 por región) y 2 épocas, y se midió en validación (2011–2015). Solo verifica que el
-                entrenamiento funciona; no es el resultado final.</p>
+            <p class="nota">Modelo final del equipo (LSTM + LightGBM con ERA5-Land), prueba 2016–2022, solo cuencas aforadas con caudal medido en esos años. Medianas entre cuencas.</p>
         </div>
         <div class="tarjeta">
             <h3>Distribución del NSE entre cuencas</h3>
@@ -435,7 +435,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 <script src="data/cuencas.js"></script>
 <script src="data/lstm/meta.js"></script>
-<script src="data/tipos.js"></script>
+<script src="data/lstm_nv/meta.js"></script>
+    <script src="data/tipos.js"></script>
 <script src="data/top_modelos.js"></script>
 <script src="js/app.js"></script>
 <script src="js/escenario.js"></script>
