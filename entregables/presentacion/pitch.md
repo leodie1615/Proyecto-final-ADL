@@ -14,23 +14,23 @@
 |---|---|---|---|---|
 | Problema (20 %) | 1–2 | Santi | 1:45 | 1:45 |
 | Solución (25 %) | 3 (4 oculta) | Santi | 1:00 | 2:45 |
-| | 5–8 y 11 (9 y 10 ocultas) | Diego | 3:15 | 6:00 |
-| Resultados y análisis (25 %) | 14, 16 y 18 (13, 15 y 17 ocultas) | Andrés | 2:00 | 8:00 |
+| | 5–8 y 11 (9 y 10 ocultas) | Diego | 3:45 | 6:30 |
+| Resultados y análisis (25 %) | 14, 16 y 18 (13, 15 y 17 ocultas) | Andrés | 1:30 | 8:00 |
 | Demostración (20 %) | 19 | Sebas | 3:20 | 11:20 |
 | | 20 (conclusiones) | Sebas | 0:40 | 12:00 |
 | Presentación y tiempo (10 %) | todas | todos | 12:00 | |
 
-Diego tiene 3:15, más de lo que piden sus diapositivas, porque suele extenderse. **De la 13 a la 18 el máximo es 2:00.**
+Diego tiene 3:45, más de lo que piden sus diapositivas, porque suele extenderse. **De la 13 a la 18 el máximo es 1:30.**
 
 Las diapositivas 21 (crecientes) y 22 (atención del Transformer) son **de respaldo**, para las preguntas. No se presentan: Sebas termina en la 20 y no avanza.
 
 **Si se va el tiempo, en este orden:**
 1. La 3 (estado del arte) se dice en una frase; la 6 y la 7 se pasan sin parar.
-2. Andrés dice la 14 en una frase: "Con estación, 0,43 frente a 0,70; solo el Orinoco y el Amazonas llegan."
+2. Andrés dice la 14 en una frase: "Con estación, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 3. Sebas hace la demo con dos casos: Orinoco (funciona) y Pacífico (falla y el visor lo advierte).
 4. Las conclusiones (20) se dicen solo con la frase final.
 
-**Para que Diego no se pase:** su frase de cierre es "…95 cuencas con estación no vistas. Andrés les cuenta los resultados." Santi le marca el tiempo con una seña a los 2:30 y otra a los 3:00 de su parte.
+**Para que Diego no se pase:** su frase de cierre es "…95 cuencas con estación no vistas. Andrés les cuenta los resultados." Santi le marca el tiempo con una seña a los 3:00 y otra a los 3:30 de su parte.
 
 ---
 
@@ -46,7 +46,7 @@ Las diapositivas 21 (crecientes) y 22 (atención del Transformer) son **de respa
 
 ---
 
-## Solución (Santi y Diego, 4:15)
+## Solución (Santi y Diego, 4:45)
 
 ### 3. Estado del arte y propuesta (Santi, 1:00)
 La diapositiva 4 (propuesta) está oculta: la propuesta y las metas se dicen aquí.
@@ -75,7 +75,7 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 ---
 
-## ▶ ANDRÉS · RESULTADOS · 2:00
+## ▶ ANDRÉS · RESULTADOS · 1:30
 
 **Entras cuando Diego dice:** "…Andrés les cuenta los resultados."
 
@@ -85,15 +85,11 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 ---
 
-### ① DIAPOSITIVA 14 · Con estación · ⏱ 0:00 → 0:35
+### ① DIAPOSITIVA 14 · Con estación · ⏱ 0:00 → 0:25
 
 Esta es la prueba con estación: los años 2016 a 2022, que el modelo no vio.
 
 La LSTM con ERA5-Land llega a **0,43**, pero no alcanza la meta de 0,70.
-
-La climatología, que repite el año típico de cada cuenca, llega a 0,18; la LSTM, a más del doble.
-
-Agregar ERA5-Land mejora la LSTM en 0,024 por cuenca, y esa mejora no es azar.
 
 El Orinoco y el Amazonas sí alcanzan la meta de 0,70.
 
@@ -103,37 +99,29 @@ Magdalena-Cauca, con 108 de las 183 cuencas, se queda en 0,38 y baja la mediana.
 
 ---
 
-### ② DIAPOSITIVA 16 · Sin estación, el resultado central · ⏱ 0:35 → 1:25
+### ② DIAPOSITIVA 16 · Sin estación, el resultado central · ⏱ 0:25 → 1:00
 
 Ahora, la pregunta del proyecto: 95 cuencas con estación que el modelo no vio.
 
 La LSTM llega a **0,30**, pero no alcanza la meta de 0,50.
 
-Copiar el vecino, IDW y la climatología de donantes dan un NSE negativo.
+Copiar el vecino, IDW y la climatología de donantes dan un NSE negativo, peor que predecir el caudal promedio.
 
-Un NSE negativo es peor que predecir siempre el caudal promedio.
+La LSTM le gana al vecino en 82 de 95 cuencas, aunque el vecino usa caudal medido.
 
-Además, el vecino e IDW usan caudal medido; la LSTM no.
-
-La LSTM le gana al vecino y a la climatología de donantes en 82 de 95 cuencas.
-
-LightGBM empata con la LSTM, y el Transformer queda por debajo de la LSTM.
-
-Quitar la estación le cuesta a la LSTM 0,14 de NSE.
+LightGBM empata con la LSTM, y quitar la estación le cuesta a la LSTM 0,14 de NSE.
 
 *[clic →]*
 
 ---
 
-### ③ DIAPOSITIVA 18 · Dónde falla · ⏱ 1:25 → 2:00
+### ③ DIAPOSITIVA 18 · Dónde falla · ⏱ 1:00 → 1:30
 
-El desempeño de la LSTM depende de la región.
+El desempeño de la LSTM depende de la región: 0,72 en el Orinoco y 0,16 en el Pacífico.
 
-En el Orinoco llega a 0,72 y supera la meta de 0,50; en el Pacífico se queda en 0,16.
+Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
 
-Las cruces del mapa son cuencas con NSE negativo, y se agrupan en montaña y en cuencas pequeñas.
-
-La LSTM acierta el volumen total de agua, pero solo detecta el 15 % de las crecientes en el día.
+La LSTM solo detecta el 15 % de las crecientes en el día.
 
 Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempranas.**
 
@@ -142,7 +130,7 @@ Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempr
 ---
 
 ### Si vas tarde
-- **Al llegar a la 16 ya pasó 1:00:** di solo la primera y la última frase de la 18.
+- **Al llegar a la 18 ya pasó 1:10:** di solo la primera y la última frase de la 18.
 - **Diego se pasó mucho:** la 14 en una frase: "Con estación, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
 ---
