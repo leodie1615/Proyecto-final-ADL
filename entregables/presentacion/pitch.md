@@ -83,14 +83,13 @@ La 12 (técnicas de entrenamiento) se oculta. Nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, años no vistos, meta de 0,70) y 0,30 (sin estación, simulada con cuencas no vistas, meta de 0,50).
 
-**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:33. Sin los porqués, dura unos 1:59. El reparto te da 1:30.
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:02. Sin los porqués, dura unos 1:38. El reparto te da 1:30.
 
 ---
 
 ### ① DIAPOSITIVA 14 · Con estación
 
-Primero, con estación. Son cuencas que el modelo vio al entrenar, pero en años que no vio, de 2016 a 2022.
-↳ Porque esos años se apartaron antes de entrenar y solo se usaron al final, para medir el modelo elegido.
+Primero, con estación, en los años 2016 a 2022.
 
 La LSTM con ERA5-Land llega a un NSE mediano de **0,43**, pero no alcanza la meta de 0,70. Mediano quiere decir que la mitad de las cuencas queda por encima.
 ↳ Probablemente porque en varias cuencas la relación entre precipitación y caudal cambió entre el entrenamiento y la prueba.
@@ -107,8 +106,7 @@ Magdalena-Cauca y el Caribe se quedan en 0,38.
 
 ### ② DIAPOSITIVA 16 · Sin estación, el resultado central
 
-Ahora, la pregunta del proyecto, que son las cuencas sin estación. Las simulamos con 95 cuencas con estación que el modelo no vio.
-↳ En una cuenca sin estación no hay caudal observado para medir el error. Estas 95 cuencas sí tienen caudal observado. Pero el modelo nunca recibe ese caudal.
+Ahora, sin estación, en las 95 cuencas no vistas.
 
 La LSTM llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
 ↳ Hay tres explicaciones posibles. Primera, solo hay 229 cuencas para entrenar. Segunda, la precipitación satelital tiene error. Tercera, el caudal observado tiene problemas de calidad. 98 cuencas no pasaron el control de calidad.
@@ -125,8 +123,6 @@ El vecino más cercano copia el caudal de la estación más cercana. IDW promedi
 En las cuencas no vistas, el desempeño de la LSTM depende de la región. Llega a 0,72 en el Orinoco y a 0,16 en el Pacífico.
 ↳ El Orinoco tiene un ciclo anual de precipitación marcado y poca intervención humana. Por eso también alcanzó la meta en la etapa 1. El Pacífico es montaña muy lluviosa.
 
-Magdalena-Cauca no aparece porque su sistema principal queda siempre en el entrenamiento. Solo hay 6 cuencas no vistas de esa región.
-
 Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
 ↳ En montaña, la precipitación satelital probablemente tiene más error, como en el Pacífico. En una cuenca pequeña caen pocas celdas del satélite, y su error no se compensa al promediar.
 
@@ -138,7 +134,7 @@ La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las creci
 ---
 
 ### Si vas tarde
-- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:59.
+- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:38.
 - **Al llegar a la 18 ya pasó 1:10:** di solo dos frases de la 18. "En las cuencas no vistas, el desempeño de la LSTM depende de la región." Y "La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años."
 - **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
