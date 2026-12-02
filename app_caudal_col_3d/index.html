@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Caudal-COL: estimador de caudal medio diario para las cuencas de Colombia con una red LSTM regional entrenada sobre CAMELS-COL. Universidad de los Andes.">
+<title>Caudal-COL 3D | Universidad de los Andes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- Pantalla de carga -->
+<div class="carga" id="carga" aria-hidden="true">
+    <div class="carga-logo">
+        <svg viewBox="0 0 120 60" class="ola"><path d="M0 30 Q15 15 30 30 T60 30 T90 30 T120 30 V60 H0Z"/></svg>
+        <b>Caudal-COL</b>
+        <small>Cargando 248 cuencas…</small>
+    </div>
+</div>
+
+<header class="cab">
+    <div class="dentro">
+        <a class="marca" href="#" data-vista="mapa">
+            <img src="marca/uniandes-logo-cabecera.svg" alt="Universidad de los Andes">
+            <span class="linea"></span>
+            <span class="titulo"><b>Caudal-COL</b><small>Estimador de caudal medio diario para cuencas de Colombia</small></span>
+        </a>
+        <nav class="pestanas" role="tablist">
+            <button type="button" role="tab" class="activa" data-vista="mapa">Mapa y cuenca</button>
+            <button type="button" role="tab" data-vista="comparar">Comparar modelos</button>
+            <button type="button" role="tab" data-vista="calidad">Calidad de datos</button>
+            <button type="button" role="tab" data-vista="acerca">Acerca del modelo</button>
+        </nav>
+        <button type="button" class="tema" id="btnTema" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro">
+            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+    </div>
+</header>
+
+<main>
+<!-- ============================================================ MAPA Y CUENCA -->
+<section class="vista activa" id="vista-mapa">
+    <div class="tablero">
+        <aside class="filtros tarjeta">
+            <h2>Filtros</h2>
+            <label>1. Tipo de cuenca
+                <select id="selTipo">
+                    <option value="todas">Todas las cuencas</option>
+                    <option value="aforadas">Aforada · el modelo ya la conoce</option>
+                    <option value="noaforadas">No aforada · el modelo nunca la vio</option>
+                </select>
+            </label>
+            <label>2. Región
+                <select id="selRegion"><option value="todas">Todas las regiones</option></select>
+            </label>
+            <label>3. Cuenca
+                <select id="selCuenca"></select>
+            </label>
+            <label>4. Modelo
+                <select id="selModelo">
+                    <option value="base">Línea base · climatología diaria</option>
+                    <option value="lstm" disabled>LSTM regional · sin serie diaria en la app</option>
+                </select>
+            </label>
+            <div class="modelo-info" id="modeloInfo" hidden></div>
+            <label>Período
+                <select id="selPeriodo">
+                    <option value="test">Prueba · 2016–2022</option>
+                    <option value="validation">Validación · 2011–2015</option>
+                    <option value="train">Entrenamiento · 1981–2010</option>
+                    <option value="todo">Todo el registro</option>
+                </select>
+            </label>
+            <button type="button" class="boton-principal solo-con-cuenca" id="btnCSV">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+                Descargar serie (CSV)
+            </button>
+
+            <h2 class="sep solo-con-cuenca">Calidad del registro</h2>
+            <dl class="registro solo-con-cuenca" id="registro"></dl>
+            <div class="aviso solo-con-cuenca" id="aviso"></div>
+        </aside>
+
+        <div class="contenido">
+            <div class="fila-superior">
+                <div class="tarjeta tarjeta-mapa">
+                    <div class="tarjeta-cab">
+                        <h3>Mapa de cuencas</h3>
+                        <div class="seg" id="segColor">
+                            <button type="button" class="activo" data-c="region">Región</button>
+                            <button type="button" data-c="nse">NSE línea base</button>
+                        </div>
+                    </div>
+                    <div class="mapa-envoltura">
+                        <div class="mapa" id="mapa"></div>
+                        <div class="panel-3d" id="panel3d">
+                            <div class="seg seg-mini" id="segFondo" aria-label="Mapa base">
+                                <button type="button" class="activo" data-f="satelite">Satélite</button>
+                                <button type="button" data-f="topo">Topográfico</button>
+                                <button type="button" data-f="claro">Claro</button>
+                            </div>
+                            <label class="interruptor mini"><input type="checkbox" id="chk3d" checked><span class="pista"></span>Relieve 3D</label>
+                            <label class="interruptor mini" title="Las 98 cuencas que el control de calidad descartó"><input type="checkbox" id="chkDesc"><span class="pista"></span>Mostrar descartadas (98)</label>
+                            <p class="desc-info" id="descInfo" hidden></p>
+                            <label class="exag">Exageración <input type="range" id="rngExag" min="1" max="4" step="0.1" value="1.8"><output id="outExag">1,8×</output></label>
+                            <button type="button" class="boton mini" id="btnOrbita" title="Girar la cámara alrededor de la cuenca">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>Orbitar</span></button>
+                        </div>
+                        <div class="gemelo" id="gemelo" hidden>
+                            <small>caudal del día</small>
+                            <b id="gemFecha">—</b>
+                            <div class="gem-valor"><span id="gemQ">—</span><em id="gemU">m³/s</em></div>
+                            <div class="gem-estado"><i id="gemColor"></i><span id="gemEstado">—</span></div>
+                            <div class="gem-escala" id="gemEscala"></div>
+                            <p id="gemNota">Mueve el cursor sobre el hidrograma o pulsa Reproducir.</p>
+                        </div>
+                    </div>
+                    <div class="leyenda" id="leyendaMapa"></div>
+                </div>
+                <div class="tarjeta sin-cuenca-msg" id="sinCuenca">
+                    <h3>Elige una cuenca para ver su caudal</h3>
+                    <p>Ves todas las cuencas. Si quieres, a la izquierda: <b>1.</b> filtra por aforada (tiene estación) o no aforada, <b>2.</b> elige la región y <b>3.</b> la cuenca; también puedes hacer clic en el mapa.
+                        Ahora ves <b id="sinCuencaTipo">las cuencas aforadas</b>. Al elegir una cuenca aparecen su caudal, sus métricas y el calendario.</p>
+                </div>
+                <div class="kpis solo-con-cuenca">
+                    <div class="kpi tarjeta" id="kpiNSE">
+                        <small>NSE <i class="ayuda" title="Eficiencia de Nash-Sutcliffe: 1 es perfecto, 0 equivale a predecir siempre el promedio observado.">?</i></small>
+                        <b data-valor>—</b>
+                        <span class="meta">meta ≥ 0,70 aforadas · 0,50 no aforadas</span>
+                        <div class="barra"><i></i><em class="marca-meta" style="left:85%"></em></div>
+                    </div>
+                    <div class="kpi tarjeta" id="kpiKGE">
+                        <small>KGE <i class="ayuda" title="Eficiencia de Kling-Gupta: combina correlación, variabilidad y sesgo. 1 es perfecto.">?</i></small>
+                        <b data-valor>—</b>
+                        <span class="meta">meta ≥ 0,70 aforadas · 0,50 no aforadas</span>
+                        <div class="barra"><i></i><em class="marca-meta" style="left:85%"></em></div>
+                    </div>
+                    <div class="kpi tarjeta" id="kpiRecall">
+                        <small>Recall de crecientes <i class="ayuda" title="De los días con caudal por encima del percentil 95 del entrenamiento, qué fracción también estima el modelo por encima de ese umbral.">?</i></small>
+                        <b data-valor>—</b>
+                        <span class="meta">días sobre el percentil 95</span>
+                        <div class="barra"><i></i></div>
+                    </div>
+                    <div class="kpi tarjeta" id="kpiMejora">
+                        <small>Mejora vs. línea base <i class="ayuda" title="Diferencia de NSE entre el modelo elegido y la climatología diaria.">?</i></small>
+                        <b data-valor>—</b>
+                        <span class="meta">diferencia de NSE</span>
+                        <div class="barra"><i></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta tarjeta-serie solo-con-cuenca">
+                <div class="tarjeta-cab">
+                    <div>
+                        <h3 id="tituloSerie">Caudal medio diario de la cuenca seleccionada</h3>
+                        <p class="sub" id="subSerie"></p>
+                    </div>
+                    <div class="controles">
+                        <div class="seg" id="segUnidad">
+                            <button type="button" class="activo" data-u="m3s">m³/s</button>
+                            <button type="button" data-u="mm">mm/día</button>
+                        </div>
+                        <button type="button" class="boton" id="btnPlay" title="Recorrer el período elegido">
+                            <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>Reproducir</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="leyenda-serie">
+                    <span><i class="l-obs"></i>Observado</span>
+                    <span><i class="l-est"></i><span id="nombreEst">Estimado · línea base</span></span>
+                    <span id="legLB" hidden><i class="l-lb"></i>Línea base</span>
+                    <span><i class="l-umbral"></i>Umbral de creciente (percentil 95)</span>
+                    <span><i class="l-lluvia"></i>Lluvia</span>
+                </div>
+                <div class="calendario" id="calendario">
+                    <div class="cal-control">
+                        <button type="button" class="boton" id="btnDiaAnt" aria-label="Día anterior" title="Día anterior">‹</button>
+                        <label>Día
+                            <input type="date" id="fechaDia" aria-label="Elegir un día para ver su caudal">
+                        </label>
+                        <button type="button" class="boton" id="btnDiaSig" aria-label="Día siguiente" title="Día siguiente">›</button>
+                        <button type="button" class="boton" id="btnDiaFin" title="Ir al último día con medición del período">Último día</button>
+                    </div>
+                    <div class="cal-resumen" id="diaResumen"></div>
+                </div>
+                <div class="escenario" id="escenario">
+                    <div class="esc-cab">
+                        <h3>Escenario: ¿y si cambiara el clima?</h3>
+                        <span class="esc-estado off" id="escEstado">Buscando el servidor…</span>
+                    </div>
+                    <p class="esc-ayuda" id="escAyuda" hidden>Para usar esta parte enciende el servidor local y pulsa «Reintentar»:
+                        <code>python servidor_escenarios.py --run ../Proyecto-final-ADL/runs/camels_col_humo_1711_162854 --epoca 2</code>
+                        <button type="button" class="boton" id="escReintentar">Reintentar</button></p>
+                    <div id="escCuerpo" hidden>
+                        <p class="esc-ayuda">Elige un día en el calendario. En cada variable que quieras cambiar, elige «Escribir un valor» y escribe el número (por ejemplo, temperatura máxima 30 °C); el resto déjalo en «No cambiar». Ese valor se usa en los últimos días hasta el día elegido, y la app compara el caudal que estima el LSTM con y sin tu cambio. «Subir o bajar» suma o resta a lo que había; «Multiplicar» lo escala (1,5 = 50 % más).</p>
+                        <div class="esc-vars" id="escVars"></div>
+                        <div class="esc-acciones">
+                            <label>Aplicar a los últimos
+                                <select id="escDias"><option value="1">1 día</option><option value="3">3 días</option><option value="7" selected>7 días</option><option value="14">14 días</option><option value="30">30 días</option></select>
+                            </label>
+                            <button type="button" class="boton" id="escEstimar">Estimar escenario</button>
+                            <span class="esc-msg" id="escMsg" role="status"></span>
+                        </div>
+                        <p class="cal-aviso neutro" id="escAviso" hidden></p>
+                        <div id="escRes" hidden>
+                            <div class="cal-resumen" id="escResumen"></div>
+                            <div class="grafica esc-graf" id="escGraf"></div>
+                            <p class="esc-nota" id="escNota"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grafica" id="grafSerie"></div>
+                <div class="cargando-serie" id="cargandoSerie" hidden>Cargando serie…</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ COMPARAR -->
+<section class="vista" id="vista-comparar">
+    <div class="encabezado-vista">
+        <div class="eyebrow">Desempeño · período de prueba 2016–2022</div>
+        <h1>Comparar modelos</h1>
+        <p class="intro">El LSTM regional se compara contra una <b>línea base</b>: la climatología diaria de cada cuenca, es decir, el caudal promedio
+            de cada día del año en 1981–2010. Un modelo útil tiene que superarla con claridad.</p>
+    </div>
+    <div class="comp-tipo">
+        <span class="campo-et">Ver cuencas</span>
+        <div class="seg" id="segTipoComp" role="group" aria-label="Tipo de cuenca">
+            <button type="button" class="activo" data-t="aforadas">Aforadas</button>
+            <button type="button" data-t="noaforadas">No aforadas</button>
+        </div>
+        <span class="comp-tipo-nota" id="compTipoNota"></span>
+    </div>
+    <div class="tarjeta top4" id="topModelos">
+        <h3>Los 2 mejores modelos por NSE en cada tipo de cuenca</h3>
+        <p class="sub">Un ranking para cuencas aforadas y otro para cuencas no aforadas. Se entrenan y evalúan por separado, así que los números
+            no se comparan de uno a otro: en no aforadas el NSE es más bajo porque el modelo nunca vio la cuenca. Medianas entre cuencas.</p>
+        <div class="top4-rejilla" id="topRejilla"></div>
+        <p class="nota" id="topFuente"></p>
+    </div>
+    <div class="tarjeta" id="detalleModelos" style="margin-bottom:14px">
+        <div class="det-cab">
+            <div>
+                <h3>Comparación de los 2 mejores modelos de cada tipo</h3>
+                <p class="sub">Más métricas que el NSE, cada una con su significado. En verde, el mejor valor de cada columna. Sigue el tipo de cuenca elegido arriba.</p>
+            </div>
+        </div>
+        <div class="tabla-scroll"><table class="datos det-tabla" id="tablaDetalle"></table></div>
+        <p class="nota" id="notaDetalle"></p>
+        <div class="det-graficas">
+            <div class="det-graf"><h4>NSE y KGE de cada modelo</h4><p class="sub">Más alto es mejor. La raya punteada es la meta de la propuesta (NSE).</p><div class="grafica media" id="gDetNSE"></div></div>
+            <div class="det-graf"><h4>¿Cuántas cuencas quedan bien o mal?</h4><p class="sub">Porcentaje de cuencas según su NSE. Más verde es mejor.</p><div class="grafica media" id="gDetCuencas"></div></div>
+            <div class="det-graf"><h4>Error típico: RMSE y MAE</h4><p class="sub">En mm/día. Más bajo es mejor.</p><div class="grafica media" id="gDetError"></div></div>
+            <div class="det-graf"><h4>Volumen de agua (β)</h4><p class="sub">Agua simulada ÷ observada. La raya punteada (1) es acertar el total; menos de 1 subestima.</p><div class="grafica media" id="gDetSesgo"></div></div>
+            <div class="det-graf"><h4>Error en las crecientes (FHV)</h4><p class="sub">Negativo: se queda corto en los picos. Más cerca de 0 es mejor.</p><div class="grafica media" id="gDetFHV"></div></div>
+        </div>
+        <h4 class="det-glosario-t">Cómo leer cada métrica</h4>
+        <dl class="glosario" id="glosarioMetricas"></dl>
+    </div>
+    <div class="cifras" id="cifrasComparar"></div>
+    <div class="rejilla dos">
+        <div class="tarjeta">
+            <h3>Resumen por modelo</h3>
+            <p class="sub" id="subResumen">Medianas entre cuencas. Las metas son las comprometidas en la propuesta.</p>
+            <table class="datos" id="tablaModelos"></table>
+            <p class="nota">La prueba de humo usó 20 cuencas (4 por región) y 2 épocas, y se midió en validación (2011–2015). Solo verifica que el
+                entrenamiento funciona; no es el resultado final.</p>
+        </div>
+        <div class="tarjeta">
+            <h3>Distribución del NSE entre cuencas</h3>
+            <p class="sub">Fracción acumulada de cuencas con NSE menor o igual a cada valor. Más a la derecha es mejor.</p>
+            <div class="grafica media" id="grafCDF"></div>
+        </div>
+    </div>
+    <div class="tarjeta" style="margin-top:14px">
+        <h3>NSE de la línea base por región</h3>
+        <p class="sub">Cada punto es una cuenca; la raya es la mediana de la región. Pasa el cursor para ver la cuenca.</p>
+        <div class="grafica media" id="grafRegiones"></div>
+    </div>
+</section>
+
+<!-- ============================================================ CALIDAD -->
+<section class="vista" id="vista-calidad">
+    <div class="encabezado-vista">
+        <div class="eyebrow">Control de calidad · CAMELS-COL</div>
+        <h1>Calidad de datos</h1>
+        <p class="intro">De las 346 cuencas de CAMELS-COL, el control de calidad conservó 248. Las demás se descartaron por inconsistencias físicas
+            en el caudal. En las conservadas solo se anularon días sueltos.</p>
+    </div>
+    <div class="cifras" id="cifrasCalidad"></div>
+    <div class="rejilla dos">
+        <div class="tarjeta">
+            <h3>Cuencas conservadas por región</h3>
+            <p class="sub">Conservadas y descartadas en cada región hidrográfica.</p>
+            <div class="grafica media" id="grafRegionKept"></div>
+        </div>
+        <div class="tarjeta">
+            <h3>Motivos de descarte</h3>
+            <p class="sub">Una cuenca puede tener varios motivos a la vez.</p>
+            <div class="banderas" id="banderas"></div>
+        </div>
+    </div>
+    <div class="rejilla dos" style="margin-top:14px">
+        <div class="tarjeta">
+            <h3>Días con caudal válido</h3>
+            <p class="sub">Porcentaje del registro de cada cuenca conservada con caudal medido y sin anular.</p>
+            <div class="grafica media" id="grafPctOk"></div>
+        </div>
+        <div class="tarjeta">
+            <h3>Cobertura en el tiempo</h3>
+            <p class="sub">Años de registro de cada cuenca conservada, por región. Las que terminan antes de 2016 no tienen datos de prueba.</p>
+            <div class="grafica media" id="grafCobertura"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ ACERCA -->
+<section class="vista" id="vista-acerca">
+    <div class="encabezado-vista">
+        <div class="eyebrow">Proyecto final · Análisis con Deep Learning</div>
+        <h1>Acerca del modelo</h1>
+        <p class="intro">Un solo LSTM regional aprende cómo responde el caudal de cada cuenca al clima. Recibe 365 días de clima y las características
+            fijas de la cuenca, y estima el caudal del último día. Nunca recibe caudal observado como entrada, por eso puede usarse en cuencas sin
+            estación de medición.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Cómo fluye la información</h3>
+        <div class="diagrama" id="diagrama">
+            <svg viewBox="0 0 1000 305" role="img" aria-label="Diagrama del modelo: forzantes y atributos entran al LSTM, que produce el caudal">
+                <defs>
+                    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z"/></marker>
+                </defs>
+                <!-- entradas -->
+                <g class="nodo entrada" transform="translate(20,30)">
+                    <rect width="210" height="166" rx="14"/>
+                    <text x="16" y="30" class="t1">Forzantes diarios</text>
+                    <text x="16" y="52" class="t2">365 días por ventana</text>
+                    <text x="16" y="82" class="t3">● Lluvia</text>
+                    <text x="16" y="104" class="t3">● Evapotranspiración potencial</text>
+                    <text x="16" y="126" class="t3">● Temperatura mínima</text>
+                    <text x="16" y="148" class="t3">● Temperatura máxima</text>
+                </g>
+                <g class="nodo entrada" transform="translate(20,212)">
+                    <rect width="210" height="80" rx="14"/>
+                    <text x="16" y="30" class="t1">48 atributos de cuenca</text>
+                    <text x="16" y="52" class="t2">relieve, clima, suelos,</text>
+                    <text x="16" y="70" class="t2">cobertura y geología</text>
+                </g>
+                <path class="flujo" d="M230 105 C 290 105, 290 150, 340 150" marker-end="url(#flecha)"/>
+                <path class="flujo" d="M230 252 C 290 252, 290 150, 340 150" marker-end="url(#flecha)"/>
+                <!-- LSTM -->
+                <g class="nodo lstm" transform="translate(345,60)">
+                    <rect width="300" height="180" rx="16"/>
+                    <text x="150" y="34" class="t1" text-anchor="middle">LSTM regional</text>
+                    <text x="150" y="56" class="t2" text-anchor="middle">256 unidades · dropout 0,4</text>
+                    <g class="celdas" transform="translate(30,80)"></g>
+                    <text x="150" y="162" class="t2" text-anchor="middle">memoria de 365 días</text>
+                </g>
+                <path class="flujo" d="M645 150 L 735 150" marker-end="url(#flecha)"/>
+                <g class="nodo salida" transform="translate(740,95)">
+                    <rect width="230" height="110" rx="14"/>
+                    <text x="18" y="34" class="t1">Caudal del día</text>
+                    <text x="18" y="58" class="t2">mm/día → m³/s con el área</text>
+                    <path class="mini-hidro" d="M18 92 C 40 92, 48 70, 62 70 S 82 88, 100 84 S 130 62, 146 74 S 180 90, 210 86"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <div class="rejilla dos" style="margin-top:14px">
+        <div class="tarjeta">
+            <h3>Partición temporal</h3>
+            <p class="sub">Los años más recientes se reservan para la prueba: es la forma honesta de medir cómo le iría al modelo hacia adelante.</p>
+            <div class="linea-tiempo">
+                <div class="tramo train" style="flex:30"><b>Entrenamiento</b><span>1981–2010</span></div>
+                <div class="tramo valid" style="flex:5"><b>Valid.</b><span>2011–15</span></div>
+                <div class="tramo test" style="flex:7"><b>Prueba</b><span>2016–22</span></div>
+            </div>
+            <h3 style="margin-top:20px">Metas comprometidas</h3>
+            <ul class="metas">
+                <li><b>0,70</b><span>NSE y KGE medianos en el período de prueba</span></li>
+                <li><b>0,50</b><span>NSE mediano en cuencas no vistas (validación cruzada espacial)</span></li>
+            </ul>
+        </div>
+        <div class="tarjeta">
+            <h3>Configuración</h3>
+            <table class="datos config">
+                <tr><td>Arquitectura</td><td>CudaLSTM (NeuralHydrology), 1 capa</td></tr>
+                <tr><td>Unidades ocultas</td><td>256 (por ajustar en validación)</td></tr>
+                <tr><td>Ventana de entrada</td><td>365 días</td></tr>
+                <tr><td>Dropout de salida</td><td>0,4</td></tr>
+                <tr><td>Pérdida</td><td>NSE* (normalizada por cuenca)</td></tr>
+                <tr><td>Optimizador</td><td>Adam, tasa 5 × 10⁻⁴, lotes de 64</td></tr>
+                <tr><td>Épocas</td><td>hasta 30, con parada temprana</td></tr>
+                <tr><td>Caudal objetivo</td><td>mm/día (caudal ÷ área)</td></tr>
+                <tr><td>Datos</td><td>CAMELS-COL, 248 cuencas tras el control de calidad</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="tarjeta equipo" style="margin-top:14px">
+        <h3>Equipo</h3>
+        <p>Santiago Palacios Loaiza · Diego Leonardo Barón Espitia · Andrés Felipe Mosquera Hernández · Juan Sebastián Rodríguez Avella</p>
+        <p class="nota">Datos: Jimenez et al., <i>CAMELS-COL: A Large-Sample Hydrometeorological Dataset for Colombia</i>.
+            <a href="https://doi.org/10.5281/zenodo.18794895" target="_blank" rel="noopener">doi.org/10.5281/zenodo.18794895</a></p>
+    </div>
+</section>
+</main>
+
+<footer class="pie">
+    <div class="dentro">
+        <div class="firma">
+            <img src="marca/uniandes-logo.svg" alt="Universidad de los Andes">
+            <span class="linea"></span>
+            <span class="nivel"><b>Facultad</b><b>de Ingeniería</b></span>
+        </div>
+        <p class="desc">Proyecto final del curso Análisis con Deep Learning. Predicción del caudal medio diario en cuencas de Colombia con una red LSTM regional.</p>
+        <div class="legal">
+            <p>Universidad de los Andes | Vigilada Mineducación</p>
+            <p>Reconocimiento como Universidad: Decreto 1297 del 30 de mayo de 1964. Reconocimiento personería jurídica: Resolución 28 del 23 de febrero de 1949 Minjusticia.</p>
+        </div>
+    </div>
+</footer>
+
+<div class="tip-mapa" id="tipMapa" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script src="data/cuencas.js"></script>
+<script src="data/lstm/meta.js"></script>
+<script src="data/tipos.js"></script>
+<script src="data/top_modelos.js"></script>
+<script src="js/app.js"></script>
+<script src="js/escenario.js"></script>
+</body>
+</html>
