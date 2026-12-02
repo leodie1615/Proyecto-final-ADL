@@ -83,53 +83,72 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, meta de 0,70) y 0,30 (sin estación, meta de 0,50).
 
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués dura unos 3:00, más que los 1:30 del reparto.
+
 ---
 
-### ① DIAPOSITIVA 14 · Con estación · ⏱ 0:00 → 0:25
+### ① DIAPOSITIVA 14 · Con estación
 
 Esta es la prueba con estación: los años 2016 a 2022, que el modelo no vio.
+↳ Porque esos años se guardaron y se miraron una sola vez, sin usarlos para elegir el modelo.
 
 La LSTM con ERA5-Land llega a **0,43**, pero no alcanza la meta de 0,70.
+↳ Porque en varias cuencas la relación entre precipitación y caudal cambió con los años, y el modelo no lo sabe.
 
 El Orinoco y el Amazonas sí alcanzan la meta de 0,70.
+↳ Porque tienen un ciclo anual de precipitación marcado y poca intervención humana.
 
 Magdalena-Cauca y el Caribe se quedan en 0,38.
+↳ Porque en Magdalena-Cauca hay embalses, captaciones y cambios en el uso del suelo que no entran al modelo.
 
 *[clic →]*
 
 ---
 
-### ② DIAPOSITIVA 16 · Sin estación, el resultado central · ⏱ 0:25 → 1:00
+### ② DIAPOSITIVA 16 · Sin estación, el resultado central
 
 Ahora, la pregunta del proyecto: 95 cuencas con estación que el modelo no vio.
+↳ Porque tienen estación se puede medir el error; se retiraron con su sistema de ríos para evitar fuga.
 
 La LSTM llega a **0,30**, pero no alcanza la meta de 0,50.
+↳ Porque hay pocas cuencas para entrenar, la precipitación satelital tiene error y el caudal tiene problemas de calidad.
 
 Copiar el vecino, IDW y la climatología de donantes dan un NSE negativo, peor que predecir el caudal promedio.
+↳ Porque el caudal de otra cuenca no sigue la precipitación ni el ritmo de esta.
 
 La LSTM le gana al vecino en 82 de 95 cuencas, aunque el vecino usa caudal medido.
+↳ Porque la LSTM usa la precipitación y los atributos de la propia cuenca, no los de otra.
 
-LightGBM empata con la LSTM, y quitar la estación le cuesta a la LSTM 0,14 de NSE.
+LightGBM empata con la LSTM.
+↳ Porque con pocas cuencas los modelos de árboles igualan a la LSTM, como encontraron Gauch y colegas en 2021.
+
+Quitar la estación le cuesta a la LSTM 0,14 de NSE.
+↳ Porque sin la estación el modelo no puede aprender cómo responde esa cuenca a la precipitación.
 
 *[clic →]*
 
 ---
 
-### ③ DIAPOSITIVA 18 · Dónde falla · ⏱ 1:00 → 1:30
+### ③ DIAPOSITIVA 18 · Dónde falla
 
 El desempeño de la LSTM depende de la región: 0,72 en el Orinoco y 0,16 en el Pacífico.
+↳ Porque el Orinoco son llanuras con un ciclo marcado, y el Pacífico es montaña muy lluviosa.
 
 Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
+↳ Porque ahí la precipitación satelital tiene más error, y en una cuenca pequeña ese error no se compensa.
 
 La LSTM acierta el volumen, pero solo detecta el 15 % de las crecientes.
+↳ Porque suaviza los picos: acierta la temporada de crecientes, pero no el día.
 
 Por eso **no sirve para alertas tempranas.**
+↳ Porque una alerta temprana necesita acertar el día de la creciente.
 
 **Le pasas a Sebas:** "Sebastián se los muestra."
 
 ---
 
 ### Si vas tarde
+- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura 1:30.
 - **Al llegar a la 18 ya pasó 1:10:** di solo la primera y la última frase de la 18.
 - **Diego se pasó mucho:** la 14 en una frase: "Con estación, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
