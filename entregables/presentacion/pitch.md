@@ -83,7 +83,7 @@ La 12 (técnicas de entrenamiento) se oculta. Nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, años no vistos, meta de 0,70) y 0,30 (sin estación, simulada con cuencas no vistas, meta de 0,50).
 
-**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:40. Sin los porqués, dura unos 2:09. El reparto te da 1:30.
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:00. Sin los porqués, dura unos 1:48. El reparto te da 1:30.
 
 ---
 
@@ -127,7 +127,7 @@ El vecino más cercano copia el caudal de la estación más cercana. IDW promedi
 
 ---
 
-### ③ DIAPOSITIVA 18 · Dónde falla
+### ③ DIAPOSITIVA 18 · Por región
 
 Ahora, por región, en las mismas 95 cuencas no vistas.
 
@@ -136,19 +136,13 @@ El Orinoco llega a 0,72 y supera la meta de 0,50.
 
 El Caribe y el Amazonas llegan a 0,29, cerca del 0,30 de todas las cuencas.
 
-El Pacífico es la región más baja, con 0,16.
-↳ Porque es montaña muy lluviosa, donde la precipitación satelital probablemente tiene más error.
-
-La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años. Una creciente de 2 años es un caudal que se supera, en promedio, una vez cada 2 años.
-↳ Porque la LSTM suaviza los picos, es decir, predice crecientes más bajas que las observadas. Con un margen de dos días acierta pocas crecientes. Con un margen de quince días acierta la temporada de crecientes.
-
 **Le pasas a Sebas:** "Sebastián se los muestra."
 
 ---
 
 ### Si vas tarde
-- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 2:09.
-- **Al llegar a la 18 ya pasó 1:10:** di solo dos frases de la 18. "El Orinoco llega a 0,72 y supera la meta de 0,50." Y "La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años."
+- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:48.
+- **Al llegar a la 18 ya pasó 1:10:** di solo la frase del Orinoco. "El Orinoco llega a 0,72 y supera la meta de 0,50."
 - **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
 ---
@@ -176,9 +170,9 @@ La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las creci
 | Dato | Por qué |
 |---|---|
 | Orinoco 0,72 | Llanuras con un ciclo anual de precipitación marcado |
-| Pacífico 0,16 | Montaña muy lluviosa, donde la precipitación satelital probablemente tiene más error |
+| Si preguntan: Pacífico 0,16 | Montaña muy lluviosa, donde la precipitación satelital probablemente tiene más error |
 | Si preguntan: montaña y cuencas pequeñas | Las cuencas con NSE negativo se agrupan en montaña y en cuencas pequeñas. El NSE mediano es 0,06 en las de menos de 300 km². En una cuenca pequeña caen pocas celdas del satélite, y su error no se compensa al promediar |
-| β = 1,02 y 15 % de las crecientes | β es el volumen predicho dividido por el observado. Con 1,02, el volumen total queda 2 % por encima. El 15 % son crecientes de periodo de retorno de 2 años detectadas con ±2 días. Con ±15 días acierta la temporada de crecientes |
+| Si preguntan: β = 1,02 y 15 % de las crecientes | β es el volumen predicho dividido por el observado. Con 1,02, el volumen total queda 2 % por encima. El 15 % son crecientes de periodo de retorno de 2 años detectadas con ±2 días. Con ±15 días acierta la temporada de crecientes |
 
 ---
 
