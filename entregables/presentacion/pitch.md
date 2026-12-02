@@ -83,7 +83,7 @@ La 12 (técnicas de entrenamiento) se oculta. Nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, años no vistos, meta de 0,70) y 0,30 (sin estación, simulada con cuencas no vistas, meta de 0,50).
 
-**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:02. Sin los porqués, dura unos 1:38. El reparto te da 1:30.
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués y las definiciones dura unos 3:51. Sin los porqués, dura unos 2:05. El reparto te da 1:30.
 
 ---
 
@@ -108,8 +108,17 @@ Magdalena-Cauca y el Caribe se quedan en 0,38.
 
 Ahora, sin estación, en las 95 cuencas no vistas.
 
-La LSTM llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
+La LSTM con ERA5-Land llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
 ↳ Hay tres explicaciones posibles. Primera, solo hay 229 cuencas para entrenar. Segunda, la precipitación satelital tiene error. Tercera, el caudal observado tiene problemas de calidad. 98 cuencas no pasaron el control de calidad.
+
+La LSTM sin ERA5-Land llega a 0,28.
+↳ Porque ERA5-Land aporta 15 forzantes más, como la humedad del suelo, y con ellos el NSE sube 0,02.
+
+LightGBM, un modelo de árboles de decisión sin memoria, llega a 0,26. Se entrenó solo con los datos de CAMELS-COL. Empata con la LSTM con ERA5-Land, que le gana en 51 de 95 cuencas, una diferencia no significativa.
+↳ Porque con pocas cuencas para entrenar, la LSTM pierde su ventaja sobre los árboles de decisión.
+
+El Transformer llega a 0,20. Con la misma semilla, la LSTM con ERA5-Land le gana en 68 de 95 cuencas.
+↳ Porque el Transformer debe aprender a resumir los días anteriores. La LSTM lo hace por construcción, con su memoria.
 
 El vecino más cercano copia el caudal de la estación más cercana. IDW promedia el caudal de las 5 estaciones más cercanas, con más peso a las más cercanas. La climatología de donantes repite el caudal promedio de cada día del año de 5 cuencas parecidas. Los tres dan un NSE negativo. Un NSE negativo es peor que predecir siempre el caudal promedio.
 ↳ Porque el caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta.
@@ -134,7 +143,7 @@ La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las creci
 ---
 
 ### Si vas tarde
-- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:38.
+- **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 2:05.
 - **Al llegar a la 18 ya pasó 1:10:** di solo dos frases de la 18. "En las cuencas no vistas, el desempeño de la LSTM depende de la región." Y "La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años."
 - **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
