@@ -133,16 +133,13 @@ Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas peque
 La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años. Una creciente de 2 años es un caudal que se supera, en promedio, una vez cada 2 años.
 ↳ Porque la LSTM suaviza los picos, es decir, predice crecientes más bajas que las observadas. Con un margen de dos días acierta pocas crecientes. Con un margen de quince días acierta la temporada de crecientes.
 
-Como detecta tan pocas crecientes, **no sirve para alertas tempranas.**
-↳ Porque una alerta temprana avisa de una creciente antes de que llegue, y para eso necesita acertar el día.
-
 **Le pasas a Sebas:** "Sebastián se los muestra."
 
 ---
 
 ### Si vas tarde
 - **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 1:59.
-- **Al llegar a la 18 ya pasó 1:10:** di solo dos frases de la 18. "En las cuencas no vistas, el desempeño de la LSTM depende de la región." Y "Como detecta tan pocas crecientes, no sirve para alertas tempranas."
+- **Al llegar a la 18 ya pasó 1:10:** di solo dos frases de la 18. "En las cuencas no vistas, el desempeño de la LSTM depende de la región." Y "La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años."
 - **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
 ---
@@ -187,7 +184,7 @@ Como detecta tan pocas crecientes, **no sirve para alertas tempranas.**
 > Escojo en el mapa la cuenca 32107010, en el Guaviare. El visor la predice con el modelo que **no la vio**. Es una cuenca con estación no vista, la misma situación de una cuenca sin estación. Aquí está la serie predicha y la observada. La predicción sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
 
 **Caso 2: Caribe, Norte de Santander (16027100), ~60 s**
-> Este es un caso típico. Su NSE, 0,30, es igual a la mediana de las 95 cuencas. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve. Para una alerta temprana, no.
+> Este es un caso típico. Su NSE, 0,30, es igual a la mediana de las 95 cuencas. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve. Para una alerta temprana, no. Una alerta temprana avisa de una creciente antes de que llegue, y para eso hay que acertar el día.
 
 **Caso 3: Pacífico, Cauca (52027010), ~60 s**
 > Y aquí el modelo falla. El NSE es negativo. El visor advierte que la predicción no es confiable, con la confianza baja de la región y el aviso de uso. Con ese aviso, un usuario no especialista sabe cuándo no confiar en la predicción.
