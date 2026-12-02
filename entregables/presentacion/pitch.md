@@ -1,13 +1,13 @@
 # Guion de la presentación final: miércoles 2/12, 5:30 pm
 
-**Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9, 10, 12, 13, 15 y 17 están ocultas**: no salen en la presentación, y su contenido clave se dice sobre otra diapositiva. Sirven de respaldo si preguntan. La 21 y la 22 son de respaldo.
+**Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9, 10, 12, 13, 15 y 17 están ocultas**. No salen en la presentación. Su contenido clave se dice sobre otra diapositiva. Sirven de respaldo si preguntan. La 21 y la 22 son de respaldo.
 
-**Andrés: tu parte está en "▶ ANDRÉS · RESULTADOS", más abajo.**
+**Andrés, tu parte está en "▶ ANDRÉS · RESULTADOS", más abajo.**
 
 **Cómo usar este guion:**
-- Está escrito para decirse en voz alta, a unas 140 palabras por minuto. No hay que leerlo palabra por palabra: la rúbrica penaliza leer las diapositivas.
+- Está escrito para decirse en voz alta, a unas 140 palabras por minuto. No hay que leerlo palabra por palabra. La rúbrica penaliza leer las diapositivas.
 - Las cifras en **negrita** son las que hay que decir exactas.
-- Las diapositivas marcadas **"pasar rápido"** se muestran pero no se explican: el detalle queda en las notas del orador, para las preguntas.
+- Las diapositivas marcadas **"pasar rápido"** se muestran pero no se explican. El detalle queda en las notas del orador, para las preguntas.
 - Cada bloque cierra con la frase que le da paso al siguiente.
 
 | Criterio de la rúbrica (peso) | Diapositivas | Quién | Tiempo | Acumulado |
@@ -22,12 +22,12 @@
 
 Diego tiene 3:45, más de lo que piden sus diapositivas, porque suele extenderse. **De la 13 a la 18 el máximo es 1:30.**
 
-Las diapositivas 21 y 22 son **de respaldo**, para las preguntas. No se presentan: Sebas termina en la 20 y no avanza.
+Las diapositivas 21 y 22 son **de respaldo**, para las preguntas. No se presentan. Sebas termina en la 20 y no avanza.
 
 **Si se va el tiempo, en este orden:**
 1. La 3 (estado del arte) se dice en una frase. La 6 y la 7 se pasan sin parar.
 2. Andrés dice la 14 en una frase (ver "Si vas tarde", en su parte).
-3. Sebas hace la demo con dos casos: Orinoco (funciona) y Pacífico (falla y el visor lo advierte).
+3. Sebas hace la demo con dos casos. Son el Orinoco, donde funciona, y el Pacífico, donde falla y el visor lo advierte.
 4. Las conclusiones (20) se dicen solo con la frase final.
 
 **Para que Diego no se pase:** su frase de cierre es "…Andrés les cuenta los resultados." Santi le marca el tiempo con una seña a los 3:00 y otra a los 3:30 de su parte.
@@ -37,41 +37,41 @@ Las diapositivas 21 y 22 son **de respaldo**, para las preguntas. No se presenta
 ## Problema (Santi, 1:45)
 
 ### 1. Título (0:15)
-> Buenas tardes. Somos Santiago, Diego, Andrés y Sebastián. Nuestra pregunta es: **¿cuánta agua lleva un río que nadie ve?**
+> Buenas tardes. Somos Santiago, Diego, Andrés y Sebastián. Nuestra pregunta es **¿cuánta agua lleva un río que nadie ve?**
 
 ### 2. El problema (1:30)
 > Colombia depende del agua y sufre sus dos extremos. Cerca del **70 %** de la electricidad viene de centrales hidráulicas. La Niña de 2010–2011, la fase del clima del Pacífico que trae más lluvias a Colombia, afectó a **3,2 millones** de personas y causó daños por 11,2 billones de pesos. Hoy el IDEAM, el Instituto de Hidrología, Meteorología y Estudios Ambientales, da un **75 %** de probabilidad de que el próximo El Niño, la fase que trae sequía, sea el más intenso desde 1950.
 >
-> Para operar un embalse o entregar una concesión de agua, es decir, un permiso para usar el agua de un río, hace falta conocer el caudal: cuánta agua pasa por un punto del río cada día. Pero el caudal solo se conoce donde hay una estación, un punto que lo mide. Y la mayoría de las cuencas del país, los territorios que drenan hacia un punto del río, no tiene estación. Nuestra pregunta: **¿se puede predecir el caudal diario de una cuenca colombiana sin estación, solo con forzantes meteorológicos y atributos de la cuenca?** Los forzantes son los datos diarios del clima, como la precipitación y la temperatura. Los atributos son las características fijas de la cuenca, como el área y la pendiente.
+> Para operar un embalse o entregar una concesión de agua, es decir, un permiso para usar el agua de un río, hace falta conocer el caudal. El caudal es cuánta agua pasa por un punto del río cada día. Pero el caudal solo se conoce donde hay una estación, un punto que lo mide. Y la mayoría de las cuencas del país, los territorios que drenan hacia un punto del río, no tiene estación. Nuestra pregunta es **¿se puede predecir el caudal diario de una cuenca colombiana sin estación, solo con forzantes meteorológicos y atributos de la cuenca?** Los forzantes son los datos diarios del clima, como la precipitación y la temperatura. Los atributos son las características fijas de la cuenca, como el área y la pendiente.
 
 ---
 
 ## Solución (Santi y Diego, 4:45)
 
 ### 3. Estado del arte y propuesta (Santi, 1:00)
-La diapositiva 4 (propuesta) está oculta: la propuesta y las metas se dicen aquí.
+La diapositiva 4 (propuesta) está oculta. La propuesta y las metas se dicen aquí.
 
-> El estándar es la LSTM regional. La LSTM, memoria de corto y largo plazo, es una red neuronal que lee los días anteriores en orden y guarda memoria de ellos. Regional quiere decir un solo modelo entrenado con muchas cuencas a la vez. Se mide con el NSE, la eficiencia de Nash-Sutcliffe: vale 1 si la predicción es perfecta y 0 si equivale a predecir siempre el caudal promedio. En Estados Unidos, India y los Grandes Lagos, la LSTM regional llega a un NSE de 0,69 a 0,75 sin estación. En caudal diario también les gana a los Transformers, redes neuronales basadas en atención, un mecanismo que decide cuánto pesa cada día anterior. Lo que falta es evidencia en el trópico, con pocas cuencas y precipitación satelital, estimada desde satélites. Y una validación sin fuga de información, es decir, sin que el modelo vea en el entrenamiento datos de lo que se evalúa.
+> El estándar es la LSTM regional. La LSTM, memoria de corto y largo plazo, es una red neuronal que lee los días anteriores en orden y guarda memoria de ellos. Regional quiere decir un solo modelo entrenado con muchas cuencas a la vez. Se mide con el NSE, la eficiencia de Nash-Sutcliffe. Vale 1 si la predicción es perfecta. Vale 0 si equivale a predecir siempre el caudal promedio. En Estados Unidos, India y los Grandes Lagos, la LSTM regional llega a un NSE de 0,69 a 0,75 sin estación. En caudal diario también les gana a los Transformers, redes neuronales basadas en atención, un mecanismo que decide cuánto pesa cada día anterior. Lo que falta es evidencia en el trópico, con pocas cuencas y precipitación satelital, estimada desde satélites. Y una validación sin fuga de información, es decir, sin que el modelo vea en el entrenamiento datos de lo que se evalúa.
 >
-> Proponemos un solo modelo regional, una LSTM, entrenada con las cuencas con estación de todo el país, que nunca recibe el caudal observado. Lo evaluamos en cuencas con estación no vistas: cuencas medidas que sacamos del entrenamiento para simular que no tienen estación. Medimos con el **NSE**. Las metas, por Kratzert y colegas en 2019 y con menos cuencas: **0,70 con estación y 0,50 sin estación**. Diego les cuenta los datos.
+> Proponemos un solo modelo regional, una LSTM, entrenada con las cuencas con estación de todo el país, que nunca recibe el caudal observado. Lo evaluamos en cuencas con estación no vistas. Son cuencas medidas que sacamos del entrenamiento para simular que no tienen estación. Medimos con el **NSE**. Fijamos las metas con Kratzert y colegas, de 2019, y las ajustamos porque tenemos menos cuencas. Son **0,70 con estación y 0,50 sin estación**. Diego les cuenta los datos.
 
 ### 5. Entradas (Diego, 0:25)
-> Cada día el modelo recibe **66 valores** por cuenca: 4 forzantes de CAMELS-COL, 15 de ERA5-Land, como la humedad del suelo, y 47 atributos. CAMELS-COL es la base de datos pública de 346 cuencas colombianas con caudal, forzantes y atributos. ERA5-Land es un reanálisis europeo: reconstruye el clima pasado combinando observaciones con un modelo físico. **El caudal observado nunca entra: es lo que se predice.**
+> Cada día el modelo recibe **66 valores** por cuenca. Son 4 forzantes de CAMELS-COL, 15 forzantes de ERA5-Land, como la humedad del suelo, y 47 atributos. CAMELS-COL es la base de datos pública de 346 cuencas colombianas con caudal, forzantes y atributos. ERA5-Land es un reanálisis europeo. Reconstruye el clima pasado combinando observaciones con un modelo físico. **El caudal observado nunca entra al modelo. Es lo que se predice.**
 
 ### 6–7. Cómo se unen las fuentes (Diego, 0:20, pasar rápido)
-> Todo se une por cuenca y fecha: la llave es el gauge_id, el código de la estación, más el día. ERA5-Land viene por hora, así que se suma al día local de Colombia. Además viene en una grilla, una cuadrícula de celdas de 0,1 grados, unos 11 km, así que cada cuenca promedia sus celdas, pesadas por la parte de la cuenca que cubre cada una. Aquí está el ejemplo con una cuenca del Pacífico.
+> Todo se une por cuenca y fecha. La llave es el gauge_id, el código de la estación, más el día. ERA5-Land viene por hora, así que se suma al día local de Colombia. Además viene en una grilla, una cuadrícula de celdas de 0,1 grados, unos 11 km, así que cada cuenca promedia sus celdas, pesadas por la parte de la cuenca que cubre cada una. Aquí está el ejemplo con una cuenca del Pacífico.
 
 ### 8. Preprocesamiento (Diego, 0:30)
-> El preprocesamiento tiene cuatro pasos. El control de calidad, que busca errores en los datos, descarta **98 cuencas** en las que la precipitación y el caudal no pueden corresponderse. Quedan **248**. Se recalcula la evapotranspiración, el agua que vuelve a la atmósfera desde el suelo y las plantas, que venía 2,7 veces alta. Se calcula de nuevo con la ecuación de Hargreaves, que la estima con la temperatura. Los huecos de forzantes de hasta 7 días se interpolan, es decir, se completan con una línea recta entre los días vecinos. El caudal nunca se rellena. Así, las ventanas útiles pasan de 67,6 % a 83,4 %. Una ventana es un ejemplo de entrenamiento: 365 días de forzantes para predecir el caudal del último día. Y el caudal pasa a mm/día, dividiéndolo por el área de la cuenca, para comparar cuencas de áreas distintas.
+> El preprocesamiento tiene cuatro pasos. El control de calidad, que busca errores en los datos, descarta **98 cuencas** en las que la precipitación y el caudal no pueden corresponderse. Quedan **248**. Se recalcula la evapotranspiración, el agua que vuelve a la atmósfera desde el suelo y las plantas, que venía 2,7 veces alta. Se calcula de nuevo con la ecuación de Hargreaves, que la estima con la temperatura. Los huecos de forzantes de hasta 7 días se interpolan, es decir, se completan con una línea recta entre los días vecinos. El caudal nunca se rellena. Así, las ventanas útiles pasan de 67,6 % a 83,4 %. Una ventana es un ejemplo de entrenamiento. Tiene 365 días de forzantes y se usa para predecir el caudal del último día. Y el caudal pasa a mm/día, dividiéndolo por el área de la cuenca, para comparar cuencas de áreas distintas.
 
 ### 11. Validación (Diego, 1:00)
-Las diapositivas 9 (resumen del flujo) y 10 (particiones) están ocultas: las particiones se explican sobre la 11.
+Las diapositivas 9 (resumen del flujo) y 10 (particiones) están ocultas. Las particiones se explican sobre la 11.
 
-> Evaluamos en dos etapas. En la etapa 1 escondemos años, no cuencas: el modelo entrena con las 248 cuencas en 1981–2010, elige su configuración con 2011–2015 y se prueba en **2016–2022**. La prueba usa 183 cuencas, las que tienen caudal observado en esos años. Es decir, son cuencas con estación que el modelo ya vio, en años que no vio.
+> Evaluamos en dos etapas. En la etapa 1 escondemos años, no cuencas. El modelo entrena con las 248 cuencas en 1981–2010. Elige su configuración con 2011–2015. Y se prueba en **2016–2022**. La prueba usa 183 cuencas, las que tienen caudal observado en esos años. Es decir, son cuencas con estación que el modelo ya vio, en años que no vio.
 >
-> En la etapa 2 escondemos cuencas completas, en todos sus años, de 1981 a 2022. Aquí hay un riesgo de fuga: **229 de las 248 cuencas están anidadas**, es decir, tienen otra cuenca aguas arriba o aguas abajo. Si retenemos una cuenca y entrenamos con la de aguas abajo, el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos: todas las cuencas conectadas entre sí, aguas arriba o aguas abajo. Los dos sistemas más grandes, Magdalena-Cauca y Orinoco, quedan siempre en el entrenamiento. Los demás se reparten en 5 particiones, grupos de 19 cuencas que se retienen por turnos mientras el modelo entrena con las otras 229. En total son **95 cuencas con estación no vistas**: tienen estación, pero el modelo nunca recibió su caudal, igual que en una cuenca sin estación. Y comparamos contra lo que se hace hoy: copiar el caudal de la estación vecina. Andrés les cuenta los resultados.
+> En la etapa 2 escondemos cuencas completas, en todos sus años, de 1981 a 2022. Aquí hay un riesgo de fuga. **229 de las 248 cuencas están anidadas**, es decir, tienen otra cuenca aguas arriba o aguas abajo. Si retenemos una cuenca y entrenamos con la de aguas abajo, el modelo ya conoce su caudal. Por eso retenemos sistemas de ríos completos. Un sistema de ríos son todas las cuencas conectadas entre sí, aguas arriba o aguas abajo. Los dos sistemas más grandes, Magdalena-Cauca y Orinoco, quedan siempre en el entrenamiento. Los demás se reparten en 5 particiones, grupos de 19 cuencas que se retienen por turnos mientras el modelo entrena con las otras 229. En total son **95 cuencas con estación no vistas**. Tienen estación, pero el modelo nunca recibió su caudal. Es la misma situación de una cuenca sin estación. Y comparamos contra lo que se hace hoy, que es copiar el caudal de la estación vecina. Andrés les cuenta los resultados.
 
-La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan por el entrenamiento, ver la pregunta 4. Ojo si se vuelve a mostrar: sus datos de entrenamiento no coinciden con los de los modelos finales (ver la pregunta 4).
+La 12 (técnicas de entrenamiento) se oculta. Nadie la presenta. Si preguntan por el entrenamiento, ver la pregunta 4. Ojo si se vuelve a mostrar. Sus datos de entrenamiento no coinciden con los de los modelos finales (ver la pregunta 4).
 
 ---
 
@@ -79,7 +79,7 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 **Entras cuando Diego dice:** "…Andrés les cuenta los resultados."
 
-**Clics:** 14 → 16 → 18. La 15 y la 17 están ocultas: un solo clic pasa de la 14 a la 16 y de la 16 a la 18.
+**Clics:** 14 → 16 → 18. La 15 y la 17 están ocultas. Un solo clic pasa de la 14 a la 16 y de la 16 a la 18.
 
 **Cifras clave:** 0,43 (con estación, años no vistos, meta de 0,70) y 0,30 (sin estación, simulada con cuencas no vistas, meta de 0,50).
 
@@ -89,7 +89,7 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 ### ① DIAPOSITIVA 14 · Con estación
 
-Primero, con estación: cuencas que el modelo vio al entrenar, pero en años que no vio, de 2016 a 2022.
+Primero, con estación. Son cuencas que el modelo vio al entrenar, pero en años que no vio, de 2016 a 2022.
 ↳ Porque esos años se apartaron antes de entrenar y solo se usaron al final, para medir el modelo elegido.
 
 La LSTM con ERA5-Land llega a un NSE mediano de **0,43**, pero no alcanza la meta de 0,70. Mediano quiere decir que la mitad de las cuencas queda por encima.
@@ -107,13 +107,13 @@ Magdalena-Cauca y el Caribe se quedan en 0,38.
 
 ### ② DIAPOSITIVA 16 · Sin estación, el resultado central
 
-Ahora, la pregunta del proyecto: cuencas sin estación. Las simulamos con 95 cuencas con estación que el modelo no vio.
+Ahora, la pregunta del proyecto, que son las cuencas sin estación. Las simulamos con 95 cuencas con estación que el modelo no vio.
 ↳ En una cuenca sin estación no hay caudal observado para medir el error. Estas cuencas sí lo tienen. Pero el modelo nunca lo recibe.
 
 La LSTM llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
-↳ Hay tres explicaciones posibles: solo 229 cuencas para entrenar, error en la precipitación satelital y la calidad del caudal observado.
+↳ Hay tres explicaciones posibles. Primera, solo hay 229 cuencas para entrenar. Segunda, la precipitación satelital tiene error. Tercera, la calidad del caudal observado.
 
-El vecino más cercano copia el caudal de la estación más cercana. IDW promedia el caudal de las 5 estaciones más cercanas, con más peso a las más cercanas. La climatología de donantes repite el caudal promedio de cada día del año de 5 cuencas parecidas. Los tres dan un NSE negativo: peor que predecir siempre el caudal promedio.
+El vecino más cercano copia el caudal de la estación más cercana. IDW promedia el caudal de las 5 estaciones más cercanas, con más peso a las más cercanas. La climatología de donantes repite el caudal promedio de cada día del año de 5 cuencas parecidas. Los tres dan un NSE negativo. Eso es peor que predecir siempre el caudal promedio.
 ↳ Porque el caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta.
 
 La LSTM le gana al vecino en 82 de 95 cuencas, aunque el vecino usa caudal observado.
@@ -131,10 +131,10 @@ No ver la cuenca le cuesta a la LSTM 0,14 de NSE. Es la comparación de las mism
 
 ### ③ DIAPOSITIVA 18 · Dónde falla
 
-En las cuencas no vistas, el desempeño de la LSTM depende de la región: 0,72 en el Orinoco y 0,16 en el Pacífico.
+En las cuencas no vistas, el desempeño de la LSTM depende de la región. Llega a 0,72 en el Orinoco y a 0,16 en el Pacífico.
 ↳ Porque el Orinoco son llanuras con un ciclo anual marcado, y el Pacífico es montaña muy lluviosa.
 
-Magdalena-Cauca no aparece porque su sistema principal queda siempre en el entrenamiento: solo hay 6 cuencas no vistas.
+Magdalena-Cauca no aparece porque su sistema principal queda siempre en el entrenamiento. Solo hay 6 cuencas no vistas de esa región.
 
 Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
 ↳ Probablemente porque en montaña la precipitación satelital tiene más error, y en una cuenca pequeña no se compensa.
@@ -152,7 +152,7 @@ Por eso **no sirve para alertas tempranas.**
 ### Si vas tarde
 - **Lo primero que se recorta son los porqués (↳):** sin ellos, tu parte dura unos 2:00.
 - **Al llegar a la 18 ya pasó 1:10:** di solo la primera y la última frase de la 18.
-- **Diego se pasó mucho:** la 14 en una frase: "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
+- **Diego se pasó mucho:** di la 14 en una frase. "Con estación, en años no vistos, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
 ---
 
@@ -169,7 +169,7 @@ Por eso **no sirve para alertas tempranas.**
 **Diapositiva 16**
 | En la diapositiva | Por qué |
 |---|---|
-| 0,30 frente a 0,50 | Tres explicaciones posibles, que no se pueden separar: 229 cuencas de entrenamiento, error de la precipitación satelital y calidad del caudal observado |
+| 0,30 frente a 0,50 | Hay tres explicaciones posibles, que no se pueden separar. Son las 229 cuencas de entrenamiento, el error de la precipitación satelital y la calidad del caudal observado |
 | Vecino, IDW y climatología negativos | El caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta |
 | Empate con LightGBM (51 de 95, p = 0,65) | La LSTM gana en 51 de 95 cuencas, Es una diferencia no significativa. Con pocas cuencas, la LSTM pierde su ventaja (Gauch et al., 2021) |
 | Transformer 0,20 | Debe aprender a resumir los días anteriores. La LSTM lo hace por construcción, con su memoria |
@@ -193,23 +193,23 @@ Por eso **no sirve para alertas tempranas.**
 > Este es Caudal-COL, el visor web del modelo. Imaginen que son un funcionario de una corporación autónoma regional, la autoridad ambiental de su región, y les piden una concesión en una cuenca sin estación.
 
 **Caso 1: Orinoco, Guaviare (32107010), ~60 s**
-> Escojo la cuenca en el mapa. El visor la predice con el modelo que **no la vio**: es una cuenca con estación no vista, la misma situación de una cuenca sin estación. Aquí está la serie predicha y la observada: sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
+> Escojo la cuenca en el mapa. El visor la predice con el modelo que **no la vio**. Es una cuenca con estación no vista, la misma situación de una cuenca sin estación. Aquí está la serie predicha y la observada. La predicción sigue las temporadas húmedas y los caudales bajos. Aquí el NSE es **0,77**, y copiar la estación vecina habría dado 0,25. La confianza de la región es alta.
 
 **Caso 2: Caribe, Norte de Santander (16027100), ~60 s**
 > Este es el caso típico, con NSE de 0,30. El modelo acierta la temporada húmeda y la seca, pero suaviza los picos. Para planear una concesión, con los meses secos, sirve. Para una alerta temprana, no.
 
 **Caso 3: Pacífico, Cauca (52027010), ~60 s**
-> Y aquí el modelo falla: el NSE es negativo. El visor lo advierte con la confianza baja de la región y el aviso de uso. Un usuario no especialista sabe así cuándo no confiar en la predicción.
+> Y aquí el modelo falla. El NSE es negativo. El visor lo advierte con la confianza baja de la región y el aviso de uso. Un usuario no especialista sabe así cuándo no confiar en la predicción.
 
-[Si queda tiempo: el panel de escenarios. Bajar la precipitación de los últimos días en el caso 1 y mostrar cómo cambia el caudal predicho. Aclarar que mide la sensibilidad del modelo, no es un pronóstico.]
+[Si queda tiempo, mostrar el panel de escenarios. Bajar la precipitación de los últimos días en el caso 1 y mostrar cómo cambia el caudal predicho. Aclarar que mide la sensibilidad del modelo, no es un pronóstico.]
 
 **Cómo funciona por dentro, ~20 s**
-> Por dentro son **15 modelos**, uno por partición y semilla. La semilla es el número que fija el azar del entrenamiento. Están exportados a ONNX, un formato abierto para guardar redes neuronales, y verificados contra PyTorch, la librería con que se entrenaron. No necesita esa librería: corre en cualquier servidor.
+> Por dentro son **15 modelos**, uno por partición y semilla. La semilla es el número que fija el azar del entrenamiento. Están exportados a ONNX, un formato abierto para guardar redes neuronales, y verificados contra PyTorch, la librería con que se entrenaron. No necesita esa librería. Corre en cualquier servidor.
 
 ### 20. Conclusiones (0:40)
-> En resumen: los datos quedaron listos y sin fuga. Con estación, en años no vistos, 0,43 frente a la meta de 0,70: no se cumplió. Sin estación, simulada con cuencas no vistas, 0,30 frente a 0,50: tampoco, pero es mejor que lo que se hace hoy. Y el visor funciona, con su confianza.
+> En resumen, los datos quedaron listos y sin fuga. Con estación, en años no vistos, la LSTM llegó a 0,43 frente a la meta de 0,70. No se cumplió. Sin estación, simulada con cuencas no vistas, llegó a 0,30 frente a 0,50. Tampoco se cumplió, pero es mejor que lo que se hace hoy. Y el visor funciona, con su confianza.
 >
-> El mensaje: **en Colombia, para una cuenca sin estación, una LSTM regional predice el caudal mejor que copiar el de la estación vecina.** Sirve para conocer el régimen, es decir, cómo se comporta el caudal a lo largo del año. No sirve para alertas tempranas. Muchas gracias.
+> El mensaje final es este. **En Colombia, para una cuenca sin estación, una LSTM regional predice el caudal mejor que copiar el de la estación vecina.** Sirve para conocer el régimen, es decir, cómo se comporta el caudal a lo largo del año. No sirve para alertas tempranas. Muchas gracias.
 
 ---
 
@@ -218,13 +218,13 @@ Por eso **no sirve para alertas tempranas.**
 Las responde quien presentó el tema. Las respuestas deben durar 30 segundos o menos.
 
 **1. ¿Por qué no llegaron a 0,50 sin estación?** (Andrés)
-> Hay tres razones. Primera, hay pocas cuencas: 229 de entrenamiento frente a 531 en Estados Unidos. Segunda, probablemente la precipitación satelital tiene más error en montaña y en cuencas pequeñas: el NSE va de 0,06 en las de menos de 300 km² a 0,50 en las de más de 3000. Tercera, la calidad del caudal: 98 cuencas no pasaron el control.
+> Hay tres razones. Primera, hay pocas cuencas. Son 229 de entrenamiento, frente a 531 en Estados Unidos. Segunda, probablemente la precipitación satelital tiene más error en montaña y en cuencas pequeñas. El NSE va de 0,06 en las de menos de 300 km² a 0,50 en las de más de 3000. Tercera, la calidad del caudal. 98 cuencas no pasaron el control.
 
 **2. Si LightGBM empata, ¿para qué la LSTM?** (Andrés)
 > Con pocas cuencas empatan, como encontraron Gauch y colegas en 2021. La LSTM tiene memoria propia. A LightGBM hay que darle a mano los promedios de la precipitación anterior. Con más cuencas la literatura muestra que la LSTM se distancia.
 
 **3. ¿Por qué el Transformer salió peor?** (Andrés, con la diapositiva 22 de respaldo)
-> Para el caudal diario basta resumir la precipitación reciente y la humedad acumulada, que la LSTM hace por construcción. Su atención lo confirma: mira sobre todo los últimos 2 a 5 días. Es una sola semilla, pero perdió en 68 de 95 cuencas.
+> Para el caudal diario basta resumir la precipitación reciente y la humedad acumulada, que la LSTM hace por construcción. Su atención lo confirma. Mira sobre todo los últimos 2 a 5 días. Es una sola semilla, pero perdió en 68 de 95 cuencas.
 
 **4. ¿Cuántas épocas y con qué parada?** (Andrés)
 > Tres épocas fijas. Una época es una pasada completa por los datos de entrenamiento. Sin parada temprana, que es detener el entrenamiento cuando la validación deja de mejorar. Y con la tasa de aprendizaje, el tamaño de cada ajuste, constante. Más épocas no mejoraban la validación, y así la etapa 2 no necesita un periodo de validación propio.
@@ -233,7 +233,7 @@ Las responde quien presentó el tema. Las respuestas deben durar 30 segundos o m
 > Hay tres controles. No hay caudal ni firmas hidrológicas en la entrada. Las firmas son índices calculados del caudal observado, como el caudal promedio. Se retienen sistemas de ríos completos. Y la estandarización, restar la media y dividir por la desviación estándar, se calculó solo con las cuencas y años de entrenamiento.
 
 **6. ¿Sirve para alertas tempranas?** (Sebas, con la diapositiva 21 de respaldo)
-> No. Detecta el 15 % de las crecientes de 2 años con un margen de dos días. Acierta la temporada, no el día. Sirve para planear: concesiones, estudios de prefactibilidad de proyectos y meses secos. Por eso el visor tiene un aviso de uso.
+> No. Detecta el 15 % de las crecientes de 2 años con un margen de dos días. Acierta la temporada, no el día. Sirve para planear. Por ejemplo, concesiones, estudios de prefactibilidad de proyectos y meses secos. Por eso el visor tiene un aviso de uso.
 
 **7. ¿Y Magdalena-Cauca?** (Diego)
 > Es la limitación principal. Su sistema principal tiene 130 cuencas. Retenerlo quitaría más de la mitad del entrenamiento. Por eso siempre queda en el entrenamiento, y en la etapa 2 solo se evaluaron 6 cuencas de esa región.
