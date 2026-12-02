@@ -1,10 +1,6 @@
 \documentclass[journal]{IEEEtran}
 % =====================================================================================
-% ARTÍCULO FINAL: borrador completo (28--29/11/2026). Cómo usarlo:
-% - Todas las secciones están redactadas. Cada una tiene un \nota{...} en azul con quién
-%   la revisa y qué revisar. Cuando la revisión esté hecha, borren su \nota.
-% - Para ver el PDF sin notas: cambien \notastrue por \notasfalse (unas líneas abajo).
-%   Con \notasfalse el artículo debe quedar en 10 páginas o menos con referencias.
+% ARTÍCULO FINAL (versión de entrega). Límite: 10 páginas con referencias.
 % - Los números salen de 03-codigo/modelado/ del repositorio:
 %     bitácora  = docs/bitacora-modelado.md (número de sección: "bitácora §24")
 %     NB-mod    = proyecto-final-modelado.ipynb;  NB-prep = proyecto-final-preprocesamiento.ipynb
@@ -15,8 +11,6 @@
 % - Referencias: en referencias.bib, con BibTeX y el estilo IEEEtran-es.bst. Para agregar
 %   una, péguenla en referencias.bib y cítenla con \cite{clave}.
 % =====================================================================================
-\newif\ifnotas
-\notastrue
 \usepackage[T1]{fontenc}
 \usepackage{cite}
 \usepackage{url}
@@ -32,11 +26,6 @@
 \renewcommand{\abstractname}{Resumen}
 \renewcommand{\figurename}{Figura}
 \renewcommand{\tablename}{Tabla}
-\ifnotas
-  \newcommand{\nota}[1]{\par\noindent{\color{blue}\footnotesize\textbf{[Nota]} #1}\par}
-\else
-  \newcommand{\nota}[1]{}
-\fi
 \hyphenation{Mag-da-le-na Ori-no-co cuen-cas Light-GBM}
 
 \begin{document}
@@ -60,7 +49,6 @@ a.mosquerah2@uniandes.edu.co; js.rodrigueza1@uniandes.edu.co).}}
 \begin{abstract}
 La mayoría de las cuencas de Colombia no tiene una estación que mida su caudal, aunque de él dependen la operación de embalses, el abastecimiento de agua y la gestión del riesgo. Este trabajo evalúa si una LSTM regional, que solo recibe forzantes meteorológicos diarios y atributos estáticos de la cuenca, puede predecir el caudal medio diario de una cuenca sin estación. Se usaron 248 cuencas de CAMELS-COL entre 1981 y 2022, con forzantes de CHIRPS y MSWX más 15 forzantes de ERA5-Land. El modelo se evaluó en dos etapas: en las cuencas con estación, en los años 2016 a 2022, y en 95 cuencas con estación no vistas, con una validación cruzada por sistemas de ríos que evita la fuga de información entre cuencas anidadas. En las cuencas con estación, el NSE mediano fue de 0,43, por debajo de la meta de 0,70. En las cuencas con estación no vistas fue de 0,30, por debajo de la meta de 0,50, pero superior al de las líneas base que usan el caudal observado de estaciones vecinas: la climatología de cuencas donantes ($-0{,}08$) y la interpolación por distancia inversa, IDW ($-0{,}11$). La LSTM empató con un modelo LightGBM regional (0,26) y superó a un Transformer con las mismas entradas (0,20). El desempeño varió mucho entre regiones, de 0,72 en el Orinoco a 0,16 en el Pacífico; el modelo representó bien el volumen, pero suavizó las crecientes y no sirve para alertas tempranas. El modelo se desplegó en un visor web que muestra la serie predicha y su confianza por región.
 \end{abstract}
-\nota{Revisa: \_\_\_\_. 250 palabras. Si cambia un número en Resultados, cambiarlo aquí.}
 
 \begin{IEEEkeywords}
 Cuencas sin estación, LSTM, regionalización, caudal diario, Colombia.
@@ -71,7 +59,6 @@ Cuencas sin estación, LSTM, regionalización, caudal diario, Colombia.
 % =====================================================================================
 \section{Introducción}
 \label{sec:intro}
-\nota{Revisa: Santi y Diego. Ya aplicado: [PROF] citas en el segundo párrafo; [PROF] la solución salió de esta sección. Falta (opcional): una cifra con cita de cuántas estaciones de caudal activas tiene el IDEAM frente al número de cuencas del país.}
 
 \IEEEPARstart{C}{olombia} depende del agua de manera estructural: cerca del 70~\% de su producción eléctrica proviene de centrales hidráulicas en un año. Esta dependencia se agrava por una fuerte asimetría territorial: la región Magdalena-Cauca concentra el 74~\% de la población y el 80~\% del PIB, pero registra la menor oferta hídrica del país~\cite{ideam2023ena}. El país ha sufrido ambos extremos del régimen hidrológico: Bogotá enfrentó su primer racionamiento en cuatro décadas durante El Niño de 2024, y la ola invernal de La Niña 2010-2011 afectó a 3,2 millones de personas y causó daños por 11,2 billones de pesos~\cite{cepal2012}. En ambos casos la variable determinante es el caudal medio diario en las cuencas, y de él dependen decisiones como la operación de embalses, el despacho energético y las alertas tempranas. Además, el IDEAM, citando a la Organización Meteorológica Mundial (OMM), informó recientemente que la probabilidad de que el fenómeno de El Niño persista hasta febrero de 2027 es de casi 100~\%, y que hay una probabilidad de 75~\% de que sea el más intenso desde 1950~\cite{ideam2026nino}.
 
@@ -82,7 +69,6 @@ La evidencia disponible proviene de contextos que difieren del colombiano en dos
 % =====================================================================================
 \section{Propuesta de solución y objetivos}
 \label{sec:propuesta}
-\nota{Revisa: Sebas. Ya aplicado: [PROF] sección nueva con la solución y los objetivos; [PROF] metas justificadas. La tabla de términos pasó al Apéndice~\ref{app:terminos} para ahorrar espacio.}
 
 \subsection{Propuesta de solución}
 Se propone un modelo regional de aprendizaje profundo, una LSTM (\emph{Long Short-Term Memory}), entrenada con las cuencas con estación de todo el país y aplicada a cuencas con estación no vistas. La LSTM es una red neuronal recurrente que mantiene una memoria interna, lo que le permite representar procesos lentos de la cuenca, como el almacenamiento de agua en el suelo. Recibe los forzantes meteorológicos diarios y los atributos estáticos de la cuenca, y nunca el caudal observado, para que pueda usarse donde no hay estación. Se eligió porque es la arquitectura estándar en el modelado precipitación-escorrentía y en cuencas sin estación~\cite{kratzert2018,kratzert2019pub,arsenault2023} (Sección~\ref{sec:arte}). El modelo se pone a disposición de usuarios no especialistas en un visor web (Sección~\ref{sec:met-despliegue}). Los términos técnicos se definen en el Apéndice~\ref{app:terminos}.
@@ -111,7 +97,6 @@ Las metas se fijaron con la literatura. En cuencas con estación de Estados Unid
 % =====================================================================================
 \section{Estado del arte}
 \label{sec:arte}
-\nota{Revisa: Santi y Diego. Ya aplicado: [PROF] Kratzert 2018 y 2019; [PROF] en prosa, por temas, con conclusión. Corregido el 29/11: He 2024 encontró que los modelos por clase SÍ superan al regional en la mayoría de sus 18 cuencas, salvo con pocas cuencas parecidas (el borrador anterior decía lo contrario). Tabla completada con He, Barbhuiya, Wi y Chao (números verificados en los .md).}
 
 Dos revisiones recientes ordenan el campo de la predicción de caudal en cuencas sin estación. Willard et al.~\cite{willard2025} revisan cómo se agregan los atributos estáticos y el conocimiento de los procesos en métodos clásicos, de aprendizaje profundo y de aprendizaje por transferencia, y encuentran que la mayoría de los esfuerzos se ha concentrado en modelos de aprendizaje profundo entrenados con muchas cuencas a la vez, como el de este trabajo. Gacu et al.~\cite{gacu2025} concluyen que los modelos de aprendizaje automático superan de forma consistente a los modelos físicos y conceptuales en cuencas sin estación, en especial cuando agregan datos satelitales como entrada, y señalan que Sudamérica, África y el Sudeste Asiático están subrepresentados en la literatura.
 
@@ -155,7 +140,6 @@ Trabajo & Lugar & Cuencas & Evaluación & Resultado en cuencas con estación no 
 % =====================================================================================
 \section{Metodología}
 \label{sec:metodologia}
-\nota{Revisa: Andrés y Diego. Ya aplicado: [PROF] todo en pasado. La Fig.~\ref{fig:flujo} resume el método. Diego: confirmar la descripción del control de calidad (banderas de \emph{cleaning\_report.csv}); Santi la tenía pendiente en NB-prep §1.2.}
 
 Este trabajo es cuantitativo y experimental: con las series diarias y los atributos estáticos de CAMELS-COL se entrenó un modelo de aprendizaje profundo, y su desempeño se midió con métricas hidrológicas estándar en experimentos controlados. La evaluación tuvo dos etapas, que corresponden a las dos situaciones de uso del modelo: en la etapa 1 se evaluó en las cuencas con estación, en años que no vio, y en la etapa 2, en cuencas con estación no vistas, evaluadas como si no tuvieran estación (Fig.~\ref{fig:flujo}). La configuración del modelo se eligió en la etapa 1 y quedó fija; en la etapa 2 el modelo se reentrenó para cada partición.
 
@@ -186,7 +170,7 @@ Los datos provienen de CAMELS-COL~\cite{jimenez2026camels}, un conjunto de datos
 \label{sec:met-pipeline}
 Antes del modelado se revisó el conjunto de datos contra sus propias especificaciones y contra el balance hídrico, que exige que el caudal medio no supere la precipitación ($P$). Los 346 archivos tienen las columnas documentadas, salvo la temperatura media, que no aparece y se calculó como el promedio de la máxima y la mínima. Se identificaron tres problemas con efecto directo sobre el modelo. Primero, la ETP publicada es unas 2,7 veces mayor que la calculada con la ecuación de Hargreaves. Segundo, 55 cuencas tienen un caudal medio mayor que su precipitación, y 54 implican una evaporación ($P-Q$) mayor que la ETP corregida. Tercero, en los días sin dato de caudal también faltan la precipitación y la temperatura: 148 cuencas tienen un hueco de un año o más, y 112 tienen menos del 70~\% de sus días con datos entre 1981 y 2022. Además, 20 cuencas tienen un ciclo anual de caudal distinto al de su precipitación, 19 presentan tramos planos de caudal, 13 contradicen el anidamiento con otras cuencas, 6 tienen un polígono mal delimitado y 5 tienen una gemela con un caudal muy distinto.
 
-Se descartaron las 98 cuencas con al menos una bandera grave, porque en ellas la precipitación y el caudal no pueden corresponderse. El descarte no fue parejo entre regiones: perdió la mitad de las cuencas del Amazonas, el 38~\% de las del Pacífico y el 35~\% de las del Orinoco, frente al 25~\% de Magdalena-Cauca y el 17~\% del Caribe (Tabla~\ref{tab:cuencas}). En las 248 restantes se aplicaron tres correcciones: la ETP se recalculó con la ecuación corregida, y el caudal se enmascaró en 399 días de saltos aislados (más de diez veces mayores que el día anterior y el siguiente, en 47 cuencas) y en 767 días de caudal congelado (rachas de 30 o más valores idénticos distintos de cero, en 43 cuencas). Las rachas de caudal cero no se enmascararon, porque pueden ser reales, y la precipitación y la temperatura no se modificaron.
+Se descartaron las 98 cuencas con al menos una bandera grave, porque en ellas la precipitación y el caudal no pueden corresponderse. El descarte no fue parejo entre regiones: perdió la mitad de las cuencas del Amazonas, el 38~\% de las del Pacífico y el 35~\% de las del Orinoco, frente al 25~\% de Magdalena-Cauca y el 17~\% del Caribe (Tabla~\ref{tab:cuencas}). En las 248 restantes se aplicaron tres correcciones: la ETP se recalculó con la ecuación corregida, y el caudal se enmascaró en 399 días de saltos aislados (más de diez veces mayores que el día anterior y el siguiente, en 47 cuencas) y en 2767 días de caudal congelado (rachas de 30 o más valores idénticos distintos de cero, en 43 cuencas). Las rachas de caudal cero no se enmascararon, porque pueden ser reales, y la precipitación y la temperatura no se modificaron.
 
 \begin{table}[!t]
 \caption{Cuencas por región hidrológica antes y después del control de calidad}
@@ -274,7 +258,6 @@ donde $Q_{p,t}$ y $Q_{o,t}$ son el caudal predicho y observado del día $t$, $r$
 
 \subsection{Herramientas, entorno y despliegue}
 \label{sec:met-despliegue}
-\nota{Revisa: Sebas. Ya aplicado: tecnología del visor, servidor de escenarios y captura (Fig.~\ref{fig:visor}), a partir de su párrafo. El enlace del visor ya está en Código y datos.}
 
 Se usaron Python 3.11, PyTorch, NeuralHydrology 1.13, LightGBM y xarray. Los modelos se entrenaron en un computador portátil con GPU NVIDIA GeForce RTX 3050 de 6~GB, procesador Intel Core i5-12450H y 38~GB de RAM. Cada entrenamiento de la etapa 2 tomó entre 33 y 42 minutos con la LSTM y unos 95 con el Transformer.
 
@@ -292,7 +275,6 @@ Las 15 LSTM de la etapa 2 (5 particiones por 3 semillas) se exportaron al format
 % =====================================================================================
 \section{Resultados}
 \label{sec:resultados}
-\nota{Revisa: Andrés. Fuentes: bitácora §22 (etapa 1) y §24 (etapa 2); \emph{docs/flujo-espacial-era5l-resumen.csv}, \emph{-comparaciones.csv}, \emph{-cuencas.csv} y \emph{-crecientes.csv}; NB-mod §9 y §10.}
 
 \subsection{Cuencas con estación (etapa 1)}
 En la prueba 2016--2022, la LSTM con ERA5-Land en ensamble de tres semillas alcanzó un NSE mediano de 0,432 y un KGE de 0,539 en 183 cuencas, frente a 0,18 de la climatología de cada cuenca y 0,394 de la misma LSTM sin ERA5-Land (Tabla~\ref{tab:etapa1}). ERA5-Land mejoró el NSE de 120 de las 183 cuencas, en 0,024 de mediana ($p=10^{-7}$), lo mismo que había mejorado en el periodo de validación: la selección de forzantes no se sobreajustó. Promediar la LSTM con LightGBM solo mejoró 0,002. Ningún modelo llegó a la meta de 0,70. Por región, el Amazonas (0,70) y el Orinoco (0,71) alcanzaron la meta, mientras que Magdalena-Cauca, con 108 de las 183 cuencas, y el Caribe se quedaron en 0,38.
@@ -414,7 +396,6 @@ Magdalena-Cauca & 6 & $-0{,}51$ & $-0{,}03$ & $-0{,}08$ & 0,05 \\
 % =====================================================================================
 \section{Discusión}
 \label{sec:discusion}
-\nota{Revisa: Santi y Diego. Rúbrica: por qué, no repetir los números; limitaciones; aplicaciones; ética e interpretabilidad.}
 
 \subsection{Interpretación de los resultados}
 En las cuencas con estación, el modelo alcanzó la meta en el Amazonas y el Orinoco, de ciclo anual marcado y poca intervención humana, y se quedó en 0,38 en Magdalena-Cauca, que reúne la mayoría de las cuencas. Allí la relación entre precipitación y caudal cambió con los años en varias cuencas, posiblemente por embalses, captaciones y cambios en el uso del suelo, que no están en las entradas del modelo; por eso ERA5-Land y los cambios de entrenamiento movieron poco el resultado. La etapa 2 hereda esas limitaciones y suma la de no conocer la cuenca.
@@ -450,7 +431,6 @@ Los datos son de dominio público y no incluyen información personal. El riesgo
 % =====================================================================================
 \section{Conclusiones y trabajo futuro}
 \label{sec:conclusiones}
-\nota{Revisa: Sebas. Una conclusión por objetivo, con su meta.}
 
 Este trabajo evaluó si una LSTM regional puede predecir el caudal medio diario de cuencas colombianas sin estación a partir de los forzantes meteorológicos y los atributos estáticos de la cuenca. Frente a los objetivos:
 \begin{enumerate}
@@ -464,7 +444,6 @@ En conclusión, en Colombia una LSTM regional es hoy una mejor forma de predecir
 
 % =====================================================================================
 \section*{Declaración de uso de IA generativa}
-\nota{Revisen todos y ajusten a lo que cada uno usó. No cuenta para el límite de páginas.}
 Se usó Claude Code (Anthropic), un asistente de programación basado en un modelo de lenguaje, en tres frentes: la documentación del proyecto (bitácora, cuadernos y redacción de este artículo), el código de preprocesamiento de los datos y el código de modelado, evaluación y despliegue; también para buscar y resumir literatura. Los autores definieron el problema, las preguntas y el diseño experimental, y revisaron el código. Cada resultado se verificó al final: los números del artículo se verificaron contra los archivos generados por el código, y cada afirmación tomada de la literatura, contra el artículo original. Todos los resultados se pueden reproducir con el código del repositorio.
 
 % =====================================================================================
