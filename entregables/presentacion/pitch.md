@@ -107,8 +107,8 @@ Magdalena-Cauca y el Caribe se quedan en 0,38.
 
 ### ② DIAPOSITIVA 16 · Sin estación, el resultado central
 
-Ahora, la pregunta del proyecto: 95 cuencas con estación que el modelo no vio.
-↳ Se usan cuencas con estación porque así se puede medir el error contra el caudal observado.
+Ahora, la pregunta del proyecto: cuencas sin estación. Las simulamos con 95 cuencas con estación que el modelo no vio.
+↳ En una cuenca sin estación no hay caudal observado para medir el error; en estas sí, y el modelo nunca lo recibe.
 
 La LSTM llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
 ↳ Hay tres explicaciones posibles: solo 229 cuencas para entrenar, error en la precipitación satelital y la calidad del caudal observado.
