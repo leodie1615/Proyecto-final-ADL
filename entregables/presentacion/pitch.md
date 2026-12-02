@@ -96,7 +96,7 @@ La LSTM con ERA5-Land llega a un NSE mediano de **0,43**, pero no alcanza la met
 ↳ Probablemente porque en varias cuencas la relación entre precipitación y caudal cambió entre el entrenamiento y la prueba.
 
 El Orinoco y el Amazonas sí alcanzan la meta de 0,70.
-↳ Porque tienen un ciclo anual de precipitación marcado y poca intervención humana, como embalses o captaciones.
+↳ Porque tienen un ciclo anual de precipitación marcado y poca intervención humana.
 
 Magdalena-Cauca y el Caribe se quedan en 0,38.
 ↳ Posiblemente por embalses, captaciones y cambios en el uso del suelo, que no están en las entradas del modelo.
@@ -132,12 +132,12 @@ No ver la cuenca le cuesta a la LSTM 0,14 de NSE. Es la comparación de las mism
 ### ③ DIAPOSITIVA 18 · Dónde falla
 
 En las cuencas no vistas, el desempeño de la LSTM depende de la región. Llega a 0,72 en el Orinoco y a 0,16 en el Pacífico.
-↳ Porque el Orinoco son llanuras con un ciclo anual marcado, y el Pacífico es montaña muy lluviosa.
+↳ El Orinoco también alcanzó la meta en la etapa 1, por la misma razón. El Pacífico es montaña muy lluviosa.
 
 Magdalena-Cauca no aparece porque su sistema principal queda siempre en el entrenamiento. Solo hay 6 cuencas no vistas de esa región.
 
 Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
-↳ Probablemente porque en montaña la precipitación satelital tiene más error, y en una cuenca pequeña no se compensa.
+↳ Es la segunda explicación del 0,30. En montaña, la precipitación satelital probablemente tiene más error. En una cuenca pequeña, ese error no se compensa al promediar.
 
 La LSTM acierta el volumen total de agua, pero detecta solo el 15 % de las crecientes de 2 años. Una creciente de 2 años es un caudal que se supera, en promedio, una vez cada 2 años.
 ↳ Porque suaviza los picos. Con un margen de dos días acierta pocas crecientes. Con un margen de quince días acierta la temporada.
