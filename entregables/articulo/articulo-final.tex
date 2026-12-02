@@ -274,16 +274,18 @@ donde $Q_{p,t}$ y $Q_{o,t}$ son el caudal predicho y observado del día $t$, $r$
 
 \subsection{Herramientas, entorno y despliegue}
 \label{sec:met-despliegue}
-\nota{Revisa: Sebas. Falta: la tecnología del visor, de dónde lee los datos, dónde se publica y una captura de pantalla (Fig.~\ref{fig:visor}, por ahora vacía). Fuente: \emph{src/exportar\_modelo.py}; plan, fase C.}
+\nota{Revisa: Sebas. Ya aplicado: tecnología del visor, servidor de escenarios y captura (Fig.~\ref{fig:visor}), a partir de su párrafo. Falta: el enlace del visor en la sección Código y datos.}
 
 Se usaron Python 3.11, PyTorch, NeuralHydrology 1.13, LightGBM y xarray. Los modelos se entrenaron en un computador portátil con GPU NVIDIA GeForce RTX 3050 de 6~GB, procesador Intel Core i5-12450H y 38~GB de RAM. Cada entrenamiento de la etapa 2 tomó entre 33 y 42 minutos con la LSTM y unos 95 con el Transformer.
 
-El modelo se despliega en Caudal-COL, un visor web con cuatro pestañas: mapa y cuenca, comparación de modelos, calidad de los datos y explicación del modelo. Las 15 LSTM de la etapa 2 (5 particiones por 3 semillas) se exportaron al formato ONNX, de 1,3~MB cada una. Cada modelo recibe los forzantes y atributos sin estandarizar, aplica él mismo la estandarización del entrenamiento y devuelve el caudal en mm/día, así que el visor no necesita NeuralHydrology. Se verificó que sus predicciones coinciden con las de NeuralHydrology (diferencia máxima de $3\times10^{-2}$~mm/día en todas las cuencas evaluadas) y que ONNX coincide con PyTorch (diferencia máxima de $3\times10^{-6}$~mm/día). Para cada cuenca, el visor usa el modelo de la partición en la que se retuvo la cuenca, de modo que lo que se muestra es la predicción para una cuenca con estación no vista, y acompaña la serie con el desempeño de la región en la etapa 2 como medida de confianza.
+El modelo se despliega en Caudal-COL (Fig.~\ref{fig:visor}), un visor web con cuatro pestañas: mapa y cuenca, comparación de modelos, calidad de los datos y explicación del modelo. Es una aplicación estática (HTML, JavaScript, MapLibre y ECharts) que muestra, para cada cuenca, el caudal medio diario observado y el predicho, con sus métricas (NSE, KGE, RMSE, MAE, $r$, $\beta$ y FHV) frente a las metas de 0,70 y 0,50. Un servidor HTTP en Python permite explorar escenarios: recibe la cuenca, la fecha y cambios en los forzantes (precipitación, evapotranspiración potencial y temperaturas mínima y máxima), reconstruye la ventana de 365 días de forzantes de ERA5-Land, aplica los cambios a los últimos días y ejecuta la LSTM con el clima original y con el escenario. La diferencia mide la sensibilidad del modelo, no es un pronóstico. En las cuencas con estación promedia las tres semillas de la etapa 1; en las cuencas con estación no vistas, las tres semillas de la partición que retuvo la cuenca. La inferencia corre en CPU, en pocos segundos por consulta. El servidor no incluye LightGBM, así que los escenarios corresponden solo a la LSTM.
+
+Las 15 LSTM de la etapa 2 (5 particiones por 3 semillas) se exportaron al formato ONNX, de 1,3~MB cada una. Cada modelo recibe los forzantes y atributos sin estandarizar, aplica él mismo la estandarización del entrenamiento y devuelve el caudal en mm/día, así que el visor no necesita NeuralHydrology. Se verificó que sus predicciones coinciden con las de NeuralHydrology (diferencia máxima de $3\times10^{-2}$~mm/día en todas las cuencas evaluadas) y que ONNX coincide con PyTorch (diferencia máxima de $3\times10^{-6}$~mm/día). Para cada cuenca, el visor usa el modelo de la partición en la que se retuvo la cuenca, de modo que lo que se muestra es la predicción para una cuenca con estación no vista, y acompaña la serie con el desempeño de la región en la etapa 2 como medida de confianza.
 
 \begin{figure}[!t]
 \centering
-\fbox{\parbox[c][3.5cm][c]{0.9\columnwidth}{\centering [Captura del visor Caudal-COL]}}
-\caption{Visor Caudal-COL. [Describir la captura.]}
+\includegraphics[width=\columnwidth]{visor-cuenca.jpg}
+\caption{Visor Caudal-COL en la cuenca 26177030 (La Virginia, Magdalena-Cauca): métricas frente a las metas, caudal observado y predicho en la prueba 2016--2022 y panel de escenarios.}
 \label{fig:visor}
 \end{figure}
 
@@ -455,7 +457,7 @@ Este trabajo evaluó si una LSTM regional puede predecir el caudal medio diario 
 \item \emph{Datos}: se cumplió. 248 de las 346 cuencas de CAMELS-COL quedaron procesadas, sin firmas hidrológicas; las demás se descartaron por problemas de calidad del caudal observado.
 \item \emph{Cuencas con estación}: no se cumplió la meta. El NSE mediano fue de 0,43 y el KGE de 0,54, frente a 0,70; solo el Amazonas y el Orinoco la alcanzaron.
 \item \emph{Cuencas con estación no vistas}: no se cumplió la meta de 0,50 (0,30), pero sí la de superar a las líneas base de regionalización: la LSTM fue mejor que la climatología de donantes, el vecino más cercano e IDW, empató con LightGBM y superó al Transformer.
-\item \emph{Despliegue}: se cumplió. Los 15 modelos se exportaron a ONNX y se integraron al visor Caudal-COL, con la confianza por región. [Sebas: confirmar.]
+\item \emph{Despliegue}: se cumplió. Los 15 modelos se exportaron a ONNX y se integraron al visor Caudal-COL, con la confianza por región y un servidor para explorar escenarios de forzantes.
 \end{enumerate}
 
 En conclusión, en Colombia una LSTM regional es hoy una mejor forma de predecir el caudal de una cuenca sin estación que copiar el de las estaciones vecinas, con buen desempeño en el Orinoco y pobre en el Pacífico y el suroccidente andino, y sin capacidad para anticipar crecientes. Como trabajo futuro, se propone: (i) preentrenar con cuencas tropicales de Caravan, escogidas por similitud climática, para compensar el número de cuencas; (ii) usar otras fuentes de precipitación, como MSWEP, en las zonas donde el modelo falla; (iii) usar el caudal de cuencas donantes cuando estén bien correlacionadas~\cite{wi2025}; (iv) representar la regulación por embalses, y (v) ensayar modelos híbridos diferenciables, que en regiones no vistas han superado a la LSTM~\cite{feng2023}.
