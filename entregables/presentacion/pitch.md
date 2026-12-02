@@ -79,18 +79,20 @@ Ojo: la diapositiva dice "hasta 14 épocas", "early stopping" y "lote 64 o 256".
 
 ## Resultados y análisis (Andrés, 2:00)
 
-La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla de métricas) están ocultas. Se dice solo lo que está en las diapositivas 14, 16 y 18, con oraciones de 20 palabras o menos. Debajo de cada una, "Si preguntan por qué" tiene la explicación de cada cifra: no se dice en la presentación.
+La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla de métricas) están ocultas. El texto no lee las diapositivas: el público ya ve las cifras. Señala la barra o el punto del mapa y dice qué significa, sin agregar temas que no están en la diapositiva. Oraciones de 20 palabras o menos. Debajo de cada una, "Si preguntan por qué" tiene la explicación de cada cifra: no se dice en la presentación.
 
 ### 14. Con estación (0:35)
-> Con estación, en la prueba 2016 a 2022, la LSTM llega a **0,43**, lejos de la meta de 0,70.
+> Esta es la prueba con estación: años que el modelo no vio.
 >
-> La climatología da 0,18; LightGBM, 0,42, y la LSTM sin ERA5-Land, 0,39.
+> La LSTM con ERA5-Land es la barra más larga, con **0,43**, pero no llega a la línea de la meta.
 >
-> ERA5-Land suma 0,024 por cuenca, con un valor p de 10 a la menos 7, igual que en validación.
+> Repetir el año típico de cada cuenca ya explica algo; la LSTM explica más del doble.
 >
-> El Orinoco y el Amazonas sí alcanzan la meta, con 0,71 y 0,70.
+> Agregar ERA5-Land ayuda poco por cuenca, pero de forma consistente: no fue suerte.
 >
-> Magdalena-Cauca, 108 de las 183 cuencas, y el Caribe se quedan en 0,38: ahí está el techo.
+> Dos regiones sí cumplen la meta.
+>
+> El problema es Magdalena-Cauca: tiene más de la mitad de las cuencas y arrastra la mediana.
 
 **Si preguntan por qué:**
 | En la diapositiva | Por qué |
@@ -101,21 +103,21 @@ La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla
 | Magdalena-Cauca y Caribe 0,38 | Embalses y captaciones que el modelo no conoce; Magdalena-Cauca es más de la mitad de las cuencas |
 
 ### 16. Sin estación, el resultado central (0:50)
-> En las 95 cuencas con estación no vistas, la LSTM llega a **0,30**, bajo la meta de 0,50.
+> Ahora, la pregunta del proyecto: cuencas con estación que el modelo no vio.
 >
-> Copiar el vecino más cercano da −0,43; IDW, −0,11, y la climatología de donantes, −0,08.
+> La LSTM llega a **0,30** y tampoco alcanza la meta.
 >
-> Un NSE negativo es peor que predecir siempre el caudal medio.
+> Pero miren las barras grises: lo que se hace hoy queda por debajo de cero.
 >
-> La LSTM supera al vecino y a la climatología en **82 de 95 cuencas**, y a IDW en 76.
+> Es decir, es peor que predecir siempre el caudal promedio.
 >
-> Y el vecino e IDW usan el caudal observado de estaciones vecinas.
+> Y esos métodos usan caudal medido; la LSTM no.
 >
-> Con LightGBM, 0,26, es un empate: con 248 cuencas, la memoria no da ventaja.
+> La LSTM gana en casi nueve de cada diez cuencas.
 >
-> El Transformer queda en 0,20, y la LSTM sin ERA5-Land, en 0,28.
+> LightGBM queda prácticamente igual, y el Transformer, por debajo.
 >
-> Quitar la estación cuesta 0,14 de NSE.
+> Y quitar la estación tiene un costo: el modelo pierde cuando no conoce la cuenca.
 
 **Si preguntan por qué:**
 | En la diapositiva | Por qué |
@@ -127,17 +129,15 @@ La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla
 | −0,14 | En las mismas 62 cuencas, el modelo que las vio da 0,48 y el que no, 0,24; es la mediana de lo que pierde cada cuenca |
 
 ### 18. Dónde falla (0:35)
-> Depende de la región: el Orinoco llega a **0,72**; el Caribe y el Amazonas, 0,29, y el Pacífico, 0,16.
+> ¿Dónde falla? El mapa muestra que no es al azar.
 >
-> En el mapa, las cruces son las cuencas con NSE negativo.
+> El Orinoco funciona muy bien; el Pacífico, no.
 >
-> Falla en montaña: el Sinú, el suroccidente andino y la Sierra Nevada de Santa Marta.
+> Las cruces, donde falla, se agrupan en montaña y en cuencas pequeñas.
 >
-> Y en cuencas pequeñas: 0,06 en las de menos de 300 km², y 0,50 en las de más de 3000.
+> Además, acierta cuánta agua pasa en total, pero casi nunca el día de la creciente.
 >
-> Acierta el volumen, con beta de 1,02, pero solo detecta el 15 % de las crecientes en el día.
->
-> Por eso **sirve para el régimen, no para alertas tempranas.** Sebastián se los muestra.
+> Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempranas.** Sebastián se los muestra.
 
 **Si preguntan por qué:**
 | En la diapositiva | Por qué |
