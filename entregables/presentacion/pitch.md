@@ -93,7 +93,7 @@ La LSTM con ERA5-Land llega a **0,43**, pero no alcanza la meta de 0,70.
 
 El Orinoco y el Amazonas sí alcanzan la meta de 0,70.
 
-Magdalena-Cauca, con 108 de las 183 cuencas, se queda en 0,38 y baja la mediana.
+Magdalena-Cauca y el Caribe se quedan en 0,38.
 
 *[clic →]*
 
@@ -121,9 +121,9 @@ El desempeño de la LSTM depende de la región: 0,72 en el Orinoco y 0,16 en el 
 
 Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
 
-La LSTM solo detecta el 15 % de las crecientes en el día.
+La LSTM acierta el volumen, pero solo detecta el 15 % de las crecientes.
 
-Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempranas.**
+Por eso **no sirve para alertas tempranas.**
 
 **Le pasas a Sebas:** "Sebastián se los muestra."
 
