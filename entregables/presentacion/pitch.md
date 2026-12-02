@@ -81,27 +81,23 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 **Clics:** 14 → 16 → 18. La 15 y la 17 están ocultas: un solo clic pasa de la 14 a la 16 y de la 16 a la 18.
 
-**Tus dos cifras en voz alta:** 0,43 y 0,30. Las demás las ve el público.
+**Cifras clave:** 0,43 (con estación, meta de 0,70) y 0,30 (sin estación, meta de 0,50).
 
 ---
 
 ### ① DIAPOSITIVA 14 · Con estación · ⏱ 0:00 → 0:35
 
-*[señala la barra más larga]*
+Esta es la prueba con estación: los años 2016 a 2022, que el modelo no vio.
 
-Esta es la prueba con estación: años que el modelo no vio.
+La LSTM con ERA5-Land llega a **0,43**, pero no alcanza la meta de 0,70.
 
-La LSTM con ERA5-Land es la barra más larga, con **0,43**, pero no llega a la línea de la meta.
+La climatología, que repite el año típico de cada cuenca, llega a 0,18; la LSTM, a más del doble.
 
-Repetir el año típico de cada cuenca ya explica algo; la LSTM explica más del doble.
+Agregar ERA5-Land mejora la LSTM en 0,024 por cuenca, y esa mejora no es azar.
 
-Agregar ERA5-Land ayuda poco por cuenca, pero de forma consistente: no fue suerte.
+El Orinoco y el Amazonas sí alcanzan la meta de 0,70.
 
-*[señala las cifras de las regiones]*
-
-Dos regiones sí cumplen la meta.
-
-El problema es Magdalena-Cauca: tiene más de la mitad de las cuencas y arrastra la mediana.
+Magdalena-Cauca, con 108 de las 183 cuencas, se queda en 0,38 y baja la mediana.
 
 *[clic →]*
 
@@ -109,25 +105,21 @@ El problema es Magdalena-Cauca: tiene más de la mitad de las cuencas y arrastra
 
 ### ② DIAPOSITIVA 16 · Sin estación, el resultado central · ⏱ 0:35 → 1:25
 
-Ahora, la pregunta del proyecto: cuencas con estación que el modelo no vio.
+Ahora, la pregunta del proyecto: 95 cuencas con estación que el modelo no vio.
 
-La LSTM llega a **0,30** y tampoco alcanza la meta.
+La LSTM llega a **0,30**, pero no alcanza la meta de 0,50.
 
-*[señala las barras grises]*
+Copiar el vecino, IDW y la climatología de donantes dan un NSE negativo.
 
-Pero miren las barras grises: lo que se hace hoy queda por debajo de cero.
+Un NSE negativo es peor que predecir siempre el caudal promedio.
 
-Es decir, es peor que predecir siempre el caudal promedio.
+Además, el vecino e IDW usan caudal medido; la LSTM no.
 
-Y esos métodos usan caudal medido; la LSTM no.
+La LSTM le gana al vecino y a la climatología de donantes en 82 de 95 cuencas.
 
-*[señala "82 de 95"]*
+LightGBM empata con la LSTM, y el Transformer queda por debajo de la LSTM.
 
-La LSTM gana en casi nueve de cada diez cuencas.
-
-LightGBM queda prácticamente igual, y el Transformer, por debajo.
-
-Y quitar la estación tiene un costo: el modelo pierde cuando no conoce la cuenca.
+Quitar la estación le cuesta a la LSTM 0,14 de NSE.
 
 *[clic →]*
 
@@ -135,17 +127,13 @@ Y quitar la estación tiene un costo: el modelo pierde cuando no conoce la cuenc
 
 ### ③ DIAPOSITIVA 18 · Dónde falla · ⏱ 1:25 → 2:00
 
-*[señala el mapa]*
+El desempeño de la LSTM depende de la región.
 
-¿Dónde falla? El mapa muestra que no es al azar.
+En el Orinoco llega a 0,72 y supera la meta de 0,50; en el Pacífico se queda en 0,16.
 
-El Orinoco funciona muy bien; el Pacífico, no.
+Las cruces del mapa son cuencas con NSE negativo, y se agrupan en montaña y en cuencas pequeñas.
 
-Las cruces, donde falla, se agrupan en montaña y en cuencas pequeñas.
-
-*[señala la tarjeta "Volumen sí, crecientes no"]*
-
-Además, acierta cuánta agua pasa en total, pero casi nunca el día de la creciente.
+La LSTM acierta el volumen total de agua, pero solo detecta el 15 % de las crecientes en el día.
 
 Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempranas.**
 
@@ -155,7 +143,7 @@ Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempr
 
 ### Si vas tarde
 - **Al llegar a la 16 ya pasó 1:00:** di solo la primera y la última frase de la 18.
-- **Diego se pasó mucho:** la 14 en una frase: "Con estación, 0,43 frente a 0,70; solo dos regiones llegan."
+- **Diego se pasó mucho:** la 14 en una frase: "Con estación, la LSTM llega a 0,43, pero no alcanza la meta de 0,70."
 
 ---
 
