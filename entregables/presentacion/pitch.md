@@ -2,6 +2,8 @@
 
 **Formato:** 12 minutos de presentación y 5 de preguntas. Sigue la numeración del PowerPoint colaborativo (`en-power-point.pptx`, 22 diapositivas). Las diapositivas **4, 9, 10, 12, 13, 15 y 17 están ocultas**: no salen en la presentación, y su contenido clave se dice sobre otra diapositiva. Sirven de respaldo si preguntan. La 21 y la 22 son de respaldo.
 
+**Andrés: tu parte está en "▶ ANDRÉS · RESULTADOS", más abajo.**
+
 **Cómo usar este guion:**
 - Está escrito para decirse en voz alta, a unas 140 palabras por minuto. No hay que leerlo palabra por palabra: la rúbrica penaliza leer las diapositivas.
 - Las cifras en **negrita** son las que hay que decir exactas.
@@ -73,24 +75,93 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 ---
 
-## Resultados y análisis (Andrés, 2:00)
+## ▶ ANDRÉS · RESULTADOS · 2:00
 
-La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla de métricas) están ocultas. El texto no lee las diapositivas: el público ya ve las cifras. Señala la barra o el punto del mapa y dice qué significa, sin agregar temas que no están en la diapositiva. Oraciones de 20 palabras o menos. Debajo de cada una, "Si preguntan por qué" tiene la explicación de cada cifra: no se dice en la presentación.
+**Entras cuando Diego dice:** "…Andrés les cuenta los resultados."
 
-### 14. Con estación (0:35)
-> Esta es la prueba con estación: años que el modelo no vio.
->
-> La LSTM con ERA5-Land es la barra más larga, con **0,43**, pero no llega a la línea de la meta.
->
-> Repetir el año típico de cada cuenca ya explica algo; la LSTM explica más del doble.
->
-> Agregar ERA5-Land ayuda poco por cuenca, pero de forma consistente: no fue suerte.
->
-> Dos regiones sí cumplen la meta.
->
-> El problema es Magdalena-Cauca: tiene más de la mitad de las cuencas y arrastra la mediana.
+**Clics:** 14 → 16 → 18. La 15 y la 17 están ocultas: un solo clic pasa de la 14 a la 16 y de la 16 a la 18.
 
-**Si preguntan por qué:**
+**Tus dos cifras en voz alta:** 0,43 y 0,30. Las demás las ve el público.
+
+---
+
+### ① DIAPOSITIVA 14 · Con estación · ⏱ 0:00 → 0:35
+
+*[señala la barra más larga]*
+
+Esta es la prueba con estación: años que el modelo no vio.
+
+La LSTM con ERA5-Land es la barra más larga, con **0,43**, pero no llega a la línea de la meta.
+
+Repetir el año típico de cada cuenca ya explica algo; la LSTM explica más del doble.
+
+Agregar ERA5-Land ayuda poco por cuenca, pero de forma consistente: no fue suerte.
+
+*[señala las cifras de las regiones]*
+
+Dos regiones sí cumplen la meta.
+
+El problema es Magdalena-Cauca: tiene más de la mitad de las cuencas y arrastra la mediana.
+
+*[clic →]*
+
+---
+
+### ② DIAPOSITIVA 16 · Sin estación, el resultado central · ⏱ 0:35 → 1:25
+
+Ahora, la pregunta del proyecto: cuencas con estación que el modelo no vio.
+
+La LSTM llega a **0,30** y tampoco alcanza la meta.
+
+*[señala las barras grises]*
+
+Pero miren las barras grises: lo que se hace hoy queda por debajo de cero.
+
+Es decir, es peor que predecir siempre el caudal promedio.
+
+Y esos métodos usan caudal medido; la LSTM no.
+
+*[señala "82 de 95"]*
+
+La LSTM gana en casi nueve de cada diez cuencas.
+
+LightGBM queda prácticamente igual, y el Transformer, por debajo.
+
+Y quitar la estación tiene un costo: el modelo pierde cuando no conoce la cuenca.
+
+*[clic →]*
+
+---
+
+### ③ DIAPOSITIVA 18 · Dónde falla · ⏱ 1:25 → 2:00
+
+*[señala el mapa]*
+
+¿Dónde falla? El mapa muestra que no es al azar.
+
+El Orinoco funciona muy bien; el Pacífico, no.
+
+Las cruces, donde falla, se agrupan en montaña y en cuencas pequeñas.
+
+*[señala la tarjeta "Volumen sí, crecientes no"]*
+
+Además, acierta cuánta agua pasa en total, pero casi nunca el día de la creciente.
+
+Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempranas.**
+
+**Le pasas a Sebas:** "Sebastián se los muestra."
+
+---
+
+### Si vas tarde
+- **Al llegar a la 16 ya pasó 1:00:** di solo la primera y la última frase de la 18.
+- **Diego se pasó mucho:** la 14 en una frase: "Con estación, 0,43 frente a 0,70; solo dos regiones llegan."
+
+---
+
+### NO SE LEE · Respaldo para preguntas (Andrés)
+
+**Diapositiva 14**
 | En la diapositiva | Por qué |
 |---|---|
 | Climatología 0,18 | Repetir el año típico de cada cuenca ya supera al caudal medio |
@@ -98,24 +169,7 @@ La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla
 | Orinoco 0,71 y Amazonas 0,70 | Ciclo anual marcado y poca intervención humana |
 | Magdalena-Cauca y Caribe 0,38 | Embalses y captaciones que el modelo no conoce; Magdalena-Cauca es más de la mitad de las cuencas |
 
-### 16. Sin estación, el resultado central (0:50)
-> Ahora, la pregunta del proyecto: cuencas con estación que el modelo no vio.
->
-> La LSTM llega a **0,30** y tampoco alcanza la meta.
->
-> Pero miren las barras grises: lo que se hace hoy queda por debajo de cero.
->
-> Es decir, es peor que predecir siempre el caudal promedio.
->
-> Y esos métodos usan caudal medido; la LSTM no.
->
-> La LSTM gana en casi nueve de cada diez cuencas.
->
-> LightGBM queda prácticamente igual, y el Transformer, por debajo.
->
-> Y quitar la estación tiene un costo: el modelo pierde cuando no conoce la cuenca.
-
-**Si preguntan por qué:**
+**Diapositiva 16**
 | En la diapositiva | Por qué |
 |---|---|
 | 0,30 frente a 0,50 | Pocas cuencas para entrenar, precipitación satelital y calidad del caudal |
@@ -124,18 +178,7 @@ La 13 (selección del modelo), la 15 (comparación de la etapa 2) y la 17 (tabla
 | Transformer 0,20 | Debe aprender a resumir los días anteriores, que la LSTM hace por construcción |
 | −0,14 | En las mismas 62 cuencas, el modelo que las vio da 0,48 y el que no, 0,24; es la mediana de lo que pierde cada cuenca |
 
-### 18. Dónde falla (0:35)
-> ¿Dónde falla? El mapa muestra que no es al azar.
->
-> El Orinoco funciona muy bien; el Pacífico, no.
->
-> Las cruces, donde falla, se agrupan en montaña y en cuencas pequeñas.
->
-> Además, acierta cuánta agua pasa en total, pero casi nunca el día de la creciente.
->
-> Por eso **sirve para planear con el régimen de la cuenca, no para alertas tempranas.** Sebastián se los muestra.
-
-**Si preguntan por qué:**
+**Diapositiva 18**
 | En la diapositiva | Por qué |
 |---|---|
 | Orinoco 0,72 | Llanuras con un ciclo anual de precipitación marcado |
