@@ -90,7 +90,7 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 ### ① DIAPOSITIVA 14 · Con estación
 
 Esta es la prueba con estación: los años 2016 a 2022, que el modelo no vio.
-↳ Porque esos años se guardaron y se miraron una sola vez, sin usarlos para elegir el modelo.
+↳ Porque esos años se apartaron antes de entrenar y solo se usaron al final, para medir el modelo elegido.
 
 La LSTM con ERA5-Land llega a **0,43**, pero no alcanza la meta de 0,70.
 ↳ Porque en varias cuencas la relación entre precipitación y caudal cambió con los años, y el modelo no lo sabe.
