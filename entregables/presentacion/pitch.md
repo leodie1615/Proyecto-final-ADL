@@ -83,7 +83,7 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 
 **Cifras clave:** 0,43 (con estación, meta de 0,70) y 0,30 (sin estación, meta de 0,50).
 
-**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués dura unos 3:00, más que los 1:30 del reparto.
+**Cómo leerlo:** cada frase va seguida de su porqué (la línea que empieza con ↳). Las dos se dicen en voz alta. Con los porqués dura unos 3:10, más que los 1:30 del reparto.
 
 ---
 
@@ -92,14 +92,14 @@ La 12 (técnicas de entrenamiento) se oculta: nadie la presenta. Si preguntan po
 Esta es la prueba con estación: los años 2016 a 2022, que el modelo no vio.
 ↳ Porque esos años se apartaron antes de entrenar y solo se usaron al final, para medir el modelo elegido.
 
-La LSTM con ERA5-Land llega a **0,43**, pero no alcanza la meta de 0,70.
-↳ Porque en varias cuencas la relación entre precipitación y caudal cambió con los años, y el modelo no lo sabe.
+La LSTM con ERA5-Land llega a un NSE mediano de **0,43**, pero no alcanza la meta de 0,70.
+↳ Probablemente porque en varias cuencas la relación entre precipitación y caudal cambió entre el entrenamiento y la prueba.
 
 El Orinoco y el Amazonas sí alcanzan la meta de 0,70.
-↳ Porque tienen un ciclo anual de precipitación marcado y poca intervención humana.
+↳ Porque tienen un ciclo anual de precipitación marcado y poca intervención humana, como embalses o captaciones.
 
 Magdalena-Cauca y el Caribe se quedan en 0,38.
-↳ Porque en Magdalena-Cauca hay embalses, captaciones y cambios en el uso del suelo que no entran al modelo.
+↳ Posiblemente por embalses, captaciones y cambios en el uso del suelo, que no están en las entradas del modelo.
 
 *[clic →]*
 
@@ -108,22 +108,22 @@ Magdalena-Cauca y el Caribe se quedan en 0,38.
 ### ② DIAPOSITIVA 16 · Sin estación, el resultado central
 
 Ahora, la pregunta del proyecto: 95 cuencas con estación que el modelo no vio.
-↳ Porque tienen estación se puede medir el error; se retiraron con su sistema de ríos para evitar fuga.
+↳ Se usan cuencas con estación porque así se puede medir el error contra el caudal observado.
 
-La LSTM llega a **0,30**, pero no alcanza la meta de 0,50.
-↳ Porque hay pocas cuencas para entrenar, la precipitación satelital tiene error y el caudal tiene problemas de calidad.
+La LSTM llega a un NSE mediano de **0,30**, pero no alcanza la meta de 0,50.
+↳ Hay tres explicaciones posibles: solo 229 cuencas para entrenar, error en la precipitación satelital y la calidad del caudal observado.
 
-Copiar el vecino, IDW y la climatología de donantes dan un NSE negativo, peor que predecir el caudal promedio.
-↳ Porque el caudal de otra cuenca no sigue la precipitación ni el ritmo de esta.
+Copiar el vecino, IDW y la climatología de donantes dan un NSE negativo: peor que predecir siempre el caudal promedio.
+↳ Porque el caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta.
 
-La LSTM le gana al vecino en 82 de 95 cuencas, aunque el vecino usa caudal medido.
-↳ Porque la LSTM usa la precipitación y los atributos de la propia cuenca, no los de otra.
+La LSTM le gana al vecino en 82 de 95 cuencas, aunque el vecino usa caudal observado.
+↳ Porque la LSTM usa los forzantes y los atributos de la propia cuenca, no el caudal de otra.
 
 LightGBM empata con la LSTM.
-↳ Porque con pocas cuencas los modelos de árboles igualan a la LSTM, como encontraron Gauch y colegas en 2021.
+↳ Porque con pocas cuencas, la LSTM pierde su ventaja sobre los árboles, como encontraron Gauch y colegas en 2021.
 
 Quitar la estación le cuesta a la LSTM 0,14 de NSE.
-↳ Porque sin la estación el modelo no puede aprender cómo responde esa cuenca a la precipitación.
+↳ Porque sin caudal observado de esa cuenca, el modelo no aprende cómo responde esa cuenca a la precipitación.
 
 *[clic →]*
 
@@ -132,16 +132,16 @@ Quitar la estación le cuesta a la LSTM 0,14 de NSE.
 ### ③ DIAPOSITIVA 18 · Dónde falla
 
 El desempeño de la LSTM depende de la región: 0,72 en el Orinoco y 0,16 en el Pacífico.
-↳ Porque el Orinoco son llanuras con un ciclo marcado, y el Pacífico es montaña muy lluviosa.
+↳ Porque el Orinoco son llanuras con un ciclo anual marcado, y el Pacífico es montaña muy lluviosa.
 
 Las cruces del mapa son cuencas con NSE negativo, en montaña y en cuencas pequeñas.
-↳ Porque ahí la precipitación satelital tiene más error, y en una cuenca pequeña ese error no se compensa.
+↳ Probablemente porque en montaña la precipitación satelital tiene más error, y en una cuenca pequeña no se compensa.
 
-La LSTM acierta el volumen, pero solo detecta el 15 % de las crecientes.
-↳ Porque suaviza los picos: acierta la temporada de crecientes, pero no el día.
+La LSTM acierta el volumen total, pero detecta solo el 15 % de las crecientes de 2 años.
+↳ Porque suaviza los picos: con un margen de dos días acierta pocas crecientes; con quince días acierta la temporada.
 
 Por eso **no sirve para alertas tempranas.**
-↳ Porque una alerta temprana necesita acertar el día de la creciente.
+↳ Porque una alerta temprana necesita anticipar el día de la creciente, no solo la temporada.
 
 **Le pasas a Sebas:** "Sebastián se los muestra."
 
@@ -159,27 +159,27 @@ Por eso **no sirve para alertas tempranas.**
 **Diapositiva 14**
 | En la diapositiva | Por qué |
 |---|---|
-| Climatología 0,18 | Repetir el año típico de cada cuenca ya supera al caudal medio |
-| ERA5-Land +0,024, p = 10⁻⁷ | Aporta forzantes como la humedad del suelo; la mejora es la misma que en validación, así que no se sobreajustó |
-| Orinoco 0,71 y Amazonas 0,70 | Ciclo anual marcado y poca intervención humana |
-| Magdalena-Cauca y Caribe 0,38 | Embalses y captaciones que el modelo no conoce; Magdalena-Cauca es más de la mitad de las cuencas |
+| Climatología 0,18 | Repetir el caudal promedio de cada día del año ya supera a predecir siempre el caudal promedio |
+| ERA5-Land +0,024, p = 10⁻⁷ | Aporta forzantes como la humedad del suelo; la mejora en la prueba es la misma que en validación, así que no fue sobreajuste |
+| Orinoco 0,71 y Amazonas 0,70 | Ciclo anual de precipitación marcado y poca intervención humana |
+| Magdalena-Cauca y Caribe 0,38 | Posiblemente embalses, captaciones y cambios en el uso del suelo, que no están en las entradas; Magdalena-Cauca tiene 108 de las 183 cuencas |
 
 **Diapositiva 16**
 | En la diapositiva | Por qué |
 |---|---|
-| 0,30 frente a 0,50 | Pocas cuencas para entrenar, precipitación satelital y calidad del caudal |
-| Vecino, IDW y climatología negativos | El caudal de otra cuenca no sigue la precipitación ni el ritmo de esta |
-| Empate con LightGBM (51 de 95, p = 0,65) | Con pocas cuencas, los árboles igualan a la LSTM |
-| Transformer 0,20 | Debe aprender a resumir los días anteriores, que la LSTM hace por construcción |
+| 0,30 frente a 0,50 | Tres explicaciones posibles, que no se pueden separar: 229 cuencas de entrenamiento, error de la precipitación satelital y calidad del caudal observado |
+| Vecino, IDW y climatología negativos | El caudal de otra cuenca responde a la precipitación de esa otra cuenca, no a la de esta |
+| Empate con LightGBM (51 de 95, p = 0,65) | La LSTM gana en 51 de 95 cuencas, una diferencia no significativa; con pocas cuencas la LSTM pierde su ventaja (Gauch et al., 2021) |
+| Transformer 0,20 | Debe aprender a resumir los días anteriores; la LSTM lo hace por construcción con su memoria |
 | −0,14 | En las mismas 62 cuencas, el modelo que las vio da 0,48 y el que no, 0,24; es la mediana de lo que pierde cada cuenca |
 
 **Diapositiva 18**
 | En la diapositiva | Por qué |
 |---|---|
 | Orinoco 0,72 | Llanuras con un ciclo anual de precipitación marcado |
-| Pacífico 0,16 | Montaña muy lluviosa, donde la precipitación satelital tiene más error |
+| Pacífico 0,16 | Montaña muy lluviosa, donde la precipitación satelital probablemente tiene más error |
 | Montaña y cuencas pequeñas | En una cuenca pequeña caen pocas celdas del satélite, y su error no se compensa al promediar |
-| β = 1,02 y 15 % de las crecientes | El volumen total sale bien, pero el modelo suaviza los picos: acierta la temporada, no el día |
+| β = 1,02 y 15 % de las crecientes | β = 1,02: el volumen total queda 2 % por encima. 15 %: crecientes de periodo de retorno de 2 años detectadas con ±2 días; con ±15 días acierta la temporada |
 
 ---
 
