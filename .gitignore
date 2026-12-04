@@ -35,3 +35,7 @@ entregables/articulo/*.blg
 entregables/articulo/*.fdb_latexmk
 entregables/articulo/*.fls
 entregables/articulo/*.log
+
+# La app del visor sí lleva sus datos (los necesita para verse)
+!app_caudal_col_3d/data/
+!app_caudal_col_3d/data/**
